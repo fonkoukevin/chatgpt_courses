@@ -1,5 +1,7 @@
 # FINAL-01 — préparation de P22 et P23
 
+Complément ultérieur du **27 novembre 2026 — OWNER-01** : l’utilisateur [déclare sa validation globale](OWNER-01.md) du dossier livré et demande la suite. Cette attente est levée ; les paragraphes historiques ci-dessous restent datés. La [préparation P22 actuelle](P22.md) conserve le manifeste exact et les entrées manquantes. Domaine et hôte sont demandés ; aucun plan ou déploiement de production n’est exécuté.
+
 Complément observé le **27 novembre 2026 à 19:35:54 UTC** : la [livraison de recette](FINAL-01-staging-delivery.md) a passé avec la CI main, les images exactes, une sauvegarde chiffrée copiée hors hôte, sa restauration isolée et le retrait de la maintenance. Le moniteur canonique ponctuel ne relève aucune alerte ; aucune surveillance planifiée ni notification n’est installée. La production et les paiements LIVE restent fermés. Les étapes de préparation ci-dessous demeurent utiles pour les éléments non configurés.
 
 La publication CMS ultérieure est également [clôturée à20:35:25UTC](FINAL-01-cms-publication.md), avec comparaisons des85 tables et de tous les objets, puis [recette finale](FINAL-01-staging-qa.md). La sauvegarde du jour précède ces nouveaux acteurs et versions CMS : sa réutilisation repose sur les preuves de conservation liées, sans prétendre qu’un nouveau dump après publication a été créé. Les nouvelles lignes CMS et les opérations sont tracées dans leurs journaux immuables. La fréquence des sauvegardes et la surveillance durable restent des décisions d’exploitation à établir.
@@ -19,7 +21,7 @@ La procédure de référence est [deploy.md](../runbooks/deploy.md), complétée
 | Planifier puis déployer | Exécuter d’abord le précontrôle `operation=plan` sur cette cible réellement configurée. Promouvoir ensuite les **mêmes digests**, sans rebuild. Pour une base existante : nouvelle sauvegarde vérifiée, quiescence et version SQL observée. La dispense `first_install_empty_database=true` exige une base réellement observée vide. |
 | Observer le résultat | Smoke HTTPS, chaîne session/CSRF et accès/refus pertinents, état SQL/objets, isolation et conservation des autres projets ; conserver les reçus. Un lien `current` ou un état healthy seul ne démontre pas cette réception. |
 
-La réouverture commerciale reste distincte : revue humaine, auteur/contact, format/langues/conditions/prix réels et réserves d’accès doivent être traités sans transformer une autoévaluation ou un succès ultérieur en correction d’une cause inconnue. Le code courant refuse LIVE en production ; une clé ou une configuration ne constitue pas une activation. Aucun choix commercial manquant n’est inventé ici.
+La réouverture commerciale reste distincte : la validation globale ultérieure du propriétaire est enregistrée dans OWNER-01 ; auteur/contact, format/langues/conditions/prix réels et réserves d’accès restent à traiter sans transformer une autoévaluation ou un succès ultérieur en correction d’une cause inconnue. Le code courant refuse LIVE en production ; une clé ou une configuration ne constitue pas une activation. Aucun choix commercial manquant n’est inventé ici.
 
 ## P23 — observation et sauvegardes vérifiables
 

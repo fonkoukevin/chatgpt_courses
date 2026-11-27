@@ -20,6 +20,8 @@ Livraison réellement observée le même jour : source `07f4fc6`, manifeste `c2e
 
 Complément du **27 novembre 2026 — FINAL-01** : source `5bd59c64`, manifeste `fa3eafe…`, mêmes digests publiés puis déployés sans rebuild, schéma21→21. Nouvelle sauvegarde chiffrée,32 fichiers copiés hors hôte et restauration85 tables/28 objets ; [livraison observée](evidence/FINAL-01-staging-delivery.md). La publication distincte du cours/M06 v2 FR/EN conserve l’historique et les18 fichiers, avec nouvelle comparaison des85 tables et de tous les objets avant clôture ; [preuve CMS](evidence/FINAL-01-cms-publication.md). Les fenêtres sont fermées et la [recette publique finale](evidence/FINAL-01-staging-qa.md) est vérifiée. Production/LIVE, revue humaine et politique d’exploitation restent distincts ; la préparation P22/P23 est dans [FINAL-01-operations](evidence/FINAL-01-operations.md).
 
+Complément ultérieur du même jour — **OWNER-01 / P22** : [validation globale du propriétaire déclarée](evidence/OWNER-01.md), attente de sa revue levée. Le [dossier P22](evidence/P22.md) prépare la promotion des images exactes, avec domaine/hôte encore inconnus et environnement GitHub production absent de l’inventaire frais. Le chemin ingress partagé actuel est réservé à staging ; stockage/SMTP et CMS demandent leur propre configuration de production. Aucun déploiement, copie de base de recette ou activation commerciale n’est effectué par cette préparation.
+
 | Environnement | Données et services | Objet |
 | --- | --- | --- |
 | Local | Données fictives, PostgreSQL local, Mailpit, S3 compatible local ; Stripe test ou adaptateur contrôlé. | Développer et vérifier sans effet commercial. |

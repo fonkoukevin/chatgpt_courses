@@ -1,0 +1,909 @@
+{
+  "schemaVersion": 1,
+  "proofFamily": "FINAL_QA_GENERAL_BROWSER_V1",
+  "audit": "FINAL-01",
+  "deployment": {
+    "proofFamily": "FINAL_QA_DEPLOYMENT_PIN_V1",
+    "result": "passed",
+    "origin": "https://staging.chatgpt-courses.com",
+    "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+    "schemaVersion": 21,
+    "gateRemoved": true,
+    "targetReceiptSha256": "1156fdad596be7d32a60d8076814690c2c7802e3aba489d4e2ea2ae1dab0e1b3",
+    "technicalCompletionSha256": "11b57ea21cb00b77a6c5ce1532173e58c910bd262c0c6105b990269ec7dc5043",
+    "gateClosureSha256": "25936c06713fa4dde4781dbfab21e16e80814cd62072dc45c7a6afdcc2dcc556",
+    "anonymousVerificationSha256": "1e6bbb8475ef40673b2263b82688be449b728ba771302112b7fafa8f0329546b"
+  },
+  "scope": "Observed final staging deployment; anonymous public flow with no account or financial action",
+  "origin": "https://staging.chatgpt-courses.com",
+  "startedAt": "2026-11-27T20:36:12.208Z",
+  "result": "passed",
+  "browser": "chromium",
+  "headless": true,
+  "automaticRetries": 0,
+  "zoom": "100%; no browser zoom test performed",
+  "contexts": [
+    {
+      "locale": "fr",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "stage": "COMPLETE",
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "reflow": [
+        {
+          "stage": "home",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        },
+        {
+          "stage": "course",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        },
+        {
+          "stage": "trial",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        }
+      ],
+      "metadata": [
+        {
+          "stage": "home",
+          "title": "Apprendre, produire et vérifier avec l’IA | ChatGPT Courses",
+          "description": "Choisissez une tâche, travaillez à partir de faits et vérifiez votre livrable. Parcours, guides et activités publiés.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr",
+          "hreflang": []
+        },
+        {
+          "stage": "course",
+          "title": "Du brief client à la proposition commerciale avec ChatGPT | ChatGPT Courses",
+          "description": "Un dossier fictif, six modules développés, des ressources Markdown et des vérifications explicites pour préparer puis adapter une proposition.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr/parcours/du-brief-a-la-proposition-commerciale",
+          "hreflang": []
+        },
+        {
+          "stage": "trial",
+          "title": "Comprendre le brief avant de rédiger | ChatGPT Courses",
+          "description": "Transformer le dossier fictif de Client R en un tableau de faits, d’inconnues et de conséquences, puis choisir les premières questions utiles.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr/apprendre/du-brief-a-la-proposition-commerciale/proposition-m01?resource=aff534d6-b630-430f-a415-fe485fcc58df&version=9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f&courseVersion=36d40b3e-3e9c-484b-888e-28601ee64d15",
+          "hreflang": []
+        }
+      ],
+      "suspectFixtureText": [],
+      "keyboardSkipLink": true,
+      "mobileMenu": {
+        "visible": true,
+        "linkCount": 3,
+        "noOverflow": true,
+        "escapeRestoresFocus": true
+      },
+      "course": {
+        "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+        "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/fr/parcours/du-brief-a-la-proposition-commerciale"
+      },
+      "anonymousStateResolved": true,
+      "trial": {
+        "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+        "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+        "courseVersionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/fr/apprendre/du-brief-a-la-proposition-commerciale/proposition-m01",
+        "title": "Comprendre le brief avant de rédiger"
+      },
+      "catalogueLanguageReturn": true,
+      "contextClosed": true
+    },
+    {
+      "locale": "fr",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "stage": "COMPLETE",
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "reflow": [
+        {
+          "stage": "home",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        },
+        {
+          "stage": "course",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        },
+        {
+          "stage": "trial",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        }
+      ],
+      "metadata": [
+        {
+          "stage": "home",
+          "title": "Apprendre, produire et vérifier avec l’IA | ChatGPT Courses",
+          "description": "Choisissez une tâche, travaillez à partir de faits et vérifiez votre livrable. Parcours, guides et activités publiés.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr",
+          "hreflang": []
+        },
+        {
+          "stage": "course",
+          "title": "Du brief client à la proposition commerciale avec ChatGPT | ChatGPT Courses",
+          "description": "Un dossier fictif, six modules développés, des ressources Markdown et des vérifications explicites pour préparer puis adapter une proposition.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr/parcours/du-brief-a-la-proposition-commerciale",
+          "hreflang": []
+        },
+        {
+          "stage": "trial",
+          "title": "Comprendre le brief avant de rédiger | ChatGPT Courses",
+          "description": "Transformer le dossier fictif de Client R en un tableau de faits, d’inconnues et de conséquences, puis choisir les premières questions utiles.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr/apprendre/du-brief-a-la-proposition-commerciale/proposition-m01?resource=aff534d6-b630-430f-a415-fe485fcc58df&version=9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f&courseVersion=36d40b3e-3e9c-484b-888e-28601ee64d15",
+          "hreflang": []
+        }
+      ],
+      "suspectFixtureText": [],
+      "keyboardSkipLink": true,
+      "mobileMenu": {
+        "visible": true,
+        "linkCount": 3,
+        "noOverflow": true,
+        "escapeRestoresFocus": true
+      },
+      "course": {
+        "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+        "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/fr/parcours/du-brief-a-la-proposition-commerciale"
+      },
+      "anonymousStateResolved": true,
+      "trial": {
+        "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+        "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+        "courseVersionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/fr/apprendre/du-brief-a-la-proposition-commerciale/proposition-m01",
+        "title": "Comprendre le brief avant de rédiger"
+      },
+      "catalogueLanguageReturn": true,
+      "contextClosed": true
+    },
+    {
+      "locale": "fr",
+      "viewport": {
+        "width": 768,
+        "height": 1000
+      },
+      "stage": "COMPLETE",
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "reflow": [
+        {
+          "stage": "home",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        },
+        {
+          "stage": "course",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        },
+        {
+          "stage": "trial",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        }
+      ],
+      "metadata": [
+        {
+          "stage": "home",
+          "title": "Apprendre, produire et vérifier avec l’IA | ChatGPT Courses",
+          "description": "Choisissez une tâche, travaillez à partir de faits et vérifiez votre livrable. Parcours, guides et activités publiés.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr",
+          "hreflang": []
+        },
+        {
+          "stage": "course",
+          "title": "Du brief client à la proposition commerciale avec ChatGPT | ChatGPT Courses",
+          "description": "Un dossier fictif, six modules développés, des ressources Markdown et des vérifications explicites pour préparer puis adapter une proposition.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr/parcours/du-brief-a-la-proposition-commerciale",
+          "hreflang": []
+        },
+        {
+          "stage": "trial",
+          "title": "Comprendre le brief avant de rédiger | ChatGPT Courses",
+          "description": "Transformer le dossier fictif de Client R en un tableau de faits, d’inconnues et de conséquences, puis choisir les premières questions utiles.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr/apprendre/du-brief-a-la-proposition-commerciale/proposition-m01?resource=aff534d6-b630-430f-a415-fe485fcc58df&version=9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f&courseVersion=36d40b3e-3e9c-484b-888e-28601ee64d15",
+          "hreflang": []
+        }
+      ],
+      "suspectFixtureText": [],
+      "keyboardSkipLink": true,
+      "mobileMenu": {
+        "visible": true,
+        "linkCount": 3,
+        "noOverflow": true,
+        "escapeRestoresFocus": true
+      },
+      "course": {
+        "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+        "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/fr/parcours/du-brief-a-la-proposition-commerciale"
+      },
+      "anonymousStateResolved": true,
+      "trial": {
+        "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+        "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+        "courseVersionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/fr/apprendre/du-brief-a-la-proposition-commerciale/proposition-m01",
+        "title": "Comprendre le brief avant de rédiger"
+      },
+      "catalogueLanguageReturn": true,
+      "contextClosed": true
+    },
+    {
+      "locale": "fr",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "stage": "COMPLETE",
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "reflow": [
+        {
+          "stage": "home",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        },
+        {
+          "stage": "course",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        },
+        {
+          "stage": "trial",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "fr",
+          "h1Count": 1
+        }
+      ],
+      "metadata": [
+        {
+          "stage": "home",
+          "title": "Apprendre, produire et vérifier avec l’IA | ChatGPT Courses",
+          "description": "Choisissez une tâche, travaillez à partir de faits et vérifiez votre livrable. Parcours, guides et activités publiés.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr",
+          "hreflang": []
+        },
+        {
+          "stage": "course",
+          "title": "Du brief client à la proposition commerciale avec ChatGPT | ChatGPT Courses",
+          "description": "Un dossier fictif, six modules développés, des ressources Markdown et des vérifications explicites pour préparer puis adapter une proposition.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr/parcours/du-brief-a-la-proposition-commerciale",
+          "hreflang": []
+        },
+        {
+          "stage": "trial",
+          "title": "Comprendre le brief avant de rédiger | ChatGPT Courses",
+          "description": "Transformer le dossier fictif de Client R en un tableau de faits, d’inconnues et de conséquences, puis choisir les premières questions utiles.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/fr/apprendre/du-brief-a-la-proposition-commerciale/proposition-m01?resource=aff534d6-b630-430f-a415-fe485fcc58df&version=9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f&courseVersion=36d40b3e-3e9c-484b-888e-28601ee64d15",
+          "hreflang": []
+        }
+      ],
+      "suspectFixtureText": [],
+      "keyboardSkipLink": true,
+      "desktopNavigationVisible": true,
+      "course": {
+        "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+        "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/fr/parcours/du-brief-a-la-proposition-commerciale"
+      },
+      "anonymousStateResolved": true,
+      "trial": {
+        "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+        "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+        "courseVersionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/fr/apprendre/du-brief-a-la-proposition-commerciale/proposition-m01",
+        "title": "Comprendre le brief avant de rédiger"
+      },
+      "catalogueLanguageReturn": true,
+      "contextClosed": true
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "stage": "COMPLETE",
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "reflow": [
+        {
+          "stage": "home",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        },
+        {
+          "stage": "course",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        },
+        {
+          "stage": "trial",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        }
+      ],
+      "metadata": [
+        {
+          "stage": "home",
+          "title": "Learn, produce and verify with AI | ChatGPT Courses",
+          "description": "Choose a task, work from supplied facts and check your output. Published learning paths, guides and activities.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en",
+          "hreflang": []
+        },
+        {
+          "stage": "course",
+          "title": "From client brief to a clear proposal with ChatGPT | ChatGPT Courses",
+          "description": "A fictional case, six developed modules, Markdown resources and explicit checks to prepare and adapt a proposal.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en/courses/client-brief-to-proposal",
+          "hreflang": []
+        },
+        {
+          "stage": "trial",
+          "title": "Understand the brief before drafting | ChatGPT Courses",
+          "description": "Turn Client R’s fictional brief into facts, unknowns and consequences, then choose useful first questions.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en/learn/client-brief-to-proposal/proposal-m01?resource=aff534d6-b630-430f-a415-fe485fcc58df&version=9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f&courseVersion=36d40b3e-3e9c-484b-888e-28601ee64d15",
+          "hreflang": []
+        }
+      ],
+      "suspectFixtureText": [],
+      "keyboardSkipLink": true,
+      "mobileMenu": {
+        "visible": true,
+        "linkCount": 3,
+        "noOverflow": true,
+        "escapeRestoresFocus": true
+      },
+      "course": {
+        "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+        "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/en/courses/client-brief-to-proposal"
+      },
+      "anonymousStateResolved": true,
+      "trial": {
+        "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+        "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+        "courseVersionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/en/learn/client-brief-to-proposal/proposal-m01",
+        "title": "Understand the brief before drafting"
+      },
+      "catalogueLanguageReturn": true,
+      "contextClosed": true
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "stage": "COMPLETE",
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "reflow": [
+        {
+          "stage": "home",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        },
+        {
+          "stage": "course",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        },
+        {
+          "stage": "trial",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        }
+      ],
+      "metadata": [
+        {
+          "stage": "home",
+          "title": "Learn, produce and verify with AI | ChatGPT Courses",
+          "description": "Choose a task, work from supplied facts and check your output. Published learning paths, guides and activities.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en",
+          "hreflang": []
+        },
+        {
+          "stage": "course",
+          "title": "From client brief to a clear proposal with ChatGPT | ChatGPT Courses",
+          "description": "A fictional case, six developed modules, Markdown resources and explicit checks to prepare and adapt a proposal.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en/courses/client-brief-to-proposal",
+          "hreflang": []
+        },
+        {
+          "stage": "trial",
+          "title": "Understand the brief before drafting | ChatGPT Courses",
+          "description": "Turn Client R’s fictional brief into facts, unknowns and consequences, then choose useful first questions.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en/learn/client-brief-to-proposal/proposal-m01?resource=aff534d6-b630-430f-a415-fe485fcc58df&version=9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f&courseVersion=36d40b3e-3e9c-484b-888e-28601ee64d15",
+          "hreflang": []
+        }
+      ],
+      "suspectFixtureText": [],
+      "keyboardSkipLink": true,
+      "mobileMenu": {
+        "visible": true,
+        "linkCount": 3,
+        "noOverflow": true,
+        "escapeRestoresFocus": true
+      },
+      "course": {
+        "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+        "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/en/courses/client-brief-to-proposal"
+      },
+      "anonymousStateResolved": true,
+      "trial": {
+        "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+        "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+        "courseVersionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/en/learn/client-brief-to-proposal/proposal-m01",
+        "title": "Understand the brief before drafting"
+      },
+      "catalogueLanguageReturn": true,
+      "contextClosed": true
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "width": 768,
+        "height": 1000
+      },
+      "stage": "COMPLETE",
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "reflow": [
+        {
+          "stage": "home",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        },
+        {
+          "stage": "course",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        },
+        {
+          "stage": "trial",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        }
+      ],
+      "metadata": [
+        {
+          "stage": "home",
+          "title": "Learn, produce and verify with AI | ChatGPT Courses",
+          "description": "Choose a task, work from supplied facts and check your output. Published learning paths, guides and activities.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en",
+          "hreflang": []
+        },
+        {
+          "stage": "course",
+          "title": "From client brief to a clear proposal with ChatGPT | ChatGPT Courses",
+          "description": "A fictional case, six developed modules, Markdown resources and explicit checks to prepare and adapt a proposal.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en/courses/client-brief-to-proposal",
+          "hreflang": []
+        },
+        {
+          "stage": "trial",
+          "title": "Understand the brief before drafting | ChatGPT Courses",
+          "description": "Turn Client R’s fictional brief into facts, unknowns and consequences, then choose useful first questions.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en/learn/client-brief-to-proposal/proposal-m01?resource=aff534d6-b630-430f-a415-fe485fcc58df&version=9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f&courseVersion=36d40b3e-3e9c-484b-888e-28601ee64d15",
+          "hreflang": []
+        }
+      ],
+      "suspectFixtureText": [],
+      "keyboardSkipLink": true,
+      "mobileMenu": {
+        "visible": true,
+        "linkCount": 3,
+        "noOverflow": true,
+        "escapeRestoresFocus": true
+      },
+      "course": {
+        "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+        "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/en/courses/client-brief-to-proposal"
+      },
+      "anonymousStateResolved": true,
+      "trial": {
+        "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+        "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+        "courseVersionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/en/learn/client-brief-to-proposal/proposal-m01",
+        "title": "Understand the brief before drafting"
+      },
+      "catalogueLanguageReturn": true,
+      "contextClosed": true
+    },
+    {
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "stage": "COMPLETE",
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "reflow": [
+        {
+          "stage": "home",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        },
+        {
+          "stage": "course",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        },
+        {
+          "stage": "trial",
+          "noHorizontalOverflow": true,
+          "htmlLanguage": "en",
+          "h1Count": 1
+        }
+      ],
+      "metadata": [
+        {
+          "stage": "home",
+          "title": "Learn, produce and verify with AI | ChatGPT Courses",
+          "description": "Choose a task, work from supplied facts and check your output. Published learning paths, guides and activities.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en",
+          "hreflang": []
+        },
+        {
+          "stage": "course",
+          "title": "From client brief to a clear proposal with ChatGPT | ChatGPT Courses",
+          "description": "A fictional case, six developed modules, Markdown resources and explicit checks to prepare and adapt a proposal.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en/courses/client-brief-to-proposal",
+          "hreflang": []
+        },
+        {
+          "stage": "trial",
+          "title": "Understand the brief before drafting | ChatGPT Courses",
+          "description": "Turn Client R’s fictional brief into facts, unknowns and consequences, then choose useful first questions.",
+          "robots": "noindex, nofollow",
+          "canonical": "https://staging.chatgpt-courses.com/en/learn/client-brief-to-proposal/proposal-m01?resource=aff534d6-b630-430f-a415-fe485fcc58df&version=9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f&courseVersion=36d40b3e-3e9c-484b-888e-28601ee64d15",
+          "hreflang": []
+        }
+      ],
+      "suspectFixtureText": [],
+      "keyboardSkipLink": true,
+      "desktopNavigationVisible": true,
+      "course": {
+        "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+        "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/en/courses/client-brief-to-proposal"
+      },
+      "anonymousStateResolved": true,
+      "trial": {
+        "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+        "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+        "courseVersionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+        "path": "/en/learn/client-brief-to-proposal/proposal-m01",
+        "title": "Understand the brief before drafting"
+      },
+      "catalogueLanguageReturn": true,
+      "contextClosed": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-320-home.png",
+      "sha256": "7fcc09447e9acdd5676d890db24e0b8a4f39d520d8f334b00a260cd4e7439396",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-320-course.png",
+      "sha256": "f279b077e334891da0c8d97e6fb78e0f29622c4447fe5958f482e5d7a77cbd8e",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-320-trial.png",
+      "sha256": "7829167e1a770bbdb2516677ada8cb0ff71aa90f8b7f7ddefd0edbd9f89ae66c",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-390-home.png",
+      "sha256": "e86f44c2433a8d283706a9517c53d20701c02deed71ac41f10e830b879959267",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-390-course.png",
+      "sha256": "301fef202ff675b835aa8944d9d43953c04358b8c1439508f269d31a127f9fbc",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-390-trial.png",
+      "sha256": "4edf67a600619fbfe262b32027af2adfec54e40ae045070a570bba82bd949d75",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-768-home.png",
+      "sha256": "b5869f55322507dcc2446a986349a58a171f358d8e0359e428fa2aff17f90ff7",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-768-course.png",
+      "sha256": "aac797ed5f375380a63fdeb2c2e44e3fd4810cc27f59fdc84c33f0a9e4cff6c9",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-768-trial.png",
+      "sha256": "3781e2314ee3084754cd7bacf074ae76172acea4c4321bd672fed9fd131ecd63",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-1440-home.png",
+      "sha256": "d625f82c92740481de105fa425c270ebe6f5a2fc13f612cc5f0340bed71b5fe1",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-1440-course.png",
+      "sha256": "ea945bb6e46672ef6b74db838d23e1eca9207e44186940bb72c632dbaee23f44",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-1440-trial.png",
+      "sha256": "c1182c8c0938bed7ae0738399e0f46f8ddf83bda719fc586c6091c7d283bf88f",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-320-home.png",
+      "sha256": "d76d61e3ff5efb0a83c2c5cf340fc7a023eba713c3a15e57e3a4cd99b204ddbc",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-320-course.png",
+      "sha256": "0f9f6118c7aabcdff0ca3774e70e9a699703b0e9c7a2a55d628fbba5aaa7991c",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-320-trial.png",
+      "sha256": "207d2d1b2d29f2be386ca92ac2ba580b611714f959ba8c280014f6e47adecbef",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-390-home.png",
+      "sha256": "5b6ff313e831e73e418e65febb366cfa3a7f4af775b72247f52e89864b7086b4",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-390-course.png",
+      "sha256": "84f075ab74a2d1180bc30655dd167b152d13fa6c4e8b0c40f09896f4592e73d5",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-390-trial.png",
+      "sha256": "46add0bafdb48b94639dab88a371c28ddbac5713dbea29f0253c812247bf1ac4",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-768-home.png",
+      "sha256": "f142756e10943ec29783172d788eda56acb7bb18967d5b0cb1d7d6c003c7acb8",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-768-course.png",
+      "sha256": "cae875ab1a84f633bd6bb98bd5009771ec2ab2c811b025a0e44473ad3ccffc44",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-768-trial.png",
+      "sha256": "7a9ec97691f85f93b536c479837af29c7bced3942511948d0588a761d41c6cf3",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-1440-home.png",
+      "sha256": "79275404d2d65359e0a96ce875be04fa48f70d81a219b4e7253f6ab2bc3be2e4",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-1440-course.png",
+      "sha256": "779e99c19939e57eeebf9a6033a65af2b55304beea673d5c189cf12809915214",
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-1440-trial.png",
+      "sha256": "9c4ab89e3b6fe8d10dc7f190c79b6b557d8a7d5cff18216febf5b05ebfc32add",
+      "fullPage": false
+    }
+  ],
+  "directApiReads": [
+    {
+      "method": "GET",
+      "path": "/api/v1/catalog?locale=fr&page=0&pageSize=100",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/catalog?locale=en&page=0&pageSize=100",
+      "status": 200
+    }
+  ],
+  "boundaries": {
+    "mutatingRequestsForwarded": 0,
+    "externalOriginsAllowed": false,
+    "cookieHeadersForwarded": false,
+    "authorizationForwarded": false,
+    "accountsCreated": false,
+    "quizSubmitted": false,
+    "orderCreated": false,
+    "checkoutRequested": false
+  },
+  "browserVersion": "158.0.8127.18",
+  "browserClosed": true,
+  "completedAt": "2026-11-27T20:36:33.335Z"
+}

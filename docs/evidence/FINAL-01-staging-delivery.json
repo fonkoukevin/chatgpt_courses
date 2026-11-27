@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "phase": "FINAL-01",
+  "step": "staging-delivery-02",
+  "proofFamily": "FINAL_01_STAGING_DELIVERY_PUBLIC_V1",
+  "result": "deployed-restored-verified-and-ungated",
+  "assembledAt": "2026-11-27T19:39:16.996Z",
+  "observedThrough": "2026-11-27T19:35:54.073Z",
+  "assembly": {
+    "localFilesOnly": true,
+    "newRemoteProbe": false,
+    "sourceHashesVerified": true,
+    "privatePathsPublished": false,
+    "privateRowsPublished": false,
+    "secretValuesPublished": false
+  },
+  "runId": "0125a474-307d-4b12-a6a1-77ce49fd68ba",
+  "links": {
+    "pullRequest": "https://github.com/fonkoukevin/chatgpt_courses/pull/14",
+    "ci": "https://github.com/fonkoukevin/chatgpt_courses/actions/runs/46049725639",
+    "publication": "https://github.com/fonkoukevin/chatgpt_courses/actions/runs/46051105948",
+    "deployment": "https://github.com/fonkoukevin/chatgpt_courses/actions/runs/46056723462",
+    "firstAttempt": "FINAL-01-delivery-attempt-01.md"
+  },
+  "candidate": {
+    "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+    "manifestBytes": 399,
+    "schema": {
+      "before": 21,
+      "after": 21
+    },
+    "images": {
+      "schemaVersion": 1,
+      "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+      "web": {
+        "repository": "ghcr.io/fonkoukevin/chatgpt_courses/web",
+        "digest": "sha256:23e1ba89e4319acef5f613978cb8e2881fd17062dfed431c8c7dabb79384f406"
+      },
+      "api": {
+        "repository": "ghcr.io/fonkoukevin/chatgpt_courses/api",
+        "digest": "sha256:4a653b721764569fcab1b75031a73a254c40ab5675b7de76c4dfea175b5b87b6"
+      },
+      "schema": {
+        "min": 21,
+        "max": 21
+      }
+    }
+  },
+  "ci": {
+    "result": "passed",
+    "api": {
+      "tests": 293,
+      "suites": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scripts": {
+      "passed": 207,
+      "skipped": 0
+    },
+    "client": {
+      "passed": 135,
+      "skipped": 0
+    },
+    "browser": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "isolatedProductionChecks": 12,
+    "isolatedCleanupConfirmed": true,
+    "isolatedProductionChecksAreNotAProductionDeployment": true
+  },
+  "publication": {
+    "result": "passed",
+    "publicImmutableDigestsVerified": true,
+    "sourceLinkVerified": true,
+    "temporaryCredentialsRemoved": true
+  },
+  "deployment": {
+    "result": "passed",
+    "environment": "staging",
+    "migrationInvoked": true,
+    "imageBuildInvoked": false,
+    "healthSmokePassed": true,
+    "activePointerUpdated": true,
+    "dataRestoreInvoked": false,
+    "protectedEnvironmentChecked": true,
+    "defaultBranchProtected": true,
+    "reviewersConfigured": false,
+    "humanApprovalClaimed": false
+  },
+  "backup": {
+    "receiptSha256": "15becf8ab1ff524564a6054db950876b16707428b2250514e1fd78478d037bbd",
+    "sourceCommit": "07f4fc6e5dc38560d4a7f02358471f7ed909d663",
+    "authenticatedEncryption": true,
+    "cipherFiles": 31,
+    "filesCopiedToPcAndReturned": 32,
+    "metadataReceiptIncluded": true,
+    "pcCopyOutsideOneDrive": true,
+    "keyProtectedAndSeparate": true,
+    "allCopyAndReturnHashesVerified": true,
+    "nativeOffHostCopyObservedFieldKeptFalse": true,
+    "offHostCopyProvenBySeparateReceipts": true,
+    "copyOutProofSha256": "770db6d6f069ab196b412bb6583df2307b236d266f1da26fb3b1f316a5a90a3e",
+    "copyReturnProofSha256": "181dcd457ed4ee6a17a62c3c8afc553ff0e4102e56298de99428c84505470624",
+    "presignedPutExpiryWaitedNaturally": true,
+    "sourceQuiescedBeforeCapture": true
+  },
+  "restore": {
+    "result": "passed",
+    "isolatedFromSource": true,
+    "emptyTargetsObservedBeforeRestore": true,
+    "all85NonSessionTablesEqual": true,
+    "tablesCompared": 85,
+    "objectsCompared": 28,
+    "allObjectBytesHashesMimeAndDispositionEqual": true,
+    "authenticatedBeforeTargetWrites": true,
+    "sourceApiImageUsed": true,
+    "appWorkerMigrationAndProviderNotStarted": true,
+    "verificationContainersStopped": true,
+    "resourcesRetained": true,
+    "outboxPayloadDecryption": "no-non-null-sample",
+    "outboxMessageDecryptionExercised": false
+  },
+  "preservation": {
+    "nonSessionTablesComparedAtDeployedUngatedAndReadonly": 85,
+    "strictlyUnchangedTables": 84,
+    "workerException": {
+      "table": "refund_reconciliation_jobs",
+      "rowsBefore": 2,
+      "rowsAfter": 2,
+      "allowedFields": [
+        "state",
+        "lease_id",
+        "lease_until",
+        "next_attempt_at",
+        "updated_at"
+      ],
+      "stableFactsPreserved": true,
+      "attemptsAndErrorsUnchanged": true
+    },
+    "sessionTablesExcluded": 2,
+    "readyAssetRegistryUnchanged": true,
+    "allStoredObjectsComparedDuringDeployed": 28,
+    "originalOtherContainersUnchanged": 26,
+    "postDeliveryOtherContainersObserved": 28,
+    "newOwnStoppedRestoreContainers": 2,
+    "postgresContainerRecreated": true,
+    "postgresImageVolumeSecretsInitRolesPreserved": true,
+    "fullPostgresConfigAndHostConfigCompared": true,
+    "unknownFieldsIgnored": false,
+    "caddyOriginalBytesAndInodeRestored": true,
+    "caddyReloadOnly": true,
+    "legacyHostsPreserved": 4,
+    "oldApiWebNotRestarted": true,
+    "deliveryWindowClosed": true
+  },
+  "backupReuseBasis": {
+    "kind": "same-day-delivery-backup-with-post-ungate-preservation",
+    "backupSourceCommit": "07f4fc6e5dc38560d4a7f02358471f7ed909d663",
+    "currentSourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "schemaVersion": 21,
+    "backupAgeMs": 1001825,
+    "all85TablesComparedAfterUngate": true,
+    "onlyDeclaredWorkerFieldsAndSessionsExcepted": true,
+    "objectsComparedDuringDeployment": true,
+    "objectInventoryReexportedAfterUngate": false,
+    "interveningExternalObjectWriteAbsenceProven": false,
+    "copyReturnAndIsolatedRestoreLinked": true,
+    "newBackupCreated": false
+  },
+  "monitor": {
+    "mode": "one-time",
+    "canonicalMonitorSha256": "3fc136abb0d16f97d45ba58bd46020ce4e554b07ca74bba82038974fb38998f6",
+    "controlledToolSourceCommit": "07f4fc6e5dc38560d4a7f02358471f7ed909d663",
+    "maxBackupAgeSeconds": 86400,
+    "minDiskFreeBytes": 5368709120,
+    "observedAt": "2026-11-27T19:35:54.073Z",
+    "httpAvailable": true,
+    "backupAgeSeconds": 1131,
+    "diskFreeBytes": 49901068288,
+    "alerts": [],
+    "externalNotificationSent": false,
+    "externalHostLossDetectionObserved": false,
+    "scheduledMonitoringInstalled": false
+  },
+  "priorAttempt": {
+    "evidence": "FINAL-01-delivery-attempt-01.json",
+    "result": "ABORTED_BEFORE_GATE",
+    "failedReceiptsPreserved": true,
+    "cause": "Complete Docker Mounts lists had variable order; exact old hashes were reconstructed by permutation.",
+    "correction": "V2 hashes complete Mounts entries sorted only by validated unique Destination; all fields and other guards remain compared.",
+    "applicationOrPublishedImagesChangedByCorrection": false
+  },
+  "phaseReceipts": [
+    {
+      "phase": "preflight",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:09:49.314Z",
+      "nativeReceiptSha256": "0c287515ccb103db3c9f39c2375098d0b6b19202925404f2bdf50064ecafca03"
+    },
+    {
+      "phase": "gate",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:10:08.577Z",
+      "nativeReceiptSha256": "03cbb52dd99e82ae86184d34cd8c8a528bcf406eae3757140d676c4865b08eb9"
+    },
+    {
+      "phase": "quiesce",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:10:37.178Z",
+      "nativeReceiptSha256": "5604d0a2c0b320bdd6ddb89e7ec7b176fb8e6cb92e5ef656b33248b50c297998"
+    },
+    {
+      "phase": "expiry",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:15:51.664Z",
+      "nativeReceiptSha256": "10804fa3910dce0a9e26f685e0551cd08656a0a1290794c75340db4b3c2c41c7"
+    },
+    {
+      "phase": "drain",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:16:25.037Z",
+      "nativeReceiptSha256": "c55c495a7b0954cc86471eb693d82747ba2cf114fce19e3c6392fdeb95da0e23"
+    },
+    {
+      "phase": "capture",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:17:12.593Z",
+      "nativeReceiptSha256": "0310e30ea6962e39b62376d10b3f22a8f8aaeb86b2d76102ef07c8afa28823e6"
+    },
+    {
+      "phase": "offhost",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:20:11.298Z",
+      "nativeReceiptSha256": "62050119db8ce53b0902afedde4af71b1a732cfe9ab518dba0a0777d6b020aef"
+    },
+    {
+      "phase": "authenticate",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:22:01.087Z",
+      "nativeReceiptSha256": "324b6706d593bbd91fdd4ba220cc2b41c3273270dcf1e33a6179d80d0cdcfdc9"
+    },
+    {
+      "phase": "restore",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:23:16.756Z",
+      "nativeReceiptSha256": "fa04bfc129a8c48e32ddbdfca7f4c92e76fd35beff81ea123aa4e704bcecd56e"
+    },
+    {
+      "phase": "ready",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:24:35.710Z",
+      "nativeReceiptSha256": "f224bc9d27419279c8fccfb7bee1ff5b1276e185377c63c67d9f2ce9c34ea53c"
+    },
+    {
+      "phase": "deployed",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:31:00.433Z",
+      "nativeReceiptSha256": "27028e0b6a219f4c08fbdd05aa04f2a4ff70e7fe3e0ed284346871c3a9de94f3"
+    },
+    {
+      "phase": "ungated",
+      "result": "passed",
+      "observedAt": "2026-11-27T19:33:37.284Z",
+      "nativeReceiptSha256": "2ffba09bfb19fd1a4a6277e066b4101dacf51af44eaddf5f6aca3330d5a0a82a"
+    }
+  ],
+  "sources": [
+    {
+      "role": "completed-delivery-handoff",
+      "sha256": "61eb33568774c89897240d2dff39033ed69b421727fe388a2dc7d180dd7179ea"
+    },
+    {
+      "role": "ready-handoff",
+      "sha256": "32002bba4200f9f6467ab09d3871bb743df497558c373d249501e5dcd44c24a6"
+    },
+    {
+      "role": "phase-preflight-transport",
+      "sha256": "6f5aaea2ad6e8245ca19051f7428a54f574f49dac21477d9479ac4a890c7a8a3"
+    },
+    {
+      "role": "phase-preflight-native",
+      "sha256": "0c287515ccb103db3c9f39c2375098d0b6b19202925404f2bdf50064ecafca03"
+    },
+    {
+      "role": "phase-gate-transport",
+      "sha256": "008f0026cf6a5d74ed23a8c126dd8123a5b6c76142bea50d523b5554da6f5ac7"
+    },
+    {
+      "role": "phase-gate-native",
+      "sha256": "03cbb52dd99e82ae86184d34cd8c8a528bcf406eae3757140d676c4865b08eb9"
+    },
+    {
+      "role": "phase-quiesce-transport",
+      "sha256": "c25dd01004b5ed559be96e176fcc1a0cd16fe8f19d3273cf503733d0e806eb9f"
+    },
+    {
+      "role": "phase-quiesce-native",
+      "sha256": "5604d0a2c0b320bdd6ddb89e7ec7b176fb8e6cb92e5ef656b33248b50c297998"
+    },
+    {
+      "role": "phase-expiry-transport",
+      "sha256": "5eeedca0f814545ac68e6e5ade264886f41401d1ea04b1d002bbf07fe8441270"
+    },
+    {
+      "role": "phase-expiry-native",
+      "sha256": "10804fa3910dce0a9e26f685e0551cd08656a0a1290794c75340db4b3c2c41c7"
+    },
+    {
+      "role": "phase-drain-transport",
+      "sha256": "798fdc19be6f8b34d5eb3f3dc21424aa376cc0ebe003df4fdb505fb5a592c83e"
+    },
+    {
+      "role": "phase-drain-native",
+      "sha256": "c55c495a7b0954cc86471eb693d82747ba2cf114fce19e3c6392fdeb95da0e23"
+    },
+    {
+      "role": "phase-capture-transport",
+      "sha256": "3812b0daf839f9da2978a125a25fe0f43eea7642209e8bca0b2bb085b02823be"
+    },
+    {
+      "role": "phase-capture-native",
+      "sha256": "0310e30ea6962e39b62376d10b3f22a8f8aaeb86b2d76102ef07c8afa28823e6"
+    },
+    {
+      "role": "phase-offhost-transport",
+      "sha256": "363f36ae30bd1651447c31d76495fa0572f020b37dbc66215c25e486d624512b"
+    },
+    {
+      "role": "phase-offhost-native",
+      "sha256": "62050119db8ce53b0902afedde4af71b1a732cfe9ab518dba0a0777d6b020aef"
+    },
+    {
+      "role": "phase-authenticate-transport",
+      "sha256": "0813c86002854b40d63a03d75f5a6a4e4c839ee48816fec04323fd0e7eae9188"
+    },
+    {
+      "role": "phase-authenticate-native",
+      "sha256": "324b6706d593bbd91fdd4ba220cc2b41c3273270dcf1e33a6179d80d0cdcfdc9"
+    },
+    {
+      "role": "phase-restore-transport",
+      "sha256": "ac8f5d1ad5e0271886dd4b4f599b34515d3923e0b2048a82cc45f6406932c277"
+    },
+    {
+      "role": "phase-restore-native",
+      "sha256": "fa04bfc129a8c48e32ddbdfca7f4c92e76fd35beff81ea123aa4e704bcecd56e"
+    },
+    {
+      "role": "phase-ready-transport",
+      "sha256": "d5b6d78409462bdfa0ebbafe44f68763f7552075faa89bdcc35eb07086ed2532"
+    },
+    {
+      "role": "phase-ready-native",
+      "sha256": "f224bc9d27419279c8fccfb7bee1ff5b1276e185377c63c67d9f2ce9c34ea53c"
+    },
+    {
+      "role": "phase-deployed-transport",
+      "sha256": "de8dee592b8d03e51b5135925687325c6a20f31df6daa139c5cbde7a04ddf920"
+    },
+    {
+      "role": "phase-deployed-native",
+      "sha256": "27028e0b6a219f4c08fbdd05aa04f2a4ff70e7fe3e0ed284346871c3a9de94f3"
+    },
+    {
+      "role": "phase-ungated-transport",
+      "sha256": "6339add6d26ab4b32d62b6efd1589c4d69fd33b75ad7dfb9d176ffa2133d728d"
+    },
+    {
+      "role": "phase-ungated-native",
+      "sha256": "2ffba09bfb19fd1a4a6277e066b4101dacf51af44eaddf5f6aca3330d5a0a82a"
+    },
+    {
+      "role": "post-ungate-current-release-readonly",
+      "sha256": "1156fdad596be7d32a60d8076814690c2c7802e3aba489d4e2ea2ae1dab0e1b3"
+    },
+    {
+      "role": "post-ungate-readonly-transport",
+      "sha256": "1d20ff9015d560a4dacfad1af2fa4abff2cf4dfef8bacbe0253b11966c99d25e"
+    },
+    {
+      "role": "canonical-monitor-observation",
+      "sha256": "8ceff496dbed9ba71ac3eecfb0caeaeaca0b9786f3af1addc1804309e2edf033"
+    },
+    {
+      "role": "copy-out-actual-proof",
+      "sha256": "770db6d6f069ab196b412bb6583df2307b236d266f1da26fb3b1f316a5a90a3e"
+    },
+    {
+      "role": "copy-return-actual-proof",
+      "sha256": "181dcd457ed4ee6a17a62c3c8afc553ff0e4102e56298de99428c84505470624"
+    },
+    {
+      "role": "native-backup-bundle-receipt",
+      "sha256": "15becf8ab1ff524564a6054db950876b16707428b2250514e1fd78478d037bbd"
+    },
+    {
+      "role": "main-ci-verified-summary",
+      "sha256": "a6e6fb310105c629087107a77a255d2ab49044b3b026d69b074530bd9c50bbbe"
+    },
+    {
+      "role": "main-ci-github-run",
+      "sha256": "3e18979ef149172147e28bf8c71b5275244f2ef4dffeb3b4204e03c3b5f71100"
+    },
+    {
+      "role": "pull-request-14-merge",
+      "sha256": "767d7711415affa564eee3033546de6b4f836d45205fbb7e5f368b1142355ca1"
+    },
+    {
+      "role": "publication-workflow-artifact",
+      "sha256": "409c2988304ac46d5431bf61974d805334ebd80168dc50dacd808b6852c015a8"
+    },
+    {
+      "role": "publication-independent-digest-observation",
+      "sha256": "e4b3210d624f9772bdfdefcca665ce34207fc109e71bbff6062cf55d7ddb9331"
+    },
+    {
+      "role": "deployment-artifact-deployment.json",
+      "sha256": "1e9bd74b0d677cbd07755f12e7c70d343ea81d313b113806bdcb975cd4b684e9"
+    },
+    {
+      "role": "deployment-artifact-guard.json",
+      "sha256": "8e30bcdcf554ba5285c241be67d2c33afddddfd3242a7486c4897d3d1eb9ac57"
+    },
+    {
+      "role": "deployment-artifact-release-manifest.json",
+      "sha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d"
+    },
+    {
+      "role": "public-first-attempt-evidence",
+      "sha256": "21add30d9cf7e5e9d43d33cd6905715e21f6cd74b26d5ce3f51badef81c34f03"
+    },
+    {
+      "role": "private-protocol-v2-validation",
+      "sha256": "886b2733ebbdc6fa3caedee9b40d1f0731c5a408f2f4c368138e66470eed8393"
+    }
+  ],
+  "statusAtEvidenceBoundary": {
+    "humanReview": "pending",
+    "cmsPerformed": false,
+    "contentVersion2PublicationPerformed": false,
+    "accountCreated": false,
+    "commercialActivation": false,
+    "livePaymentPerformed": false,
+    "productionDeploymentPerformed": false,
+    "historicalAccessIncidentsClosed": false
+  },
+  "limitations": [
+    "No non-null outbox payload sample was present; restored message decryption was not exercised.",
+    "Sessions and only the five declared operational refund job fields are excepted; all other non-session table facts were compared.",
+    "The object inventory was compared during deployed; no re-export after ungate or universal absence of external writes is claimed.",
+    "The same-day backup predates any later CMS technical actor or content publication.",
+    "The monitor is a single observation; no scheduled monitoring, external notification or host-loss detection was commissioned.",
+    "Human editorial approval, learner trial and historical access incident resolution are not established by this delivery."
+  ]
+}

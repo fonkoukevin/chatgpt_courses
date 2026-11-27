@@ -18,6 +18,8 @@ L’utilisateur autorise aussi explicitement la mise à disposition P18 FR/EN et
 
 Livraison réellement observée le même jour : source `07f4fc6`, manifeste `c2e104d0…`, schéma21 et cinq services sains ; P18 publié et sélectionné en FR/EN, six modules gratuits sur la recette. Sauvegarde chiffrée hors hôte, restauration isolée, préservation des autres applications et retrait du gate sont vérifiés. Les quatre parcours navigateur sur1440/390px, copies et exports passent ; vingt captures sont examinées. Les incidents et limites restent dans la [preuve de livraison](evidence/AUD-01-05-staging.md).
 
+Complément du **27 novembre 2026 — FINAL-01** : source `5bd59c64`, manifeste `fa3eafe…`, mêmes digests publiés puis déployés sans rebuild, schéma21→21. Nouvelle sauvegarde chiffrée,32 fichiers copiés hors hôte et restauration85 tables/28 objets ; [livraison observée](evidence/FINAL-01-staging-delivery.md). La publication distincte du cours/M06 v2 FR/EN conserve l’historique et les18 fichiers, avec nouvelle comparaison des85 tables et de tous les objets avant clôture ; [preuve CMS](evidence/FINAL-01-cms-publication.md). Les fenêtres sont fermées et la [recette publique finale](evidence/FINAL-01-staging-qa.md) est vérifiée. Production/LIVE, revue humaine et politique d’exploitation restent distincts ; la préparation P22/P23 est dans [FINAL-01-operations](evidence/FINAL-01-operations.md).
+
 | Environnement | Données et services | Objet |
 | --- | --- | --- |
 | Local | Données fictives, PostgreSQL local, Mailpit, S3 compatible local ; Stripe test ou adaptateur contrôlé. | Développer et vérifier sans effet commercial. |

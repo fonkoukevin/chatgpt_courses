@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "phase": "FINAL-01",
+  "step": "cms-open-attempt-01",
+  "proofFamily": "FINAL_01_CMS_OPEN_ATTEMPT_PUBLIC_V1",
+  "result": "first-opening-refused-and-abandoned-before-gate",
+  "assembledAt": "2026-11-27T20:18:08.687Z",
+  "historicalDecisionBoundary": "2026-11-27T20:15:14.946Z",
+  "assembly": {
+    "localFilesOnly": true,
+    "newNetworkProbe": false,
+    "newTestsRun": false,
+    "allSourceFileHashesVerified": true,
+    "privatePathsPublished": false,
+    "accountOrRowFingerprintsPublished": false
+  },
+  "initialAttempt": {
+    "result": "failed-or-unconfirmed",
+    "code": "FINAL_CMS_APPLY_UNCONFIRMED",
+    "automaticRetry": false,
+    "automaticUngate": false,
+    "gateActivationConfirmed": false,
+    "applyActorCreated": false,
+    "cmsApplyLaunched": false,
+    "contentPublicationPerformed": false,
+    "onlyCopiedOperatorModules": 3
+  },
+  "localCause": {
+    "kind": "duplicate-binding-in-generated-data-url-module",
+    "duplicateBinding": "result",
+    "originalGeneratedModuleSyntaxExit": 1,
+    "correctedGeneratedModuleSyntaxExit": 0,
+    "correction": "Export the existing proof binding as result rather than declare another result variable.",
+    "uniqueDeltaAndInverseBytesVerified": true,
+    "contractsPassed": 2,
+    "originalTransportAndFailuresPreserved": true,
+    "localValidationDidNotObserveRemoteState": true,
+    "applicationCodeChanged": false
+  },
+  "readOnlyDiagnosis": {
+    "result": "observed-readonly",
+    "healthyServices": 5,
+    "otherContainers": 28,
+    "tablesCompared": 85,
+    "all85RowsBPreserved": true,
+    "originalCaddyBytesAndInodePreserved": true,
+    "frenchPublicPageStatus": 200,
+    "cmsGlobalLockAbsent": true,
+    "cmsDataWorkspaceAbsent": true,
+    "copiedOperatorModules": 3,
+    "mutationPerformed": false,
+    "initialRuntimeComparison": {
+      "method": "JSON.stringify without canonical key ordering",
+      "flag": false,
+      "semanticDifferenceEstablished": false
+    }
+  },
+  "abandonPreparation": {
+    "initialHelperIssue": "The API did not expose a.command.",
+    "initialHelperSupersededBeforeAnyExecution": true,
+    "initialFilesPreserved": true,
+    "correction": "Fixed bounded direct process call for the exact directory rename.",
+    "correctedContractsPassed": 4,
+    "correctedGeneratedProgramSyntaxPassed": true,
+    "noArchivePerformedByPreparation": true
+  },
+  "controlledAbandon": {
+    "result": "abandoned-before-gate",
+    "all85RowsBPreserved": true,
+    "scope": {
+      "healthyServices": 5,
+      "otherContainers": 28,
+      "tables": 85
+    },
+    "runtimeCanonicalMatchesOriginal": true,
+    "originalCaddyBytesAndInodePreserved": true,
+    "archivedModules": 3,
+    "directoryInodePreserved": true,
+    "moduleInodesAndHashesPreserved": true,
+    "originalLocalExecutorLockArchivedWithExactBytes": true,
+    "originalResultsPreserved": true,
+    "caddyMutationPerformed": false,
+    "reloadPerformed": false,
+    "containerMutationPerformed": false,
+    "postgresMutationPerformed": false,
+    "s3Used": false,
+    "cmsPublicationPerformed": false,
+    "applyActorCreated": false,
+    "automaticRetry": false
+  },
+  "secondOpening": {
+    "separatelyAuthorized": true,
+    "maxNewOpenCalls": 1,
+    "newIntentAndResultRequired": true,
+    "freshSameSsh85TableRecheckRequired": true,
+    "resultIncludedInThisHistoricalProof": false,
+    "publicationResultClaimed": false
+  },
+  "humanReview": "pending",
+  "publicationAtDecisionBoundary": "pending",
+  "commercialActivation": false,
+  "productionDeploymentPerformed": false,
+  "links": {
+    "firstCmsPreflightRefusal": "FINAL-01-cms-preflight-attempt-01.md",
+    "stagingDelivery": "FINAL-01-staging-delivery.md"
+  },
+  "sourceProofFiles": [
+    {
+      "role": "first-open-stop-index",
+      "sha256": "c5c47c32573ce0a9c7864abf3d0d483a8eebd4dd63607c8729cf6b6a4f138339"
+    },
+    {
+      "role": "first-open-nativeStdout",
+      "sha256": "6cc8d5b2f28a6b0188a4f93078c8c900accb7a2e4dd89836d81fb065b901aeb4"
+    },
+    {
+      "role": "first-open-transportEnvelope",
+      "sha256": "7992f21b56663a6edd4ff5bef785e711a458cbcd4a404852ab7d332e57df4664"
+    },
+    {
+      "role": "first-open-commandReceipt",
+      "sha256": "23eb84767a36f2e8a7c5ac5a65c5d3970d3c78beac32ef4f464f01392d1849aa"
+    },
+    {
+      "role": "first-open-commandIntent",
+      "sha256": "072e2594cb48314ea4fb867497e4e2fb81d18ecdd5c76e12cddc82b58aafffdf"
+    },
+    {
+      "role": "first-open-openSpec",
+      "sha256": "433dc469bcd881f1574d7c457980ee1cd97726cd162d732bf54556ccf70b634c"
+    },
+    {
+      "role": "first-open-frozenModules",
+      "sha256": "b4843d3c46e92005c1ff24e5ac6ef63f119d6c478f4b54f62ace48a72a413e73"
+    },
+    {
+      "role": "first-open-failed-payload",
+      "sha256": "8f89231b47777c2539eb32fb2ba52d91c22ae8bedbaff4656a22fa682c2d7c5c"
+    },
+    {
+      "role": "export-alias-local-validation",
+      "sha256": "6685fe0f3e22ed1cab0babafef571901ad004c53906901758a1fecc8e2effb98"
+    },
+    {
+      "role": "export-alias-original",
+      "sha256": "6866b9280d9ede124bbb93cfb09b812bb89381f6e546d58eb03a9ae1a0bb5ad8"
+    },
+    {
+      "role": "export-alias-clone",
+      "sha256": "bf5fdfa10865c6d184a486e5251602444e086fa3914df8e4260d905042afb0dc"
+    },
+    {
+      "role": "export-alias-baseline",
+      "sha256": "04263344c5ac9c7052bd756997b1dc13a9f2be1acefed044e06ec6a776e89f57"
+    },
+    {
+      "role": "export-alias-derivation",
+      "sha256": "65e9f10312ec537d5ac02e3745b95e794346b7432ea02ce178ec58ef45a909fa"
+    },
+    {
+      "role": "export-alias-originalDecodedModule",
+      "sha256": "e19ad45c5bc997a0385f1f8435190dff69dc493acb5a3db9a54919332d67e282"
+    },
+    {
+      "role": "export-alias-correctedDecodedModule",
+      "sha256": "9f1bae02abe134125d5852eda482891866eca844da8805c57bc482fc3d6a1200"
+    },
+    {
+      "role": "export-alias-originalStderr",
+      "sha256": "ae37b12b2fd7fc9ecded11b5f1f0d8550aac86322b2c32bc6edb9f559b331ca3"
+    },
+    {
+      "role": "export-alias-correctedStderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "role": "export-alias-contracts",
+      "sha256": "ff4e14bb0edd434e32114767404242989b15a9ce276041980f244ad68d5a4631"
+    },
+    {
+      "role": "root-readonly-state-diagnosis",
+      "sha256": "32de6df8788803e4f1cf8f3162a14870467e7012cd4aafb71a7d6342a7dcd8b5"
+    },
+    {
+      "role": "corrected-abandon-local-preparation",
+      "sha256": "4fb9944f072bd8e8150a350d59e60950ec8d5d8172038a7b4ee9bec6d7acd26c"
+    },
+    {
+      "role": "corrected-abandon-prepare.mjs",
+      "sha256": "cf6149e9f81c2b9f89e526487302b5e49629b99b660e941c6810badaf79450b4"
+    },
+    {
+      "role": "corrected-abandon-contract.test.mjs",
+      "sha256": "b94a7e71035f9273f048964ec148193586f864327b3f766256c1cdaf4e3d5c66"
+    },
+    {
+      "role": "corrected-abandon-generated-actual.private.mjs",
+      "sha256": "b4cda273e7e73eae2026f53aa2be960e009320a1caece546d6d54d2dda0a1b4f"
+    },
+    {
+      "role": "corrected-abandon-OPERATE.md",
+      "sha256": "b2476ec989635541b19267c56c4d1135999779f98255d280743b5e96a9c575ed"
+    },
+    {
+      "role": "corrected-abandon-contracts-current.private.log",
+      "sha256": "040c7105e3a3229ae47bc9968004d84e1a435a1f1ecdd6dc02b329058f4d4249"
+    },
+    {
+      "role": "initial-abandon-preparation-preserved",
+      "sha256": "2b7ec57a327d3e2d44f3d1c8d56ad3135a245a96127ad98f5c8ed470313525ef"
+    },
+    {
+      "role": "initial-abandon-prepare.mjs",
+      "sha256": "4d9f6ff4bf0180c74167177fabe56f6897ce3db31f36e4cb0443152a3cd1346d"
+    },
+    {
+      "role": "initial-abandon-contract.test.mjs",
+      "sha256": "690dcb5af452d977b62e90f706a30ec728aa7d61879c54265981f2d8766a71b0"
+    },
+    {
+      "role": "initial-abandon-generated-actual.private.mjs",
+      "sha256": "c2b1b042f90f89d71c76480699da5b1e8cd669295ca4813c80fda670a60607ce"
+    },
+    {
+      "role": "initial-abandon-OPERATE.md",
+      "sha256": "1413c6012e47d532a2b2d5fea7e478345cbf9675a18b32a35e28a9b0373dc7cd"
+    },
+    {
+      "role": "root-controlled-abandon-completion",
+      "sha256": "1a1427272583659cc91d2a67b684b9075f12a24978fdd23625dfae6478beb467"
+    },
+    {
+      "role": "native-controlled-abandon-receipt",
+      "sha256": "7670b1115e6024f66e8dfcfd48f4257c6d8d79f315dd835f908b229bd29ad9be"
+    },
+    {
+      "role": "actual-controlled-abandon-program",
+      "sha256": "1b05579576345eb22a61da575741f442a55b61e08eb660b6e9fefbfece2692a7"
+    },
+    {
+      "role": "archived-original-local-executor-lock",
+      "sha256": "01286ccc8f5ba445b43ea06b47ba09581d5cdffaa3be1afb4fb6d1d0cf9cf483"
+    },
+    {
+      "role": "root-controlled-abandon-intent",
+      "sha256": "8fb24b957d100e9dc0e0378bcf7d4691ec8daa0b97dd5eb5ea266b0d00cf1a7a"
+    },
+    {
+      "role": "root-controlled-abandon-transport",
+      "sha256": "120f5727b522a22baed591560b42f5bfad5f44eaf007b555d577279a736e6d8b"
+    },
+    {
+      "role": "root-controlled-abandon-wrapper",
+      "sha256": "306296baf1dd6a5b85b361082c76d639afbb92e407176f124de834edf2bf2984"
+    },
+    {
+      "role": "second-open-root-authorization",
+      "sha256": "2e063e1ee96f57a1bc773e08d7a3c6e6e4c1438c7ec9f6a40150897fbbffe10c"
+    },
+    {
+      "role": "previous-technical-publication-authorization",
+      "sha256": "803ccf0338fec2ac7400bbf3184d8cd6e9c5920c7ad8a9f6a107e0c0aa6de1cc"
+    }
+  ]
+}

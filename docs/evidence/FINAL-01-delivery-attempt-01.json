@@ -1,0 +1,69 @@
+{
+  "phase": "FINAL-01",
+  "step": "delivery-attempt-01",
+  "result": "failed-before-gate-closed-safely",
+  "assembledAt": "2026-11-27T19:07:18.209Z",
+  "runId": "f66515e6-9f92-48ba-bc3a-f76d58acb292",
+  "candidate": {
+    "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d"
+  },
+  "sourceStillActive": {
+    "sourceCommit": "07f4fc6e5dc38560d4a7f02358471f7ed909d663",
+    "manifestSha256": "c2e104d0db69433fe67bfdabd055c58ab495f0d98092c9fa5f045d55106087fc",
+    "schemaVersion": 21
+  },
+  "failure": {
+    "phase": "gate",
+    "code": "AUD_BACKUP_OTHER_CONTAINERS_CHANGED",
+    "observedAt": "2026-11-27T18:46:47.495Z",
+    "proofSha256": "7016fb79b4dd92045b2e70bb86f85154cbecabb6d2db33ef0e7b9c16b6a60bb4",
+    "automaticRetry": false
+  },
+  "diagnosis": {
+    "containersCompared": 26,
+    "inventoryAndOtherCategoriesPreserved": true,
+    "allCompleteMountEntryMultisetsEqual": true,
+    "allLegacyHashesExactlyReconstructedByPermutation": true,
+    "listsChangingOrderBetweenTwoReads": 7,
+    "unknownMountFieldsRetained": true,
+    "rawMountValuesReturned": false,
+    "remoteMutationPerformed": false,
+    "proofSha256": "ffd6f8a977c895d48fe1c97f7f3e9b631ccf329c70535b3712d29ef9b262a91c"
+  },
+  "closure": {
+    "result": "ABORTED_BEFORE_GATE",
+    "abortedAt": "2026-11-27T18:58:17.071Z",
+    "healthyServices": 5,
+    "gateNeverApplied": true,
+    "apiWebNeverStopped": true,
+    "backupCreated": false,
+    "databaseOrObjectDataTouched": false,
+    "archivedRemoteLocks": [
+      {
+        "kind": "global-window",
+        "sha256": "0c7e2cbf09d14ed017a50ee644097b7839300365d310cdf3243f9410855c8905",
+        "bytes": 292
+      },
+      {
+        "kind": "remote-executor",
+        "sha256": "2a82a5793e1d8505f67dc5120bd12eb31787d2d59c837b579a5fd28cc2cb53a7",
+        "bytes": 209
+      }
+    ],
+    "failedReceiptsPreserved": true,
+    "unusedRecoveryKeyRetained": true,
+    "nativeReceiptSha256": "9aa1b18d7d0ec0e59f41b2421af8035023db0c27ee9c90c01e3c5744851e9aa2",
+    "envelopeSha256": "cc65cc77f26eec80c1a3909c1df4de03991163cbd18a3ca7574ff49021fad00d"
+  },
+  "disposition": {
+    "firstAttemptRemainsFailed": true,
+    "privateProtocolV2Only": "Sort the complete Mounts list by validated unique Destination before hashing; retain every field and all other controls.",
+    "applicationCodeChangedByCorrection": false,
+    "imagesRepublishedByCorrection": false,
+    "newRunId": "0125a474-307d-4b12-a6a1-77ce49fd68ba",
+    "newExecutionClaimedByThisProof": false,
+    "historicalAccessIncidentsClosed": false,
+    "commercialActivation": false
+  }
+}

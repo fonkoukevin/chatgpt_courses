@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 21,
+  "phase": "FINAL-01",
+  "step": "cms-preflight-attempt-01",
+  "proofFamily": "FINAL_01_CMS_PREFLIGHT_ATTEMPT_PUBLIC_V1",
+  "result": "refused-before-actor-and-preserved",
+  "assembledAt": "2026-11-27T19:50:24.266Z",
+  "evidenceBoundary": "2026-11-27T19:46:55.355Z",
+  "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+  "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+  "assembly": {
+    "localFilesOnly": true,
+    "newNetworkAccess": false,
+    "newTestsRun": false,
+    "sourceFileHashesVerified": true,
+    "accountFingerprintsPublished": false,
+    "accountIdentifiersPublished": false,
+    "privatePathsPublished": false,
+    "privateTextPublished": false
+  },
+  "cmsDry": {
+    "code": "NON_SYNTHETIC_DATASET_REFUSED_BEFORE_ACTOR",
+    "preflightResult": "passed-readonly-runtime-observation",
+    "refusalReason": "One existing account is outside the historical fixture-family regular expression.",
+    "observedAt": "2026-11-27T19:41:51.244Z",
+    "accounts": 32,
+    "accountsOutsideHistoricalRegex": 1,
+    "translations": 84,
+    "pedagogicalVersions": 49,
+    "assets": 29,
+    "invalidMigrations": 0,
+    "actorCreated": false,
+    "actorLifecycleStarted": false,
+    "registrationPerformed": false,
+    "loginPerformed": false,
+    "contentMutations": 0,
+    "cleanupOrSession401Claimed": false,
+    "afterDrySnapshotBCreated": false,
+    "deltasComputed": false,
+    "rateLimitComparisonPerformed": false,
+    "gateOpened": false,
+    "originalOperatorLockRetained": true,
+    "rootApprovalLedgerCreated": false,
+    "applyAuthorized": false,
+    "automaticRetry": false
+  },
+  "accountProvenance": {
+    "locallyAttributedAccounts": 30,
+    "unattributedAccounts": 2,
+    "attributedByStatus": {
+      "DISABLED": 26,
+      "ACTIVE": 4
+    },
+    "attributedByFamilyAndStatus": {
+      "p21-actors-editor:DISABLED": 10,
+      "p21-actors-operator:DISABLED": 6,
+      "p21-actors-notifier:DISABLED": 7,
+      "p18-staging-editor:DISABLED": 3,
+      "p21-core:ACTIVE": 4
+    },
+    "outsideRegexAccountProvenance": "unknown",
+    "exactOutsideRegexRowMatchedToSnapshotAInRam": true,
+    "otherUnattributedAccountConformsToRegex": true,
+    "allAccountsSyntheticClaimed": false,
+    "fixtureOrPersonClassificationClaimed": false
+  },
+  "diagnosticAttempts": [
+    {
+      "attempt": 1,
+      "result": "failed-before-sql",
+      "cause": "SyntaxError in the generated JavaScript program",
+      "transportExitStatus": 1,
+      "nativeStdoutEmpty": true,
+      "originalEvidencePreserved": true
+    },
+    {
+      "attempt": 2,
+      "result": "refused",
+      "code": "READ_ONLY_DOCKER_OR_SQL",
+      "transportExitStatus": 1,
+      "originalEvidencePreserved": true
+    },
+    {
+      "attempt": 3,
+      "result": "passed-read-only",
+      "transportExitStatus": 0,
+      "mutationPerformed": false,
+      "originalEvidencePreserved": true
+    }
+  ],
+  "localDiagnosisCorrection": {
+    "causeEstablished": "Two replacement-string substitutions interpreted the JavaScript special replacement sequence for the suffix after a match.",
+    "replacementSequence": "$'",
+    "firstCorrection": "Callback replacement at the generated JavaScript insertion level; original syntax failure retained.",
+    "secondCorrection": "Callback replacement at the SQL fragment level, plus assertions preserving the historical regex and a single ROLLBACK.",
+    "generatedSyntaxRequiredBeforeSsh": true,
+    "rootReportedSyntaxChecksPassed": true,
+    "checksNotRepeatedByThisAssembly": true,
+    "accountOrCmsMutationPerformed": false
+  },
+  "nextStep": {
+    "status": "preparing-only",
+    "action": "Preserve the exact unclassified singleton by identity and complete row fingerprints, alongside all 85 non-session tables.",
+    "changeUnknownAccount": false,
+    "assignOrChangeItsRoles": false,
+    "broadenHistoricalRegex": false,
+    "newDryOrCmsExecutionClaimed": false
+  },
+  "humanReview": "pending",
+  "commercialActivation": false,
+  "productionDeploymentPerformed": false,
+  "links": {
+    "stagingDelivery": "FINAL-01-staging-delivery.md",
+    "baselineDeliveryAttempt": "FINAL-01-delivery-attempt-01.md"
+  },
+  "sourceProofFiles": [
+    {
+      "role": "cms-preflight-root-stop-index",
+      "sha256": "abd36771626dfadbbfed59accd25cc5aee8bf56f1bffd485084c6f3bd24b5986"
+    },
+    {
+      "role": "cms-dry-readonly-preflight",
+      "sha256": "330c9d1b4ece63e04a6587a2629b5e97be4fa50a54b7aeec95f48c0d12263f2d"
+    },
+    {
+      "role": "cms-dry-failure",
+      "sha256": "a86cd8f460d7a551c36dd4687dd2014c2fbc14be7b2becd6b9762efa9a5c9aed"
+    },
+    {
+      "role": "snapshot-A-before-dry",
+      "sha256": "b2465200868b5016d270e381bc212e005af8ffe808dde9d0fddae037a860eb13"
+    },
+    {
+      "role": "original-cms-dry-pin",
+      "sha256": "a83a2ae2c9f99d3f1943696e2d1863dde495d618610b931923a18869699e8de3"
+    },
+    {
+      "role": "retained-original-operator-lock",
+      "sha256": "339e8dad7853b8dba67b9a70ab852501c69ffbbe54d34f427ff0f1851441d967"
+    },
+    {
+      "role": "dry-checkpoint-1",
+      "sha256": "015d644028bb974325a7dfc2b9706d1e67d514d362b7ec78477530fe7b90df7e"
+    },
+    {
+      "role": "dry-checkpoint-2",
+      "sha256": "199edeb940d1570033e2ae4829e667a0a247f4720b8a89f9632977503aecba9a"
+    },
+    {
+      "role": "local-account-provenance-attribution",
+      "sha256": "f9a91f02d58a5d694f20def503585bc8dc2b657f01c38af87297864019edf9d8"
+    },
+    {
+      "role": "attribution-to-root-readonly-diagnosis-link",
+      "sha256": "58b99bb470fdea1add0ef375276013a39f5e0dbc62984a815ec46768fb154e9f"
+    },
+    {
+      "role": "diagnosis-local-correction-01",
+      "sha256": "d1f3f7d9d780206b9a578dbc24b10db762b99bffc3007565e8edf4ed252d1c18"
+    },
+    {
+      "role": "diagnosis-local-correction-02",
+      "sha256": "74a694fab140b10583d054e690de53e180b53d654053b56ca339082572b740cc"
+    },
+    {
+      "role": "diagnosis-generator-01",
+      "sha256": "09f2e8a5032c5f58869ef1e57ea32b7659bc30084d2b027da4296bb6d6f6d943"
+    },
+    {
+      "role": "diagnosis-generator-02",
+      "sha256": "965eff7b096d401051b156c6f740380a8730af6836f7b8aae3bcc0d5362b2e95"
+    },
+    {
+      "role": "diagnosis-generator-03",
+      "sha256": "6e766a43f5fd0cf94232f31378f507e64bc95046e6c726af04041318e8c582ac"
+    },
+    {
+      "role": "diagnosis-1-transport",
+      "sha256": "2fb92a3800f3cb5562a294c9bdbec8329c7f096392bf391c327c198e052b26b5"
+    },
+    {
+      "role": "diagnosis-1-intent",
+      "sha256": "4d1d135e4fd0ea791a936a8f7cb8f758552174776de032f8dd80b20e83897cf3"
+    },
+    {
+      "role": "diagnosis-1-generated-program",
+      "sha256": "5fa58b1687475e4cd1e48759351b10a351acf1216d7b58df37e355b5521b6431"
+    },
+    {
+      "role": "diagnosis-1-native-result",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "role": "diagnosis-2-transport",
+      "sha256": "79fbd621421823f01ae42020d01260707e6d588c7e0b4985f75f6ad42e180d0f"
+    },
+    {
+      "role": "diagnosis-2-intent",
+      "sha256": "4d003df83be44e3ceb7ced0230af6e9eb70ebc68fb8148ddd0810ed67e4bd313"
+    },
+    {
+      "role": "diagnosis-2-generated-program",
+      "sha256": "56f48f5475a34b0ce8c91747665383043159aa76f9cc58af6b2a9e7e4f166ac0"
+    },
+    {
+      "role": "diagnosis-2-native-result",
+      "sha256": "fcc76656c27e3df78bcf2b0eb9b96114154af6fe72a352c041a93e37af938a52"
+    },
+    {
+      "role": "diagnosis-3-transport",
+      "sha256": "4c0e183a65c08c75fab6596bff278ea59515222e20b08dda444e192f7e6a7ca7"
+    },
+    {
+      "role": "diagnosis-3-intent",
+      "sha256": "78bc260df6918cfcc55610f53b1efb88800fd517c450535b056a969436a9ed54"
+    },
+    {
+      "role": "diagnosis-3-generated-program",
+      "sha256": "9a9e55655164e46f4bf37b6936e1daae16c6de64679afbeac35cbe6d71c683ff"
+    },
+    {
+      "role": "diagnosis-3-native-result",
+      "sha256": "1ae16060fe9752a443f12bfe8edebaa74f9058d792c5348cb2c74882ebef99ea"
+    }
+  ]
+}

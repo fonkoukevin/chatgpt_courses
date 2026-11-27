@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "proofFamily": "FINAL_QA_COURSE_ACCESS_SUPPLEMENT_V1",
+  "result": "passed",
+  "deployment": {
+    "proofFamily": "FINAL_QA_DEPLOYMENT_PIN_V1",
+    "result": "passed",
+    "origin": "https://staging.chatgpt-courses.com",
+    "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+    "schemaVersion": 21,
+    "gateRemoved": true,
+    "targetReceiptSha256": "1156fdad596be7d32a60d8076814690c2c7802e3aba489d4e2ea2ae1dab0e1b3",
+    "technicalCompletionSha256": "11b57ea21cb00b77a6c5ce1532173e58c910bd262c0c6105b990269ec7dc5043",
+    "gateClosureSha256": "25936c06713fa4dde4781dbfab21e16e80814cd62072dc45c7a6afdcc2dcc556",
+    "anonymousVerificationSha256": "1e6bbb8475ef40673b2263b82688be449b728ba771302112b7fafa8f0329546b"
+  },
+  "origin": "https://staging.chatgpt-courses.com",
+  "previousObservation": {
+    "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/observations.json",
+    "sha256": "9fe21c8239ff8324204292a47569af1a6cf6732d5d54589b1e158d324fc0a64b",
+    "capturesPreserved": 24
+  },
+  "scope": "Only two anonymous course pages at 1440x1000, waiting for the resolved sign-in state before capture.",
+  "startedAt": "2026-11-27T20:39:55.922Z",
+  "browser": "chromium",
+  "headless": true,
+  "automaticRetries": 0,
+  "waitTimeoutMs": 15000,
+  "contexts": [
+    {
+      "locale": "fr",
+      "path": "/fr/parcours/du-brief-a-la-proposition-commerciale",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "forwardedRequests": {
+        "GET": 33,
+        "HEAD": 0
+      },
+      "resolvedState": {
+        "anonymousSignInLinkVisible": true,
+        "checkingTextAbsent": true,
+        "expectedSignInLabel": "Me connecter pour retrouver mes accès",
+        "observedAfterIdentity401": true
+      },
+      "contextClosed": true
+    },
+    {
+      "locale": "en",
+      "path": "/en/courses/client-brief-to-proposal",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "result": "passed",
+      "blockedRequests": [],
+      "unexpectedResponses": [],
+      "anonymousIdentityResponses": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "status": 401
+        }
+      ],
+      "pageErrors": [],
+      "forwardedRequests": {
+        "GET": 34,
+        "HEAD": 0
+      },
+      "resolvedState": {
+        "anonymousSignInLinkVisible": true,
+        "checkingTextAbsent": true,
+        "expectedSignInLabel": "Sign in to find my access",
+        "observedAfterIdentity401": true
+      },
+      "contextClosed": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/evidence/FINAL-01-staging/course-access-supplement-77e55f03-b782-448b-aa97-78afe66967ea/fr-1440-course-access-resolved.png",
+      "sha256": "f10cbece9b79e7af38a28bb9644e27651ee658c92e02aa9a65135d2de1ae9dea",
+      "locale": "fr",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false
+    },
+    {
+      "file": "docs/evidence/FINAL-01-staging/course-access-supplement-77e55f03-b782-448b-aa97-78afe66967ea/en-1440-course-access-resolved.png",
+      "sha256": "49028ec162b3a7e521707c3f3f675ef133c3d4af23b56c5c8073629d9a015a98",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "fullPage": false
+    }
+  ],
+  "sourceHashes": {
+    "harness": "45fc383713e4cb16b015b01396cfdf96f0c01e3b366a9e0afca8a182f601d5e0",
+    "relayContracts": "23dce94a15a42a99f73fa2de9da773001690a9b328ee33d9036a7b12032b0380",
+    "courseAccessComponent": "b6c3d805c112d2978881b11f0cd8599cdb5c213fa62dd3ca10f97af625ad14d5",
+    "memberAccessDictionary": "6374dc0cf2b54f6ee8f3f7389311d4cbeb560db8db87924b353163428cef618f"
+  },
+  "boundaries": {
+    "onlySameOriginGetHeadForwarded": true,
+    "cookieHeadersForwarded": false,
+    "authorizationForwarded": false,
+    "csrfForwarded": false,
+    "setCookieHeadersReturned": false,
+    "accountsCreated": false,
+    "mutatingRequestsForwarded": 0,
+    "externalRequestsForwarded": 0
+  },
+  "visualReviewPerformed": false,
+  "browserVersion": "158.0.8127.18",
+  "browserClosed": true,
+  "previousObservationUnchanged": true,
+  "completedAt": "2026-11-27T20:40:02.467Z"
+}

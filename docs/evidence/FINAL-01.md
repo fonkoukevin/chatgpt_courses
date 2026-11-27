@@ -1,5 +1,7 @@
 # FINAL-01 — finalisation avant revue du propriétaire
 
+Reprise après la demande ultérieure « tu peux deployer » : [la cible déjà fournie est retrouvée et observée](P22-target-observed.md). Le domaine pointe encore vers la page d’attente OVH ; le VPS est accessible en SSH. L’accès DNS et la préparation réelle de production restent nécessaires. Aucune production déployée.
+
 Complément ultérieur du **27 novembre 2026** : la [validation globale du propriétaire est déclarée](OWNER-01.md) dans la conversation ; son attente est levée. Le [passage à P22 est préparé](P22.md), avec domaine/hôte encore inconnus, aucune production déployée et aucune vente ouverte. Le bilan ci-dessous conserve les faits et limites observés avant cette déclaration ; les reçus historiques ne sont pas réécrits.
 
 État au 27 novembre 2026 : **lot technique livré et validé en recette, prêt pour la revue du propriétaire**. Application, publication M06 v2 et vérifications publiques finales sont réalisées. La demande « ok fait donc tout ca et moi a la toute fin je vais verifier » autorise la finalisation et la livraison sur la recette existante, sans transformer une proposition commerciale en décision ni déclarer une revue humaine réalisée.

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "phase": "P22",
+  "proofFamily": "P22_EXISTING_TARGET_REDISCOVERY_AND_READONLY_OBSERVATION_V1",
+  "result": "target-identified-dns-access-required",
+  "recordedAtUtc": "2026-11-27T21:54:43.229Z",
+  "authorization": {
+    "latestUserInstruction": "tu peux deployer",
+    "targetPreviouslyProvidedByUser": true,
+    "source": "docs/evidence/P21.md",
+    "sourceSha256": "12c0753bb9a0a422acd25383ae297f235c403b1f3d77b51ad87b41e39811a40a",
+    "sourceSection": "Initial target supplied by user; first paragraphs",
+    "domain": "chatgpt-courses.com",
+    "host": "vps-a567141b.vps.ovh.net",
+    "contraryTargetDecisionFound": false,
+    "previousUnknownTargetAssessmentCorrected": true,
+    "productionDeploymentAuthorized": true,
+    "commercialDecisionsInferred": false
+  },
+  "observations": {
+    "ssh": {
+      "result": "passed-readonly",
+      "strictHostKeyChecking": true,
+      "previouslyTrustedIpPinUsed": true,
+      "newHostKeyAccepted": false,
+      "knownHostOrAuthorizedKeyChanged": false,
+      "productionUserCredentialGenerated": false
+    },
+    "dns": [
+      {
+        "name": "chatgpt-courses.com",
+        "observedAtUtc": "2026-11-27T21:54:43.177Z",
+        "a": [
+          {
+            "address": "213.186.33.5",
+            "ttl": 3600
+          }
+        ],
+        "aaaa": [],
+        "cname": [],
+        "errors": [
+          {
+            "type": "AAAA",
+            "code": "ENODATA"
+          },
+          {
+            "type": "CNAME",
+            "code": "ENODATA"
+          }
+        ]
+      },
+      {
+        "name": "www.chatgpt-courses.com",
+        "observedAtUtc": "2026-11-27T21:54:43.206Z",
+        "a": [
+          {
+            "address": "213.186.33.5",
+            "ttl": 3600
+          }
+        ],
+        "aaaa": [],
+        "cname": [],
+        "errors": [
+          {
+            "type": "AAAA",
+            "code": "ENODATA"
+          },
+          {
+            "type": "CNAME",
+            "code": "ENODATA"
+          }
+        ]
+      }
+    ],
+    "expectedVpsIpv4": "54.37.159.97",
+    "stagingIpv4": [
+      "54.37.159.97"
+    ],
+    "nameservers": [
+      "dns106.ovh.net",
+      "ns106.ovh.net"
+    ],
+    "rootAndWwwPointToVps": false,
+    "mailRecordCount": 3,
+    "mailRecordsChanged": false,
+    "http": [
+      {
+        "url": "http://chatgpt-courses.com",
+        "status": 302,
+        "location": "http://www.chatgpt-courses.com",
+        "server": "openresty"
+      },
+      {
+        "url": "https://chatgpt-courses.com",
+        "error": "ECONNREFUSED"
+      },
+      {
+        "url": "https://www.chatgpt-courses.com",
+        "error": "ECONNRESET"
+      }
+    ],
+    "server": {
+      "containerCount": 33,
+      "containerStateCounts": {
+        "running": 27,
+        "exited": 6
+      },
+      "availableDiskBytes": 49891946496,
+      "expectedProductionLocationsChecked": 3,
+      "existingInstallationObservedAtThoseLocations": false,
+      "otherLocationsExcluded": false
+    },
+    "ovhAccess": {
+      "pluginSearchPerformed": true,
+      "ovhDnsConnectorReturned": false,
+      "browserManagerOpened": true,
+      "loginRequired": true,
+      "accountCredentialReadOrEntered": false,
+      "zoneOpened": false,
+      "zoneChanged": false,
+      "userConnectionRequested": true
+    }
+  },
+  "dnsChangesPreparedOnly": {
+    "status": "NOT_APPLIED",
+    "zone": "chatgpt-courses.com",
+    "records": [
+      {
+        "relativeName": "@",
+        "type": "A",
+        "currentlyObservedValue": "213.186.33.5",
+        "targetValue": "54.37.159.97"
+      },
+      {
+        "relativeName": "www",
+        "type": "A",
+        "currentlyObservedValue": "213.186.33.5",
+        "targetValue": "54.37.159.97"
+      }
+    ],
+    "actualZoneInventoryAndRollbackCaptureRequired": true,
+    "preserveMailAndOtherRecords": true,
+    "ipv6AdditionPlanned": false,
+    "notes": "These are proposed replacements of the observed web addresses. Inspect the actual OVH zone before changing any record; do not alter MX/TXT or existing staging records."
+  },
+  "remainingTechnicalWork": [
+    "Access to the real OVH DNS zone, inventory and controlled web-record change",
+    "Production shared ingress configuration validated without changing or interrupting neighboring applications",
+    "Production environment, configuration, secrets, clean database and controlled migrations",
+    "Production content/storage/mail integration to match the scope actually opened",
+    "External HTTPS, application journeys and visual acceptance, backup/restore and operating observations"
+  ],
+  "release": {
+    "manifestFile": "docs/evidence/P22-release-manifest.json",
+    "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+    "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "imageRebuildPerformed": false
+  },
+  "privateObservationReceipts": [
+    {
+      "sequence": 1,
+      "sha256": "a3c756c3645842da47dce0701a1e8f6a95776d4cc260f36f533ef0eefa68de21",
+      "sshResult": "failed-readonly"
+    },
+    {
+      "sequence": 2,
+      "sha256": "d206b6a3ded93250dd682952767499c73a67c50a23943ebe4241d11d71fefce9",
+      "sshResult": "passed-readonly"
+    }
+  ],
+  "failedOrLimitedObservationsPreserved": {
+    "firstSshHostnameAttemptFailed": true,
+    "explanation": "The hostname was not present in the existing known_hosts. The later attempt used the previously trusted IP identity with strict checking; no newly discovered key was accepted.",
+    "browserElementClickUnavailable": true,
+    "keyboardNavigationSubsequentlyOpenedLoginPage": true,
+    "rootHttpsResponseNotObtained": true
+  },
+  "boundaries": {
+    "serverMutationPerformed": false,
+    "productionEnvironmentCreated": false,
+    "secretValuesReadOrGenerated": false,
+    "dnsMutationPerformed": false,
+    "productionDatabaseOrCmsMutationPerformed": false,
+    "deploymentDispatched": false,
+    "productionDeploymentObserved": false,
+    "productionVisualVerificationPerformed": false,
+    "livePaymentPerformed": false,
+    "historicalIncidentsClosed": false
+  },
+  "correction": "The absent production GitHub environment did not mean the user had never provided a target. P21 already identified the root domain and VPS. Earlier target-unknown evidence remains historical; this later record corrects that interpretation."
+}

@@ -1,5 +1,7 @@
 # FINAL-01 — préparation de P22 et P23
 
+Reprise ultérieure après « tu peux deployer » : [le domaine et le VPS déjà fournis sont retrouvés](P22-target-observed.md), puis DNS/HTTP/SSH observés en lecture seule. L’attente porte maintenant sur l’accès OVH et la configuration réelle de production, pas sur un nouveau choix de cible. Aucune mutation ni production déployée ; les constats initiaux ci-dessous restent historiques.
+
 Complément ultérieur du **27 novembre 2026 — OWNER-01** : l’utilisateur [déclare sa validation globale](OWNER-01.md) du dossier livré et demande la suite. Cette attente est levée ; les paragraphes historiques ci-dessous restent datés. La [préparation P22 actuelle](P22.md) conserve le manifeste exact et les entrées manquantes. Domaine et hôte sont demandés ; aucun plan ou déploiement de production n’est exécuté.
 
 Complément observé le **27 novembre 2026 à 19:35:54 UTC** : la [livraison de recette](FINAL-01-staging-delivery.md) a passé avec la CI main, les images exactes, une sauvegarde chiffrée copiée hors hôte, sa restauration isolée et le retrait de la maintenance. Le moniteur canonique ponctuel ne relève aucune alerte ; aucune surveillance planifiée ni notification n’est installée. La production et les paiements LIVE restent fermés. Les étapes de préparation ci-dessous demeurent utiles pour les éléments non configurés.

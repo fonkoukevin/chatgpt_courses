@@ -1,0 +1,12 @@
+{
+  "proofFamily": "P22_PUBLIC_DELIVERY_DOCUMENT_VALIDATION_V1",
+  "result": "passed",
+  "observedAt": "2026-11-28T20:03:24.662Z",
+  "markdownLinksChecked": 157,
+  "finalScreenshotsChecked": 11,
+  "canonicalManifestPreserved": true,
+  "preparationHistoryBytesPreserved": true,
+  "userNextFilePreserved": true,
+  "onlyDocumentationTrackedChanges": true,
+  "publicProjectionPrivacyCheckPassed": true
+}

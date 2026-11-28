@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "phase": "P22",
+  "proofFamily": "P22_LOCAL_PRODUCTION_SHARED_STORAGE_INTEGRATION_PUBLIC_V1",
+  "result": "passed-local-integration",
+  "scope": "Local Docker integration of the production profile, shared ingress and isolated storage. This is not a production deployment.",
+  "startedAt": "2026-11-28T18:47:05.321Z",
+  "completedAt": "2026-11-28T19:02:29.026Z",
+  "elapsedMs": 923705,
+  "elapsedIncludesPreparationAndDiagnosedFixtureInterruptions": true,
+  "release": {
+    "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+    "web": "ghcr.io/fonkoukevin/chatgpt_courses/web@sha256:23e1ba89e4319acef5f613978cb8e2881fd17062dfed431c8c7dabb79384f406",
+    "api": "ghcr.io/fonkoukevin/chatgpt_courses/api@sha256:4a653b721764569fcab1b75031a73a254c40ab5675b7de76c4dfea175b5b87b6",
+    "imageBuildInvoked": false,
+    "imagesPromotedToRemoteProduction": false
+  },
+  "infrastructure": {
+    "postgres": "postgres:18.6@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+    "seaweed": "chrislusf/seaweedfs:4.52@sha256:57877e32bb90073b37dc109b438ba66e84fd5ed9ced5f5c04f56444ef243ce59",
+    "caddy": "caddy:2.11.9-alpine@sha256:0bbb055bda6793c999bde78b1b5ce3e89f829fb031af2cf50056ea1246559fee",
+    "dockerEnvironment": "Docker Desktop Linux amd64",
+    "uniqueTestProjectNetworksVolumes": true,
+    "productionServiceHostPorts": 0
+  },
+  "observed": {
+    "productionProfile": true,
+    "storageEnabled": true,
+    "smtpEnabled": false,
+    "commerceEnabled": false,
+    "successfulMigrations": 21,
+    "failedMigrations": 0,
+    "tablesExcludingSessions": 85,
+    "initialS3ServiceObservedEmpty": true,
+    "bucketsCreated": 2,
+    "exactStoredCorsRulesVerified": true,
+    "syntheticAccountsCreated": 1,
+    "csrfStatus": 200,
+    "registrationStatus": 201,
+    "loginStatus": 200,
+    "sessionMeStatus": 200,
+    "sessionCookieSecureAndHttpOnly": true,
+    "csrfWriteDenied403": true,
+    "syntheticObjectsCreated": 2,
+    "objectBytesEach": 30,
+    "signedPutStatuses": [
+      200,
+      200
+    ],
+    "signedGetStatuses": [
+      200,
+      200
+    ],
+    "signedGetBytesVerified": true,
+    "anonymousObjectStatuses": [
+      403,
+      403
+    ],
+    "corsPreflightStatuses": [
+      200,
+      200
+    ],
+    "corsAllowedOrigin": "https://chatgpt-courses.com",
+    "corsAllowedMethods": [
+      "GET",
+      "HEAD",
+      "PUT"
+    ],
+    "corsAllowedHeaders": [
+      "Content-Type"
+    ],
+    "corsExposedHeaders": [
+      "ETag"
+    ],
+    "corsMaxAgeSeconds": 300,
+    "providerCredentialsResponseHeaderRemoved": true,
+    "unapprovedOriginStatus": 403,
+    "unapprovedOriginHasNoAllowOriginOrCredentials": true,
+    "unknownBucketPrefixFallsThroughToWeb404": true,
+    "syntheticExistingHostStatus": 200,
+    "wwwRedirectStatus": 308,
+    "syntheticOldRoutesPreserved": 2,
+    "syntheticOldLoggersPreserved": true,
+    "checks": 21,
+    "bootstrapAnonymousBucketListsDenied403": 2,
+    "httpsAnonymousBucketListStatuses": [
+      403,
+      403
+    ],
+    "contractCountsDescribePerBucketCasesNotEveryDiagnosticRequest": true,
+    "providerVaryOriginObservedBeforeHardening": true
+  },
+  "transport": {
+    "tlsCertificateAndHostnameVerified": true,
+    "untrustedLocalCaRejected": true,
+    "explicitClientCaOnly": true,
+    "globalOsTrustChanged": false,
+    "realDnsUsed": false,
+    "client": "Exact published web image Node operator on the unique internal network",
+    "destination": "Private Docker address with unchanged logical Host and SNI",
+    "headersConfiguredForDeletionUpstream": [
+      "Cookie",
+      "Authorization",
+      "X-CSRF-TOKEN",
+      "X-XSRF-TOKEN",
+      "Forwarded",
+      "X-Forwarded-For"
+    ],
+    "headersConfiguredForDeletionDownstream": [
+      "Set-Cookie",
+      "Access-Control-Allow-Credentials"
+    ],
+    "signedRequestWithSyntheticCookieAuthorizationAndCsrfSucceeded": true,
+    "noSetCookieReturnedFromObjects": true,
+    "upstreamCookieReceiptIndependentlyObserved": false,
+    "upstreamSetCookieInjectionTestPerformed": false
+  },
+  "initializationModule": {
+    "executedFrozenModuleSha256": "bc96452b996445bee293bcfda25d5b15e1bf29dbdae078cb7e5bc77e62051277",
+    "currentModuleSha256": "6fc7f1e3a24b2ef836be351bcce9dc28b78197c3241c3144dcdff3f73d45d779",
+    "initializerFunctionTextIdentical": true,
+    "currentSignerAddsCustomHeaderValidation": true,
+    "allSevenSignedRequestShapesUsedByInitializerHaveIdenticalOutputs": true,
+    "cliTargetBindingExercisedByThisIntegration": false
+  },
+  "conservation": {
+    "firstObjectPutExecutedOnce": true,
+    "secondObjectPutExecutedOnce": true,
+    "authNotReplayedAfterItsPassedCheckpoint": true,
+    "databaseMigrationNotReplayed": true,
+    "bucketBootstrapNotReplayed": true,
+    "oldFixtureProxyStoppedAndPreservedUntilSuccessfulCleanup": true,
+    "samePrivateCaUsedAfterHardening": true,
+    "originalFailuresRetained": true
+  },
+  "cleanup": {
+    "result": "passed",
+    "testContainersRemoved": 6,
+    "testNetworksRemoved": 6,
+    "testVolumesRemoved": 4,
+    "preexistingContainersUnchanged": 3,
+    "onlyUniqueLabelledTargetsRemoved": true,
+    "imagesOrPreexistingDataRemoved": false
+  },
+  "sourceFiles": [
+    {
+      "path": "infra/compose/compose.deployment.yml",
+      "sha256": "30ca8a824974d1005338899d14705e0f588928d004a7eb072b9656ca1f8897b0"
+    },
+    {
+      "path": "infra/compose/compose.production-shared-ingress.yml",
+      "sha256": "e0fe33495adb633de86abc6c8a3e0676392bde0627f5c1eac6ac9a2a6679f63c"
+    },
+    {
+      "path": "infra/compose/compose.production-storage.yml",
+      "sha256": "0bc86321e8fb6b262df470fd05680943c2d3fa365e1b60e7887462934ba81035"
+    },
+    {
+      "path": "infra/postgres/init-roles.sh",
+      "sha256": "b59acda77c6d3b1068efeb99ab2b863a7148e23a39f7f087882d9a164983a36a"
+    },
+    {
+      "path": "scripts/deployment/config.mjs",
+      "sha256": "4b5d13d7b25c3c412217846c8ea9082fd0270040f8c4a7ef249c289b782010c5"
+    },
+    {
+      "path": "scripts/deployment/production-ingress-plan.mjs",
+      "sha256": "f719fc80c9498d7ab4e61759b517c3fce2721f7cc5c8da20c2a0614d40ec50f3"
+    },
+    {
+      "path": "scripts/deployment/production-storage-setup.mjs",
+      "sha256": "6fc7f1e3a24b2ef836be351bcce9dc28b78197c3241c3144dcdff3f73d45d779"
+    }
+  ],
+  "proofFiles": [
+    {
+      "role": "completed-local-state",
+      "sha256": "4231fc1acf8ed1fdf84e84094bbf15e4fb431ca20eddfb0e5a7293ddaf8211f6"
+    },
+    {
+      "role": "preparation",
+      "sha256": "eaee634ecaa88f4f0f86d95f4e00e8ea8b5b5d67ad69f7330fa555abb7f12392"
+    },
+    {
+      "role": "services-started",
+      "sha256": "80190266b5c01a9bcd5731627773ead224d93ac77a368dc7f090c1e67e0ebc27"
+    },
+    {
+      "role": "bootstrap-native",
+      "sha256": "7ea6ca4aaf2571ba88449113b2988d1985f9efb4a7a68c3f2eb22b5e5dd3ad9f"
+    },
+    {
+      "role": "production-started",
+      "sha256": "1dd07315fc8154eacfb7cc784e1753f76bb3c4eb73e0e969d976a1635f52fff4"
+    },
+    {
+      "role": "production-planner-adapt",
+      "sha256": "a95af235dd0433ad75a197cf5ac6ea1de6d5b89aaf2fec8682621f2638ac7bc1"
+    },
+    {
+      "role": "tls-auth-partial-native",
+      "sha256": "94ecedf006279f1ffd8e499e1bd779d2ce42d31b47d889f772aac5edfa31e800"
+    },
+    {
+      "role": "production-planner-hardened-adapt",
+      "sha256": "043bf772f55de700b93bdc037c7d03b5ba11c31ea6f9b1b8d1b13e114bb1bd88"
+    },
+    {
+      "role": "tls-http-hardened-native",
+      "sha256": "708aefaf4af3b42f6504ed3f10289f1c27f60cd63136466307dd730e70debeb0"
+    },
+    {
+      "role": "cleanup-native",
+      "sha256": "6fa948b7f81e01afea5cac224b0163bfc14845ce628f78e85087c620208ff650"
+    },
+    {
+      "role": "cors-diagnosis-native",
+      "sha256": "b97fb0e74b487488d5259e6870f8a45710bdd04f8f47475b7e6ba2d097012359"
+    },
+    {
+      "role": "negative-origin-diagnosis-native",
+      "sha256": "7173ad0830f45ebbea90ba04c6327ed62be2aa602de7f2f52dc415753b5f8be8"
+    },
+    {
+      "role": "initializer-compatibility",
+      "sha256": "f2a058d2ca4dab806ea390934825f02c254051aa2adf69cfa80cad0424b0d0d6"
+    },
+    {
+      "role": "preflight-infra-label-metadata",
+      "sha256": "08c3e4ee260f3730b0ad6740db431d2234823291bcdf8cc44b08ebd83dda5e82"
+    },
+    {
+      "role": "preflight-inactive-dedicated-proxy",
+      "sha256": "32e398bc27544fd92ca2d82523e0468b0546df9a1d8ecfdd7ba1e40d98a260ad"
+    },
+    {
+      "role": "adapter-stdin-not-forwarded",
+      "sha256": "0b160b15f5361589e0bad3f27872eabeab347d8d39d289bc9e388e4a997899b4"
+    },
+    {
+      "role": "strict-unlogged-fixture-refused",
+      "sha256": "299391ce6a924c43e81e4c56ff9f58e9fe4b02a41deef1f122bb9c05509ddffe"
+    },
+    {
+      "role": "internal-bridge-host-port-not-realized",
+      "sha256": "120b78b1f52aaa297725e00d64fd1845f4da5f782463e14abf7d6b1dc5ce9b1a"
+    },
+    {
+      "role": "missing-client-path-import",
+      "sha256": "cca3a4d144028c186ceec51f521e02e61a26610695a8ca18d5c9fb47da1c8e49"
+    },
+    {
+      "role": "provider-cors-credentials-response",
+      "sha256": "b8ab49b741aaadb5071bff9d7b669f295fa6a2bd106f94c4716eef912b05b97e"
+    }
+  ],
+  "privateEvidenceIndexSha256": "ce62567799218a9890d25439b4776dcc7f597a29626e57fba7a9a3db01544680",
+  "historicalInterruptions": [
+    {
+      "kind": "fixture-only",
+      "description": "Optional infrastructure image labels and absent inactive-profile Caddy required correct metadata handling; both preflight failures preceded Docker resource creation."
+    },
+    {
+      "kind": "fixture-only",
+      "description": "Adapter stdin, an unsupported unlogged synthetic host, internal-bridge host-port realization and one missing generated-client import were diagnosed. Original failures remain; passed auth/database/storage steps were not repeated."
+    },
+    {
+      "kind": "observed-provider-behavior",
+      "description": "Seaweed returned a credentials CORS header. The production proxy planner was tightened to remove it, and the exact new planner passed real TLS/CORS checks. The original failed response and negative-origin observations remain."
+    }
+  ],
+  "limits": [
+    "No remote SSH, DNS change, GitHub request or production deployment was performed by this integration.",
+    "No real email, payment, commercial activation, production content import or user business data was used.",
+    "The provider was initialized through the frozen exported function. The final CLI target-binding wrapper has separate tests and was not exercised here.",
+    "Cookie and Set-Cookie deletion are present in the adapted proxy configuration; no independent backend cookie echo or injected Set-Cookie test was performed.",
+    "The elapsed duration includes diagnosed fixture interruptions and is not a service guarantee."
+  ]
+}

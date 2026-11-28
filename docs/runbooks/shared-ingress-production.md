@@ -1,12 +1,12 @@
 # Production avec frontal partagé et S3 isolé
 
-État au28 novembre2026 : **préparation effectuée, application de production non déployée**. Ce runbook poursuit P22 sur le VPS déjà autorisé pour `https://chatgpt-courses.com`. Les [faits et empreintes de préparation](../evidence/P22-production-preparation.json) font foi ; les anciens reçus décrivent leurs observations datées. Il ne s’agit pas d’une ouverture commerciale.
+État au **28 novembre 2026 : production publiée et observée**, maintenance retirée. [FR](https://chatgpt-courses.com/fr), [EN](https://chatgpt-courses.com/en), [rapport P22](../evidence/P22.md), [preuves](../evidence/P22-production-checks.json). Le workflow46181369861 a promu les images exactes de recette avec le bundle530a8dc6, sans rebuild. Quatre services sont sains et33 conteneurs préexistants sont conservés. Aucun achat LIVE ni envoi SMTP ; les étapes ci-dessous documentent la procédure et ne doivent pas être rejouées comme une installation neuve sur cette cible désormais peuplée.
 
-## État de départ et limites
+## État de départ conservé et limites
 
-Racine et www pointent vers le VPS ; staging reste raccordé. Les33 conteneurs préexistants sont conservés. Le setup a créé la racine de production et7 fichiers secrets, préservé les anciennes clés SSH et vérifié une clé dédiée. L’environnement GitHub `production`, créé le28 novembre à18:40:20UTC, a une restriction de branche,13 variables et2 secrets SSH. Aucun service de production démarré ni Caddy modifié par ce setup. Le premier essai, arrêté avant SSH par l’alias Python Windows indisponible, est conservé ; la reprise explicite a utilisé la clé déjà générée après compilation du programme par SSH en lecture seule. Ne pas rejouer ce setup.
+Au début du lot, racine et www pointent vers le VPS ; staging reste raccordé. Les33 conteneurs préexistants sont conservés. Le setup a créé la racine de production et7 fichiers secrets, préservé les anciennes clés SSH et vérifié une clé dédiée. L’environnement GitHub `production`, créé le28 novembre à18:40:20UTC, a une restriction de branche,13 variables et2 secrets SSH. Aucun service de production démarré ni Caddy modifié par ce setup. Le premier essai, arrêté avant SSH par l’alias Python Windows indisponible, est conservé ; la reprise explicite a utilisé la clé déjà générée après compilation du programme par SSH en lecture seule. Ne pas rejouer ce setup.
 
-Les246 tests scripts et9 vérifications ciblées passent localement. L’intégration Docker jetable a observé PostgreSQL/S3, deux buckets, CORS et refus403 des listes anonymes ; son résultat final applicatif/TLS/fichiers reste en cours dans la preuve de préparation. Cela ne constitue ni une CI GitHub réussie ni un déploiement de production. Aucune visualisation de production, livraison SMTP, vente ou transaction LIVE n’est attestée.
+Les246 tests scripts et9 vérifications ciblées passent localement, puis les deux CI push réelles sont réussies. L’[intégration Docker isolée finale](../evidence/P22-production-integration.json) observe21 contrôles avec les mêmes images : PG/S3, session/CSRF, HTTPS, fichiers et CORS ; les échecs et nettoyages sont conservés. Les vérifications de production sont désormais distinctement établies dans [P22](../evidence/P22.md), incluant réception publique, CMS, fichiers, navigateur, SEO et restauration hors hôte. Aucun essai humain ou email réel n’est déduit de ces contrôles.
 
 Les chemins réels, utilisateurs SSH, clés, identifiants et inventaires détaillés restent dans le dossier opérateur privé. Dans les commandes ci-dessous, remplacer `<PRODUCTION_ROOT>`, `<CONTROLLER_ROOT>`, `<INGRESS_CADDYFILE>`, `<INGRESS_OWNER_COMPOSE>`, `<CADDY_CONTAINER>`, `<PRIVATE_WORK>` et `<BUNDLE_COMMIT>` par leurs valeurs vérifiées dans ce dossier ; ne pas recopier ces chemins dans une preuve publique. Les chevrons sont des paramètres de documentation, jamais des arguments à lancer tels quels.
 
@@ -45,13 +45,13 @@ SECRETS_DIR=<PRODUCTION_ROOT>/secrets
 
 `WEB_IMAGE` et `API_IMAGE` sont les références exactes ci-dessus. Aucun identifiant S3/Stripe en clair dans ce fichier ; aucun `FILES_PUBLIC_ORIGIN` de staging. Garder les autres valeurs autorisées du modèle [deployment.env.example](../../infra/compose/deployment.env.example). Le Compose impose commerce, Stripe, notifications sortantes et vidéo désactivés ; aucun profil de test, seed ou compte démo de production. La liste de langues publiées reste vide jusqu’à publication et contrôle réels du contenu.
 
-Les7 fichiers privés sont les3 mots de passe PostgreSQL distincts, `outbox-key`, `production-s3-access-key`, `production-s3-secret-key` et `production-s3-auth.json`. Répertoire0700, fichiers0600 réguliers, sans liens symboliques ; ne jamais afficher leurs valeurs. Le JSON S3 admet une seule identité `courses-production`, des clés identiques aux deux fichiers et les seules actions prévues par le validateur. Il n’ajoute aucun accès anonyme.
+Les sept fichiers initiaux sont les trois mots de passe PostgreSQL distincts, outbox-key, production-s3-access-key, production-s3-secret-key et production-s3-auth.json. Répertoire0700 ; fichiers réguliers sans lien symbolique, lisibles dans les montages de service par UID10001. Les fichiers initiaux observés sont0644 à l’intérieur de ce répertoire privé ; configuration, reçus et clé de sauvegarde sont0600. Ne jamais afficher les valeurs. Le JSON S3 admet une seule identité de production, des clés identiques aux deux fichiers et les seules actions prévues par le validateur, sans accès anonyme.
 
 Validation existante sur la cible préparée, avec le contrôleur épinglé :
 
 ```sh
 node <CONTROLLER_ROOT>/scripts/deployment/config.mjs validate \
-  --env-file <PRODUCTION_ROOT>/deployment.env \
+  --env-file <PRODUCTION_ROOT>/config/deployment.env \
   --environment production --project courses-production
 ```
 
@@ -131,3 +131,12 @@ node <CONTROLLER_ROOT>/scripts/deployment/smoke.mjs \
 Observer réellement HTTPS racine/www, routes publiques FR/EN, CMS publié, fichiers autorisés/refusés et rendu visuel. Vérifier les voisins après le déploiement et comparer leurs33 conteneurs à l’inventaire initial. Ne renseigner les langues indexables qu’après ces contrôles : canonical, hreflang, sitemap et règles noindex doivent correspondre à la production publiée.
 
 Conserver preuves de release et de migrations, snapshot du frontal/Compose, vérification des données/objets, arrêt de l’acteur technique et sauvegarde propre à la production. Planifier séparément fréquence/rétention, copie hors hôte, restauration, espace disque, destinataire d’alerte et objectifs de reprise ; la commande de moniteur ne les décide pas. SMTP reste à configurer et tester avant d’annoncer l’envoi d’emails réel. Aucun de ces contrôles ne ferme les incidents historiques, ne réalise un essai apprenant ni n’autorise une offre achetable ou LIVE.
+
+
+## Réception réalisée et prochain exercice
+
+Les contrôles réels sont dans [P22](../evidence/P22.md) et [ses preuves](../evidence/P22-production-checks.json) : quatre services sains,87 tables restaurées (85 tables applicatives et deux de sessions),18 objets avec octets/métadonnées égaux, un payload outbox authentifié,22 fichiers vérifiés sur le PC hors espace synchronisé. La clé de récupération est copiée dans un répertoire séparé protégé par ACL ; aucun support physique indépendant ni ordonnanceur n’est déclaré. Le moniteur ponctuel n’envoie pas de notification.
+
+Le CLI d’objets de production exige HTTPS. L’export par endpoint HTTP interne a été refusé avant lecture des objets et conservé ; ne pas contourner cette garde par un faux APP_ENV=test sur la source. La continuation utilise le certificat réel de l’origine et une résolution bornée au conteneur d’export, avec GET/HEAD sur les seuls préfixes S3 depuis l’ingress privé. Seule cette route temporaire conserve l’autorisation signée par en-tête ; les routes publiques gardent leur suppression d’Authorization/Cookie/CSRF. Toutes les exceptions et la maintenance sont retirées après capture/restauration. Un prochain exercice exige sa propre fenêtre, des identités courantes et une nouvelle revue ; les scripts privés de ce lot sont consommés et ne sont pas des commandes de reprise automatique.
+
+Copier les dépendances des outils depuis le commit épinglé, y compris scripts/container/web-entrypoint.mjs importé par http.mjs ; le bundle minimal de release ne suffit pas. Après toute interruption, conserver intention, reçus et état autoritaire avant une continuation distincte. Ne jamais supprimer un volume, recréer une clé, réécrire un reçu ou rejouer une mutation ambiguë pour obtenir un résultat vert. La fréquence, la rétention, un observateur extérieur et un canal d’alerte autorisé restent à établir en P23.

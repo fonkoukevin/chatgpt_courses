@@ -1,0 +1,23 @@
+{
+  "result": "passed",
+  "operation": "deploy",
+  "environment": "production",
+  "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+  "deploymentBundleCommit": "530a8dc668cfcd578abf0446f02be3a4ee00b202",
+  "separateDeploymentBundle": true,
+  "imageBuildInputsSha256": "8effb389cfb9be941e3c219599e8142dcb841df1495697c860f9570d5a47c1a6",
+  "imageCiRunId": 46049725639,
+  "deploymentBundleCiRunId": 46179761257,
+  "sourceVisibility": "public",
+  "expectedImageVisibility": "public",
+  "stagingPaymentTest": false,
+  "stagingBasicAuthEnabled": true,
+  "protectedEnvironmentChecked": true,
+  "environmentPreexisting": true,
+  "defaultBranchProtected": true,
+  "defaultBranchOnly": true,
+  "reviewersConfigured": false,
+  "preventSelfReview": null,
+  "adminBypassUiObserved": false,
+  "registryOrTargetMutationExecuted": false
+}

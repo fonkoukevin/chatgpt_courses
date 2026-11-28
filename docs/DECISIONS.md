@@ -220,3 +220,14 @@ Les images promues restent celles du manifeste de recette exact `fa3eafe15194461
 Les données CMS de production seront créées séparément depuis les sources auteur, par les endpoints REST normaux et des identités de production autorisées. Aucune base, session, fixture, compte non attribué, rôle technique ou adaptation FREE temporaire de staging n’est promu avec les images. L’accès auteur d’origine est conservé : M01 et la méthode gratuits, le reste protégé. Commerce, Stripe LIVE, données de démonstration et profils de test restent désactivés. L’envoi SMTP, l’exploitation durable et l’essai apprenant demandent leurs propres vérifications.
 
 L’état observé du28 novembre remplace l’attente DNS précédente : racine et www pointent vers le VPS après intervention de l’utilisateur ; accès SSH dédié, configuration et environnement GitHub production protégé sont préparés. Les33 conteneurs existants sont conservés ; aucun service applicatif de production ni modification du frontal n’est encore revendiqué. L’[état de préparation](evidence/P22-production-preparation.json) et le [runbook](runbooks/shared-ingress-production.md) séparent ces faits des CI, de l’intégration isolée encore en cours et du déploiement réel à effectuer.
+
+
+## Production observée — 28 novembre 2026
+
+La poursuite autorisée est exécutée : CI protégées des images et du contrôleur réussies, plan puis workflow de production46181369861 réussis, sur le domaine et le VPS déjà fournis. Le bundle530a8dc6 conserve les images5bd59c64 et leurs684 entrées de construction identiques. Une base réellement vide précède les21 migrations ; aucun clonage de staging ni reconstruction d’image.
+
+Le CMS neuf FR/EN conserve M01 et la méthode gratuits, cours/M02–M06 protégés ;28 traductions et18 fichiers sont publiés par REST. Le rôle EDITOR d’origine est attribué de façon bornée à un nouvel acteur technique, puis révoqué avec son rôle LEARNER ; compte désactivé, mot de passe neutralisé et sessions invalidées. Ce protocole ne constitue ni identité d’auteur ni essai apprenant humain. Une méthode personnelle synthétique de vérification reste liée à cet acteur désactivé.
+
+La sauvegarde initiale est chiffrée, copiée sur le PC opérateur hors espace synchronisé et restaurée dans des cibles locales isolées ; la clé est dans un répertoire séparé, sans affirmation de support physique indépendant. Les fenêtres temporaires de maintenance/export sont retirées, le frontal normal et les33 conteneurs préexistants sont préservés. FR/EN deviennent indexables après vérification du contenu publié.
+
+Aucune nouvelle condition commerciale, dépense, transaction LIVE, livraison SMTP, cadence de sauvegarde, politique de rétention, notification ou SLA n’est décidée par cette réception technique. Ces suites restent P23 et préparation commerciale/SMTP ; les incidents historiques gardent leurs réserves. [Résultats et preuves](evidence/P22.md).

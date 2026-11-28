@@ -14,9 +14,13 @@ const shaPattern = /^[a-f0-9]{64}$/u, commitPattern = /^[a-f0-9]{40}$/u;
 // fixed files. Its pretty-printed receipt can exceed the 16 MiB inventory.
 export const MAX_BACKUP_RECEIPT_BYTES = 32 * 1024 * 1024;
 const bundleFiles = ['infra/compose/compose.deployment.yml', 'infra/compose/compose.staging.yml', 'infra/compose/compose.shared-ingress.yml', 'infra/compose/compose.staging-integrations.yml', 'infra/compose/compose.staging-payment-test.yml', 'infra/caddy/Caddyfile', 'infra/caddy/routes.caddy', 'infra/postgres/init-roles.sh', 'scripts/deployment/config.mjs', 'scripts/deployment/release.mjs', 'scripts/deployment/release-apply.mjs', 'scripts/deployment/release-diagnostics.mjs', 'scripts/deployment/approved-test-cleanup.mjs'];
+export const productionSharedIngressFile = 'infra/compose/compose.production-shared-ingress.yml';
+export const productionStorageFile = 'infra/compose/compose.production-storage.yml';
 export function deploymentBundleFiles(target) {
   requireRelease(['staging', 'production'].includes(target.environment) && typeof target.stagingBasicAuthEnabled === 'boolean' && (target.stagingBasicAuthEnabled || target.environment === 'staging'), 'RELEASE_BASIC_AUTH_STAGING_ONLY');
-  return [...bundleFiles, ...(!target.stagingBasicAuthEnabled ? ['infra/compose/compose.staging-public.yml'] : [])];
+  requireRelease(target.productionSharedIngressBundle === undefined || typeof target.productionSharedIngressBundle === 'boolean' && (!target.productionSharedIngressBundle || target.environment === 'production'), 'RELEASE_PRODUCTION_BUNDLE_INVALID');
+  requireRelease(target.productionStorageBundle === undefined || typeof target.productionStorageBundle === 'boolean' && (!target.productionStorageBundle || target.environment === 'production'), 'RELEASE_PRODUCTION_BUNDLE_INVALID');
+  return [...bundleFiles, ...(!target.stagingBasicAuthEnabled ? ['infra/compose/compose.staging-public.yml'] : []), ...(target.productionSharedIngressBundle ? [productionSharedIngressFile] : []), ...(target.productionStorageBundle ? [productionStorageFile] : [])];
 }
 export function requireRelease(condition, code) { if (!condition) { const error = new Error(code); error.code = code; throw error; } }
 const exact = (value, keys) => value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).toSorted().join(',') === keys.toSorted().join(',');
@@ -135,6 +139,72 @@ export function validateManifest(value, imageRepository) {
 }
 export const manifestBytes = manifest => Buffer.from(JSON.stringify(manifest) + '\n');
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+// Dockerfile COPY inputs and the build launcher are compared as Git objects,
+// including modes. Entire input directories retain every unknown file/field.
+// Attribute files and Dockerfile-specific ignore files can change the build
+// context even when the ordinary COPY inputs have not changed.
+export const imageBuildInputPaths = Object.freeze(['apps/api/src/main', 'apps/api/Dockerfile', 'apps/api/pom.xml', 'apps/api/.mvn', 'apps/api/mvnw', 'apps/web/src', 'apps/web/Dockerfile', 'apps/web/next.config.ts', 'apps/web/package.json', 'apps/web/postcss.config.mjs', 'apps/web/tsconfig.json', 'references/design-tokens.css', 'scripts/container', 'scripts/deployment/images.mjs', 'package.json', 'package-lock.json', '.npmrc', '.dockerignore', '.gitattributes']);
+const optionalImageBuildInputPaths = ['apps/web/Dockerfile.dockerignore', 'apps/api/Dockerfile.dockerignore'];
+// This COPY/build contract was reviewed for the already-published images. A
+// future Dockerfile/launcher must explicitly extend the contract, rather than
+// silently placing new image inputs outside the comparison below.
+const reviewedImageBuildContract = Object.freeze({ 'apps/api/Dockerfile': '74ad2c27a4d62b849edd6ebb07e044f9e0555e7b', 'apps/web/Dockerfile': '07df4a8ace52ad6fe6f4dff2763fed461df93f0d', 'scripts/deployment/images.mjs': 'c9358a73b3de4fa4653f43cdf74d19d9487c7a50' });
+export function deploymentBundleSelection(env, sourceCommit) {
+  const requested = env.DEPLOYMENT_BUNDLE_COMMIT === undefined ? '' : env.DEPLOYMENT_BUNDLE_COMMIT;
+  requireRelease(commitPattern.test(sourceCommit ?? '') && typeof requested === 'string' && (requested === '' || commitPattern.test(requested)), 'RELEASE_DEPLOYMENT_BUNDLE_COMMIT_INVALID');
+  const deploymentBundleCommit = requested || sourceCommit, separateDeploymentBundle = deploymentBundleCommit !== sourceCommit;
+  requireRelease(!separateDeploymentBundle || env.RELEASE_OPERATION === 'deploy' && env.TARGET_ENVIRONMENT === 'production', 'RELEASE_SEPARATE_BUNDLE_PRODUCTION_DEPLOY_ONLY');
+  return { sourceCommit, deploymentBundleCommit, separateDeploymentBundle };
+}
+function parseGitTree(bytes) {
+  const text = Buffer.isBuffer(bytes) ? bytes.toString('utf8') : bytes;
+  requireRelease(!Buffer.isBuffer(bytes) || Buffer.from(text, 'utf8').equals(bytes), 'RELEASE_GIT_TREE_INVALID');
+  requireRelease(typeof text === 'string' && (text === '' || text.endsWith('\0')), 'RELEASE_GIT_TREE_INVALID');
+  const entries = text === '' ? [] : text.slice(0, -1).split('\0').map(line => {
+    const match = /^([0-7]{6}) (blob|tree|commit) ([a-f0-9]{40})\t([^\0]+)$/u.exec(line);
+    requireRelease(match, 'RELEASE_GIT_TREE_INVALID');
+    return { mode: match[1], type: match[2], oid: match[3], path: match[4] };
+  });
+  requireRelease(new Set(entries.map(entry => entry.path)).size === entries.length, 'RELEASE_GIT_TREE_INVALID');
+  return entries;
+}
+export function regularGitBlob(bytes, path, { optional = false } = {}) {
+  const entries = parseGitTree(bytes);
+  if (optional && entries.length === 0) return null;
+  requireRelease(entries.length === 1 && entries[0].path === path && entries[0].type === 'blob' && ['100644', '100755'].includes(entries[0].mode), 'RELEASE_SOURCE_FILE_NOT_REGULAR');
+  return entries[0];
+}
+export function imageBuildInputSnapshot(bytes) {
+  const entries = parseGitTree(bytes), within = (path, input) => path === input || path.startsWith(input + '/');
+  requireRelease(Object.entries(reviewedImageBuildContract).every(([path, oid]) => entries.some(entry => entry.path === path && entry.oid === oid && entry.type === 'blob' && entry.mode === '100644')), 'RELEASE_IMAGE_BUILD_CONTRACT_UNREVIEWED');
+  for (const input of imageBuildInputPaths) requireRelease(entries.some(entry => within(entry.path, input)), 'RELEASE_IMAGE_BUILD_INPUT_MISSING');
+  const selected = entries.filter(entry => [...imageBuildInputPaths, ...optionalImageBuildInputPaths].some(input => within(entry.path, input)) || entry.path.endsWith('/.gitattributes'));
+  requireRelease(selected.every(entry => entry.type === 'blob' && ['100644', '100755'].includes(entry.mode)), 'RELEASE_IMAGE_BUILD_INPUT_NOT_REGULAR');
+  selected.sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0);
+  return { entries: selected, sha256: sha256(Buffer.from(JSON.stringify(selected) + '\n')) };
+}
+export function successfulPushCiRun(runs, commit, branch, sourceRepository) {
+  const run = runs?.workflow_runs?.find(value => Number.isSafeInteger(value.id) && value.id > 0 && value.head_sha === commit && value.head_branch === branch && value.head_repository?.full_name === sourceRepository && value.event === 'push' && value.status === 'completed' && value.conclusion === 'success' && value.path === '.github/workflows/ci.yml');
+  requireRelease(run, 'RELEASE_BUNDLE_SUCCESSFUL_CI_REQUIRED');
+  return run.id;
+}
+// Both adapters are read-only and injectable. A separate controller is never
+// selected by a branch name, a moving tag, an untested commit or a local file.
+export async function verifySeparateDeploymentBundle(selection, { headCommit, defaultBranch, sourceRepository, readGit, readGithub }) {
+  const { sourceCommit, deploymentBundleCommit, separateDeploymentBundle } = selection;
+  requireRelease(commitPattern.test(sourceCommit ?? '') && commitPattern.test(deploymentBundleCommit ?? '') && separateDeploymentBundle === (sourceCommit !== deploymentBundleCommit), 'RELEASE_DEPLOYMENT_BUNDLE_COMMIT_INVALID');
+  if (!separateDeploymentBundle) return { ...selection, imageBuildInputsSha256: null, imageCiRunId: null, deploymentBundleCiRunId: null };
+  requireRelease(commitPattern.test(headCommit ?? '') && typeof defaultBranch === 'string' && defaultBranch.length > 0 && typeof sourceRepository === 'string', 'RELEASE_BUNDLE_DEFAULT_BRANCH_REQUIRED');
+  requireRelease(String(readGit(['rev-parse', 'HEAD'])).trim() === headCommit, 'RELEASE_BUNDLE_CHECKOUT_MISMATCH');
+  readGit(['merge-base', '--is-ancestor', deploymentBundleCommit, headCommit]);
+  readGit(['merge-base', '--is-ancestor', sourceCommit, deploymentBundleCommit]);
+  const imageCiRunId = successfulPushCiRun(await readGithub(`actions/workflows/ci.yml/runs?head_sha=${sourceCommit}&status=success&per_page=100`), sourceCommit, defaultBranch, sourceRepository);
+  const deploymentBundleCiRunId = successfulPushCiRun(await readGithub(`actions/workflows/ci.yml/runs?head_sha=${deploymentBundleCommit}&status=success&per_page=100`), deploymentBundleCommit, defaultBranch, sourceRepository);
+  const source = imageBuildInputSnapshot(readGit(['ls-tree', '-r', '-z', '--full-tree', sourceCommit]));
+  const bundle = imageBuildInputSnapshot(readGit(['ls-tree', '-r', '-z', '--full-tree', deploymentBundleCommit]));
+  requireRelease(JSON.stringify(source.entries) === JSON.stringify(bundle.entries), 'RELEASE_BUNDLE_IMAGE_BUILD_INPUTS_CHANGED');
+  return { ...selection, imageBuildInputsSha256: source.sha256, imageCiRunId, deploymentBundleCiRunId };
+}
 export function parseManifest(text, imageRepository, expectedHash) {
   requireRelease(typeof text === 'string' && Buffer.byteLength(text, 'utf8') <= 4096 && shaPattern.test(expectedHash ?? ''), 'RELEASE_MANIFEST_AND_HASH_REQUIRED');
   const value = validateManifest(JSON.parse(text), imageRepository);
@@ -240,11 +310,17 @@ async function guard() {
     publicReceipt('release-manifest.json', manifest);
   }
   const source = manifest?.sourceCommit ?? env.GITHUB_SHA;
+  const selection = deploymentBundleSelection(env, source);
+  const bundle = await verifySeparateDeploymentBundle(selection, { headCommit: env.GITHUB_SHA, defaultBranch: event.repository.default_branch, sourceRepository: env.GITHUB_REPOSITORY,
+    readGit: args => execute('git', args, { stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024, diagnosticStage: 'GUARD' }).stdout, readGithub: github });
   if (env.RELEASE_OPERATION !== 'plan') {
-    const runs = await github(`actions/workflows/ci.yml/runs?head_sha=${source}&status=success&per_page=100`);
-    requireRelease(runs.workflow_runs?.some(run => run.head_sha === source && run.head_branch === event.repository.default_branch && run.head_repository?.full_name === env.GITHUB_REPOSITORY && run.event === 'push' && run.conclusion === 'success'), 'RELEASE_SUCCESSFUL_CI_REQUIRED');
+    if (!bundle.separateDeploymentBundle) {
+      const runs = await github(`actions/workflows/ci.yml/runs?head_sha=${source}&status=success&per_page=100`);
+      requireRelease(runs.workflow_runs?.some(run => run.head_sha === source && run.head_branch === event.repository.default_branch && run.head_repository?.full_name === env.GITHUB_REPOSITORY && run.event === 'push' && run.conclusion === 'success'), 'RELEASE_SUCCESSFUL_CI_REQUIRED');
+    }
   }
-  publicReceipt('guard.json', { result: 'passed', operation: env.RELEASE_OPERATION, environment: env.TARGET_ENVIRONMENT, sourceCommit: source, sourceVisibility, expectedImageVisibility: imageVisibility, stagingPaymentTest, stagingBasicAuthEnabled, protectedEnvironmentChecked: true, environmentPreexisting: true, defaultBranchProtected: true, defaultBranchOnly: true, ...protections, registryOrTargetMutationExecuted: false });
+  publicReceipt('guard.json', { result: 'passed', operation: env.RELEASE_OPERATION, environment: env.TARGET_ENVIRONMENT, ...bundle, sourceVisibility, expectedImageVisibility: imageVisibility, stagingPaymentTest, stagingBasicAuthEnabled, protectedEnvironmentChecked: true, environmentPreexisting: true, defaultBranchProtected: true, defaultBranchOnly: true, ...protections, registryOrTargetMutationExecuted: false });
+  return bundle;
 }
 function verifiedVisibilityReceipt(imageVisibility) {
   return { expectedImageVisibility: imageVisibility, observedImageVisibility: imageVisibility,
@@ -361,7 +437,7 @@ async function deploy() {
   catch (error) { publicReceipt('deployment-failure.json', safeDeploymentFailure(error, stage)); throw error; }
 }
 async function applyDeployment(setStage) {
-  await guard(); const env = process.env, target = targetConfiguration(env), manifest = parseManifest(env.RELEASE_MANIFEST_JSON, env.IMAGE_REPOSITORY, env.EXPECTED_RELEASE_SHA256);
+  const bundleProvenance = await guard(); const env = process.env, target = targetConfiguration(env), manifest = parseManifest(env.RELEASE_MANIFEST_JSON, env.IMAGE_REPOSITORY, env.EXPECTED_RELEASE_SHA256);
   setStage('REGISTRY_VERIFICATION');
   const token = jobToken(env);
   const imageVisibility = expectedImageVisibility(env);
@@ -381,15 +457,17 @@ async function applyDeployment(setStage) {
       const basicFile = join(work, 'staging-basic-password'); writeFileSync(basicFile, env.STAGING_BASIC_PASSWORD, { mode: 0o600 });
       smokeArgs.push('--basic-username', env.STAGING_BASIC_USERNAME, '--basic-password-file', basicFile);
     }
-    const deploymentFiles = deploymentBundleFiles(target);
+    const readBundleTree = path => execute('git', ['ls-tree', '-z', bundleProvenance.deploymentBundleCommit, '--', path], { stdio: ['pipe', 'pipe', 'pipe'], diagnosticStage: 'LOCAL_BUNDLE' }).stdout;
+    const productionOverlay = target.environment === 'production' ? regularGitBlob(readBundleTree(productionSharedIngressFile), productionSharedIngressFile, { optional: !bundleProvenance.separateDeploymentBundle }) : null;
+    const productionStorage = target.environment === 'production' ? regularGitBlob(readBundleTree(productionStorageFile), productionStorageFile, { optional: !bundleProvenance.separateDeploymentBundle }) : null;
+    const deploymentFiles = deploymentBundleFiles({ ...target, productionSharedIngressBundle: Boolean(productionOverlay), productionStorageBundle: Boolean(productionStorage) });
     for (const path of deploymentFiles) {
-      const type = execute('git', ['ls-tree', manifest.sourceCommit, '--', path], { stdio: ['pipe', 'pipe', 'pipe'], encoding: 'utf8', diagnosticStage: 'LOCAL_BUNDLE' }).stdout;
-      requireRelease(/^100(?:644|755) blob /u.test(type), 'RELEASE_SOURCE_FILE_NOT_REGULAR');
-      const bytes = execute('git', ['show', `${manifest.sourceCommit}:${path}`], { stdio: ['pipe', 'pipe', 'pipe'], diagnosticStage: 'LOCAL_BUNDLE' }).stdout;
+      regularGitBlob(readBundleTree(path), path);
+      const bytes = execute('git', ['show', `${bundleProvenance.deploymentBundleCommit}:${path}`], { stdio: ['pipe', 'pipe', 'pipe'], diagnosticStage: 'LOCAL_BUNDLE' }).stdout;
       mkdirSync(dirname(join(bundle, path)), { recursive: true }); writeFileSync(join(bundle, path), bytes, { mode: 0o644 });
     }
     writeFileSync(join(bundle, 'release-manifest.json'), manifestBytes(manifest), { mode: 0o644 });
-    const request = { operation: env.RELEASE_OPERATION, environment: target.environment, stagingPaymentTest: target.stagingPaymentTest, stagingBasicAuthEnabled: target.stagingBasicAuthEnabled, imageRepository: env.IMAGE_REPOSITORY, manifestSha256: releaseHash, expectedPublicOrigin: env.DEPLOY_PUBLIC_ORIGIN, currentSchemaVersion: env.CURRENT_SCHEMA_VERSION ? Number(env.CURRENT_SCHEMA_VERSION) : null, rollbackSchemaReviewed: env.ROLLBACK_SCHEMA_REVIEWED === 'true', firstInstallEmptyDatabase: env.FIRST_INSTALL_EMPTY_DATABASE === 'true', offHostBackupAttested: env.OFF_HOST_BACKUP_ATTESTED === 'true', migrationBackupReceiptSha256: env.MIGRATION_BACKUP_RECEIPT_SHA256 || null };
+    const request = { operation: env.RELEASE_OPERATION, environment: target.environment, ...bundleProvenance, stagingPaymentTest: target.stagingPaymentTest, stagingBasicAuthEnabled: target.stagingBasicAuthEnabled, imageRepository: env.IMAGE_REPOSITORY, manifestSha256: releaseHash, expectedPublicOrigin: env.DEPLOY_PUBLIC_ORIGIN, currentSchemaVersion: env.CURRENT_SCHEMA_VERSION ? Number(env.CURRENT_SCHEMA_VERSION) : null, rollbackSchemaReviewed: env.ROLLBACK_SCHEMA_REVIEWED === 'true', firstInstallEmptyDatabase: env.FIRST_INSTALL_EMPTY_DATABASE === 'true', offHostBackupAttested: env.OFF_HOST_BACKUP_ATTESTED === 'true', migrationBackupReceiptSha256: env.MIGRATION_BACKUP_RECEIPT_SHA256 || null };
     writeFileSync(join(bundle, 'release-request.json'), JSON.stringify(request) + '\n', { mode: 0o644 });
     const archive = join(work, 'release.tar'); execute('tar', ['-C', bundle, '-cf', archive, '--', ...deploymentFiles, 'release-manifest.json', 'release-request.json'], { diagnosticStage: 'LOCAL_BUNDLE' });
     const bundleHash = sha256(readFileSync(archive)), upload = `${target.directory}/incoming/${releaseHash}-${env.GITHUB_RUN_ID}.tar`;
@@ -405,7 +483,7 @@ async function applyDeployment(setStage) {
     execute(process.execPath, smokeArgs, { diagnosticStage: 'EXTERNAL_SMOKE' });
     setStage('ACTIVATE');
     ssh(`set -eu\n${quote(target.nodePath)} ${quote(releaseDirectory + '/scripts/deployment/release-apply.mjs')} activate --root ${quote(target.directory)} --release ${quote(releaseHash)}\n`, 'ACTIVATE');
-    publicReceipt('deployment.json', { result: 'passed', environment: target.environment, operation: env.RELEASE_OPERATION, sourceCommit: manifest.sourceCommit, manifestSha256: releaseHash, bundleSha256: bundleHash, credentialMode: 'ephemeral-job-token-tmpfs', ...verifiedVisibilityReceipt(imageVisibility), migrationInvoked: env.RELEASE_OPERATION === 'deploy', imageBuildInvoked: false, healthSmokePassed: true, activePointerUpdated: true, dataRestoreInvoked: false });
+    publicReceipt('deployment.json', { result: 'passed', environment: target.environment, operation: env.RELEASE_OPERATION, ...bundleProvenance, manifestSha256: releaseHash, bundleSha256: bundleHash, credentialMode: 'ephemeral-job-token-tmpfs', ...verifiedVisibilityReceipt(imageVisibility), migrationInvoked: env.RELEASE_OPERATION === 'deploy', imageBuildInvoked: false, healthSmokePassed: true, activePointerUpdated: true, dataRestoreInvoked: false });
     setStage('COMPLETE');
     console.log(JSON.stringify({ result: 'deployed', environment: target.environment, manifestSha256: releaseHash }));
   } finally { requireRelease(work.startsWith(join(tmpdir(), 'courses-release-target-')), 'RELEASE_PRIVATE_CLEANUP_REFUSED'); rmSync(work, { recursive: true, force: true }); }

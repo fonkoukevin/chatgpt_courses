@@ -1,5 +1,7 @@
 # Déploiement et exploitation de ChatGPT Courses
 
+Reprise P22 du **28 novembre 2026** : DNS racine/www raccordé au VPS par l’utilisateur, environnement GitHub production protégé et configuration/secrets propres préparés. [État de préparation](evidence/P22-production-preparation.json). Le [raccordement de production](runbooks/shared-ingress-production.md) utilise un réseau et un stockage S3 isolés, avec les images reçues en recette et un commit de contrôleur distinct explicitement épinglé et validé par CI. Aucune production en ligne n’est revendiquée à ce stade ; la preuve de livraison et de réception viendra compléter cet état.
+
 Document de référence pour P01, P10 et P17 à P23. Les réalisations locales P20 et leurs limites sont identifiées ci-dessous ; les autres règles restent des critères de livraison. Elles ne prouvent pas l’existence d’un serveur distant, d’un fournisseur autorisé ou d’une copie de sauvegarde hors hôte.
 
 ## Périmètre et décisions de départ

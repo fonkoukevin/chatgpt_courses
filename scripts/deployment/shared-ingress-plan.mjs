@@ -97,14 +97,15 @@ function receivesNamespace(logger, namespace) {
     return !excludes.some(exclude => namespacePrefix(exclude, branch));
   });
 }
-export function inspectSharedCandidate(before, after) {
+export function inspectSharedCandidate(before, after, names = ['courses_stage', 'courses_stage_files']) {
+  requirePlan(Array.isArray(names) && (canonical(names) === canonical(['courses_stage', 'courses_stage_files']) || canonical(names) === canonical(['courses_production', 'courses_production_www'])), 'INGRESS_LOGGER_NAMES_INVALID');
   const original = hostRoutes(before), candidate = hostRoutes(after);
   requirePlan(original.length > 0 && original.every(route => candidate.some(value => canonical(value) === canonical(route))), 'INGRESS_EXISTING_ROUTES_CHANGED');
   const logs = after.logging?.logs;
   requirePlan(logs && logs.default && typeof logs.default === 'object' && !Array.isArray(logs.default), 'INGRESS_DEFAULT_LOGGER_REQUIRED');
   requirePlan(logs.default.level !== 'DEBUG' && logs.default.level !== 'TRACE', 'INGRESS_DEBUG_LOGGING_UNSAFE');
-  const owned = new Map(['courses_stage', 'courses_stage_files'].flatMap(name => [[name, `http.log.access.${name}`], [`${name}_errors`, `http.log.error.${name}`]]));
-  for (const name of ['courses_stage', 'courses_stage_files']) {
+  const owned = new Map(names.flatMap(name => [[name, `http.log.access.${name}`], [`${name}_errors`, `http.log.error.${name}`]]));
+  for (const name of names) {
     const runtimeNamespace = `http.log.error.${name}`, accessNamespace = `http.log.access.${name}`;
     for (const [item, namespace] of [[logs[name], accessNamespace], [logs[`${name}_errors`], runtimeNamespace]]) {
       const include = item && namespaces(item.include, true), exclude = item && namespaces(item.exclude, false);

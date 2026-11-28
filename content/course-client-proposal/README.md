@@ -8,6 +8,8 @@ Les JSON sont les sources de rédaction. `scripts/prepare-course-content.mjs` le
 
 Pour la revue humaine, `scripts/courses.cmd run content:review` produit un [lecteur HTML local](../../.runtime/course-editorial-review/review.html) avec les douze leçons et dix-huit supports, corrigés inclus et réponses repliées. Les sources et empreintes figurent dans son manifeste ; cette commande ne crée aucun compte, import, approbation ou publication. Le [dossier de relecture](LAUNCH_REVIEW.md) précise les six points de contrôle et les décisions attendues. Les [contrôles FINAL-01](../../docs/evidence/FINAL-01.md) distinguent les sources du paquet auteur des versions pédagogiques publiées en recette ; les preuves historiques [REVIEW-01](../../docs/evidence/REVIEW-01.md) restent conservées. Pour une nouvelle campagne, choisir une nouvelle référence de preuve prise en charge par `verify-course-content.mjs` afin de ne pas écraser un résultat historique.
 
+Le **27 novembre 2026**, le propriétaire a déclaré la validation globale du dossier FINAL-01 livré : [OWNER-01](../../docs/evidence/OWNER-01.json). Les lectures individuelles par module et langue restent non observées, et l’essai apprenant n’est pas effectué. Cette déclaration laisse les choix commerciaux ouverts et les états du CMS inchangés ; le manifeste historique du lecteur reste conservé.
+
 L’import explicite local/test crée des brouillons, avec des clés logiques durables et détection des changements humains. Il ne publie pas, ne marque pas une traduction relue par un humain, ne crée aucun compte ou rôle et n’active aucune offre. Un acteur actif possédant les permissions éditoriales est indispensable. Ne pas substituer un UUID d’apprenant.
 
 Depuis la racine, après build API et préparation du stockage local :

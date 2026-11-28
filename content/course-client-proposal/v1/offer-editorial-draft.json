@@ -32,10 +32,17 @@
   "producedFormats": ["TEXT", "EDITABLE_MARKDOWN"],
   "notProduced": ["COURSE_VIDEOS", "VOICE_RECORDINGS", "REAL_CHATGPT_INTERFACE_CAPTURES"],
   "assessment": "Explained quizzes and self-reported project assessment. No human review or official certification.",
-  "humanEditorialReview": "REQUIRED_BEFORE_PUBLICATION",
+  "humanEditorialReview": "OWNER_VALIDATION_DECLARED",
+  "humanEditorialReviewEvidence": {
+    "path": "docs/evidence/OWNER-01.json",
+    "sha256": "f0b08c8ed8471f07aab8f0e4be69524e3423c6b36af1f4d93fc5959820ac79c8",
+    "declarationDate": "2026-11-27",
+    "scope": "Global owner declaration for the delivered FINAL-01 review dossier.",
+    "individualReadingActionsObserved": false,
+    "cmsEditorialApprovalWritten": false
+  },
   "learnerTrial": "NOT_PERFORMED_WITH_A_HUMAN",
   "activationBlockers": [
-    "Validate human editorial and FR/EN meaning equivalence review.",
     "Decide the actual delivery format; do not silently replace a video promise with a text-only offer.",
     "Provide real price, currency, tax presentation, access, updates, support, legal terms, refunds and retention decisions.",
     "Decide sales languages independently of the authored translations.",

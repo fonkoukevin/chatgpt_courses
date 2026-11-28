@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "proofFamily": "FINAL_QA_STAGING_FINAL_V1",
+  "audit": "FINAL-01",
+  "result": "passed-observed-staging",
+  "assembledAtUtc": "2026-11-27T20:44:49.421Z",
+  "environment": "staging",
+  "origin": "https://staging.chatgpt-courses.com",
+  "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+  "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+  "preContentBackupSha256": "15becf8ab1ff524564a6054db950876b16707428b2250514e1fd78478d037bbd",
+  "schema": 21,
+  "links": {
+    "targetReceiptSha256": "1156fdad596be7d32a60d8076814690c2c7802e3aba489d4e2ea2ae1dab0e1b3",
+    "technicalCompletionSha256": "11b57ea21cb00b77a6c5ce1532173e58c910bd262c0c6105b990269ec7dc5043",
+    "gateClosureSha256": "25936c06713fa4dde4781dbfab21e16e80814cd62072dc45c7a6afdcc2dcc556",
+    "anonymous36GetSha256": "1e6bbb8475ef40673b2263b82688be449b728ba771302112b7fafa8f0329546b"
+  },
+  "observations": {
+    "publicGraph": {
+      "getRequests": 36,
+      "currentVersionReads": 28,
+      "preservedV1Reads": 6,
+      "postRequests": 0
+    },
+    "general": {
+      "passedContexts": 8,
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "viewportWidths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "stages": [
+        "home",
+        "course",
+        "trial-m01"
+      ],
+      "captures": 24,
+      "keyboardAndNavigationChecksPassed": true,
+      "noHorizontalOverflowObserved": true,
+      "initialDesktopCourseViewsContainTransientAccessLoading": 2,
+      "initialImagesPreserved": true
+    },
+    "courseAccessSupplement": {
+      "passedContexts": 2,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "captures": 2,
+      "anonymousSignInLinkVisible": true,
+      "transientCheckingTextAbsent": true
+    },
+    "policy": {
+      "httpReads": 8,
+      "allStatus200": true,
+      "noindexNofollowNoarchiveHeaderObserved": true,
+      "htmlNoindexNofollowObserved": true,
+      "pageCacheNoStoreObserved": true,
+      "robotsRootDisallowed": true,
+      "sitemapLocations": 0,
+      "postAndForeignOriginProbesBlockedBeforeTransmission": 2
+    },
+    "m06": {
+      "passedContexts": 4,
+      "locales": [
+        "fr",
+        "en"
+      ],
+      "viewportWidths": [
+        390,
+        1440
+      ],
+      "captures": 4,
+      "productionInstructionsDomChecked": true,
+      "emailDomChecked": true,
+      "emailTextWithinCapturedViewport": false,
+      "oldWordingAbsent": true,
+      "publicCorrectionAndSolutionIdentifiersAbsent": true,
+      "noHorizontalOverflowObserved": true
+    },
+    "downloads": {
+      "resourceAccessPosts": 2,
+      "immediateSignedResourceGet200": 2,
+      "solutionAccessPost404": 4,
+      "signedSolutionGets": 0,
+      "accountsCreated": 0,
+      "retries": 0,
+      "ttlChanged": false,
+      "sensitiveValuesPersisted": false,
+      "resources": [
+        {
+          "locale": "fr",
+          "apiStatus": 200,
+          "signedGetStatus": 200,
+          "bytes": 2058,
+          "sizeAndSha256Match": true,
+          "mimeMatchesApiAndS3": true,
+          "attachmentDispositionMatches": true,
+          "expiresAtExactlyMatchesSignedWire": true
+        },
+        {
+          "locale": "en",
+          "apiStatus": 200,
+          "signedGetStatus": 200,
+          "bytes": 1838,
+          "sizeAndSha256Match": true,
+          "mimeMatchesApiAndS3": true,
+          "attachmentDispositionMatches": true,
+          "expiresAtExactlyMatchesSignedWire": true
+        }
+      ]
+    }
+  },
+  "visualReview": {
+    "reviewer": "root technical operator",
+    "capturesExamined": 30,
+    "readableLayoutsObserved": true,
+    "blockingVisualDefectsObserved": 0,
+    "technicalReviewOnly": true,
+    "humanEditorialApproval": false
+  },
+  "captures": [
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-320-home.png",
+      "sha256": "7fcc09447e9acdd5676d890db24e0b8a4f39d520d8f334b00a260cd4e7439396",
+      "width": 320,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-320-course.png",
+      "sha256": "f279b077e334891da0c8d97e6fb78e0f29622c4447fe5958f482e5d7a77cbd8e",
+      "width": 320,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-320-trial.png",
+      "sha256": "7829167e1a770bbdb2516677ada8cb0ff71aa90f8b7f7ddefd0edbd9f89ae66c",
+      "width": 320,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-390-home.png",
+      "sha256": "e86f44c2433a8d283706a9517c53d20701c02deed71ac41f10e830b879959267",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-390-course.png",
+      "sha256": "301fef202ff675b835aa8944d9d43953c04358b8c1439508f269d31a127f9fbc",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-390-trial.png",
+      "sha256": "4edf67a600619fbfe262b32027af2adfec54e40ae045070a570bba82bd949d75",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-768-home.png",
+      "sha256": "b5869f55322507dcc2446a986349a58a171f358d8e0359e428fa2aff17f90ff7",
+      "width": 768,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-768-course.png",
+      "sha256": "aac797ed5f375380a63fdeb2c2e44e3fd4810cc27f59fdc84c33f0a9e4cff6c9",
+      "width": 768,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-768-trial.png",
+      "sha256": "3781e2314ee3084754cd7bacf074ae76172acea4c4321bd672fed9fd131ecd63",
+      "width": 768,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-1440-home.png",
+      "sha256": "d625f82c92740481de105fa425c270ebe6f5a2fc13f612cc5f0340bed71b5fe1",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-1440-course.png",
+      "sha256": "ea945bb6e46672ef6b74db838d23e1eca9207e44186940bb72c632dbaee23f44",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/fr-1440-trial.png",
+      "sha256": "c1182c8c0938bed7ae0738399e0f46f8ddf83bda719fc586c6091c7d283bf88f",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-320-home.png",
+      "sha256": "d76d61e3ff5efb0a83c2c5cf340fc7a023eba713c3a15e57e3a4cd99b204ddbc",
+      "width": 320,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-320-course.png",
+      "sha256": "0f9f6118c7aabcdff0ca3774e70e9a699703b0e9c7a2a55d628fbba5aaa7991c",
+      "width": 320,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-320-trial.png",
+      "sha256": "207d2d1b2d29f2be386ca92ac2ba580b611714f959ba8c280014f6e47adecbef",
+      "width": 320,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-390-home.png",
+      "sha256": "5b6ff313e831e73e418e65febb366cfa3a7f4af775b72247f52e89864b7086b4",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-390-course.png",
+      "sha256": "84f075ab74a2d1180bc30655dd167b152d13fa6c4e8b0c40f09896f4592e73d5",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-390-trial.png",
+      "sha256": "46add0bafdb48b94639dab88a371c28ddbac5713dbea29f0253c812247bf1ac4",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-768-home.png",
+      "sha256": "f142756e10943ec29783172d788eda56acb7bb18967d5b0cb1d7d6c003c7acb8",
+      "width": 768,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-768-course.png",
+      "sha256": "cae875ab1a84f633bd6bb98bd5009771ec2ab2c811b025a0e44473ad3ccffc44",
+      "width": 768,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-768-trial.png",
+      "sha256": "7a9ec97691f85f93b536c479837af29c7bced3942511948d0588a761d41c6cf3",
+      "width": 768,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-1440-home.png",
+      "sha256": "79275404d2d65359e0a96ce875be04fa48f70d81a219b4e7253f6ab2bc3be2e4",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-1440-course.png",
+      "sha256": "779e99c19939e57eeebf9a6033a65af2b55304beea673d5c189cf12809915214",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "general",
+      "file": "docs/evidence/FINAL-01-staging/browser-459b2373-09bf-4be3-ba66-74c3338b6e94/en-1440-trial.png",
+      "sha256": "9c4ab89e3b6fe8d10dc7f190c79b6b557d8a7d5cff18216febf5b05ebfc32add",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "course-access-supplement",
+      "file": "docs/evidence/FINAL-01-staging/course-access-supplement-77e55f03-b782-448b-aa97-78afe66967ea/fr-1440-course-access-resolved.png",
+      "sha256": "f10cbece9b79e7af38a28bb9644e27651ee658c92e02aa9a65135d2de1ae9dea",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "course-access-supplement",
+      "file": "docs/evidence/FINAL-01-staging/course-access-supplement-77e55f03-b782-448b-aa97-78afe66967ea/en-1440-course-access-resolved.png",
+      "sha256": "49028ec162b3a7e521707c3f3f675ef133c3d4af23b56c5c8073629d9a015a98",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true
+    },
+    {
+      "family": "m06",
+      "file": "docs/evidence/FINAL-01-staging/m06-f9ae5023-9b05-4532-8766-4d9d26c05971/fr-390-m06-instructions.png",
+      "sha256": "694c6ed50f64489d62dcb756b2932fa3e0c969348f7af07bfc7e846eb35992f0",
+      "locale": "fr",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true,
+      "publicCopyIdenticalToOriginal": true
+    },
+    {
+      "family": "m06",
+      "file": "docs/evidence/FINAL-01-staging/m06-f9ae5023-9b05-4532-8766-4d9d26c05971/fr-1440-m06-instructions.png",
+      "sha256": "935e4e6e5942c5ff59b8e44b70f7f012669a21dcfe935c833b580108839c9dcc",
+      "locale": "fr",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true,
+      "publicCopyIdenticalToOriginal": true
+    },
+    {
+      "family": "m06",
+      "file": "docs/evidence/FINAL-01-staging/m06-f9ae5023-9b05-4532-8766-4d9d26c05971/en-390-m06-instructions.png",
+      "sha256": "eec102b765738ead6337811aed5f2ecde309bd133dbbc3aa3248fed80f027159",
+      "locale": "en",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true,
+      "publicCopyIdenticalToOriginal": true
+    },
+    {
+      "family": "m06",
+      "file": "docs/evidence/FINAL-01-staging/m06-f9ae5023-9b05-4532-8766-4d9d26c05971/en-1440-m06-instructions.png",
+      "sha256": "6bbf23b3ea84bbf433de6bb6b90fda902e2d0a04345fed4db4bdd4a57afd6e91",
+      "locale": "en",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": false,
+      "reviewedByRootTechnicalOperator": true,
+      "publicCopyIdenticalToOriginal": true
+    }
+  ],
+  "sources": [
+    {
+      "role": "general",
+      "sha256": "9fe21c8239ff8324204292a47569af1a6cf6732d5d54589b1e158d324fc0a64b"
+    },
+    {
+      "role": "generalReview",
+      "sha256": "d15df45f8ff0144f4f9763b696dc2e4a20e03e5620bfbb15c019e85c405a8c8f"
+    },
+    {
+      "role": "policy",
+      "sha256": "45162f21ee40723863b75fd6bdde6632e154e3adbe049467c2354a14d0a94f52"
+    },
+    {
+      "role": "m06",
+      "sha256": "849c1cf4b2a70f269a9d17aa22eebf2d6aa190cef9c1da258af6fe45a10700f5"
+    },
+    {
+      "role": "m06Review",
+      "sha256": "1398bebc38e1c8723cbb2cccd582325dfe0fcb9787a97d528657586b208ca3b0"
+    },
+    {
+      "role": "supplement",
+      "sha256": "3d28318b3881eb9e9b33e9c7fa7d9a17b91a78805e512e1ad01181d4ce2ede40"
+    },
+    {
+      "role": "supplementReview",
+      "sha256": "7c7868d9787e9d776dae3f9daa348200fb68bac121211d6992999352948375da"
+    },
+    {
+      "role": "download",
+      "sha256": "7259d5992be2bea577aa1283825b1f4047a75894219425858674275222bb3377"
+    },
+    {
+      "role": "deploymentPin",
+      "sha256": "f2432e47fa13500ec09f0f3baa699e7da4b5bcf9648c65081b50057571814dd4"
+    },
+    {
+      "role": "currentRelease",
+      "sha256": "1156fdad596be7d32a60d8076814690c2c7802e3aba489d4e2ea2ae1dab0e1b3"
+    },
+    {
+      "role": "technicalPublication",
+      "sha256": "11b57ea21cb00b77a6c5ce1532173e58c910bd262c0c6105b990269ec7dc5043"
+    },
+    {
+      "role": "cmsClosure",
+      "sha256": "25936c06713fa4dde4781dbfab21e16e80814cd62072dc45c7a6afdcc2dcc556"
+    },
+    {
+      "role": "anonymous36Get",
+      "sha256": "1e6bbb8475ef40673b2263b82688be449b728ba771302112b7fafa8f0329546b"
+    }
+  ],
+  "limits": {
+    "observedAtOnePointInTime": true,
+    "viewportTopCapturesOnly": true,
+    "emailCheckedInDomOutsideM06Screenshots": true,
+    "transientInitialDesktopCourseImagesRetained": true,
+    "browserFlowsOnlySameOriginGetHead": true,
+    "downloadAccessPostsSeparatelyAuthorized": true,
+    "expiredSignedGetTestedInThisFinalObservation": false,
+    "actualSearchEngineDeindexingNotInferred": true,
+    "automatedAccessibilityCertification": false,
+    "learnerTrialPerformed": false,
+    "humanEditorialApproval": false,
+    "productionDeployed": false,
+    "livePaymentsActivated": false,
+    "commercialActivation": false,
+    "historicalIncidentsRemainOpen": [
+      "ACCESS-01",
+      "P12",
+      "P15",
+      "P19"
+    ]
+  },
+  "assembly": {
+    "newNetworkRequests": 0,
+    "browserStarted": false,
+    "testsRerun": 0,
+    "sourceReceiptsUnchanged": true,
+    "m06OriginalImagesUnchanged": true,
+    "newPublicM06Copies": 4
+  }
+}

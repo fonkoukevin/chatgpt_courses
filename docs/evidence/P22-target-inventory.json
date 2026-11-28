@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "phase": "P22",
+  "proofFamily": "P22_PRODUCTION_TARGET_INVENTORY_PUBLIC_V1",
+  "result": "production-not-configured",
+  "recordedAtUtc": "2026-11-27T21:00:09.056Z",
+  "observation": {
+    "date": "2026-11-27",
+    "inspectionReferenceTimeUtc": "2026-11-27T20:56:10Z",
+    "timeBasis": "Clock read after the preceding metadata inspection; individual HTTP response timestamps were not retained.",
+    "role": "assistant-readonly-production-inventory",
+    "channel": "GitHub CLI REST GET metadata",
+    "repository": "fonkoukevin/chatgpt_courses",
+    "observationsFreshWhenPerformed": true,
+    "recordingDoesNotRefreshObservations": true
+  },
+  "github": {
+    "environments": {
+      "total": 1,
+      "names": [
+        "staging"
+      ],
+      "productionPresent": false,
+      "stagingProtectedBranchesOnly": true
+    },
+    "staging": {
+      "variableCount": 14,
+      "variableNames": [
+        "DEPLOY_DIRECTORY",
+        "DEPLOY_HOST",
+        "DEPLOY_NODE_PATH",
+        "DEPLOY_PORT",
+        "DEPLOY_PUBLIC_ORIGIN",
+        "DEPLOY_TARGET_AUTHORIZED",
+        "DEPLOY_USER",
+        "EXPECTED_IMAGE_VISIBILITY",
+        "EXPECTED_SOURCE_VISIBILITY",
+        "IMAGE_REPOSITORY",
+        "MIGRATION_BACKUP_RECEIPT_SHA256",
+        "STAGING_BASIC_AUTH_ENABLED",
+        "STAGING_BASIC_USERNAME",
+        "STAGING_PAYMENT_TEST"
+      ],
+      "secretMetadataCount": 3,
+      "secretValuesRead": false
+    },
+    "repositoryLevel": {
+      "variableCount": 0,
+      "secretMetadataCount": 0,
+      "secretValuesRead": false
+    },
+    "production": {
+      "registeredDeploymentCount": 0,
+      "environmentConfigured": false,
+      "productionTargetObservedInGithub": false
+    },
+    "metadataQueriesAlreadyPerformed": [
+      "GET repository environments",
+      "GET repository action variable names",
+      "GET repository action secret metadata names",
+      "GET staging environment variable names with per_page=100",
+      "GET staging environment secret metadata names",
+      "GET deployments filtered by environment=production",
+      "GET staging public-origin variable",
+      "GET staging directory variable"
+    ]
+  },
+  "actualStagingRelease": {
+    "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+    "schema": {
+      "min": 21,
+      "max": 21
+    },
+    "actualStagingDeliveryEvidenceSha256": "e2dbf514f16e16b40888e540b1ff0f5b877995ce151c1a9c8e79fbbafb267d57",
+    "promotionWouldReuseExactDigests": true,
+    "productionDeploymentClaimed": false
+  },
+  "productionExample": {
+    "origin": "https://courses.example.invalid",
+    "placeholder": true,
+    "realProductionOrigin": false
+  },
+  "guards": {
+    "productionEnvironmentMustPreexistAndBeProtected": true,
+    "authorizedRealHostAndHttpsOriginRequired": true,
+    "approvedStagingManifestMustMatch": true,
+    "productionTestPaymentFlagRefused": true,
+    "sharedIngressCurrentlyStagingOnly": true,
+    "productionSharedIngressSupported": false,
+    "currentSharedVpsWouldRequireControlledIngressPreparation": true,
+    "noPortsOrHostStateAssumedAvailable": true
+  },
+  "historicalServerObservation": {
+    "sourceFile": "docs/evidence/FINAL-01-delivery-preparation.json",
+    "sourceFileSha256": "c36c13dc3f98de9dd459dea46b1bccd81e0825447da9d9aa0edf1765d372358a",
+    "installationAtExpectedLocationObserved": false,
+    "scope": "Inspected repository environment metadata and expected installation location only; no assertion about unrelated infrastructure.",
+    "serverObservationRefreshed": false,
+    "noAssertionAboutUnrelatedInfrastructure": true
+  },
+  "minimumUnknowns": {
+    "questionAlreadyAskedByRoot": true,
+    "status": "awaiting-user-answer",
+    "productionHttpsOrigin": null,
+    "authorizedHostingTarget": null,
+    "choicesNotInferredFromStaging": true
+  },
+  "boundaries": {
+    "newNetworkRequestsDuringRecording": 0,
+    "sshPerformed": false,
+    "dnsLookupPerformed": false,
+    "vpsProbePerformed": false,
+    "workflowPlanDispatched": false,
+    "configurationCreated": false,
+    "publicationPerformed": false,
+    "productionDeploymentPerformed": false,
+    "secretValuesRead": false,
+    "privateEnvironmentOrConfigurationFilesRead": false
+  },
+  "privateInventoryFileSha256": "7dc2a23b47906af1a9b3819a494a4729b869b0dc6c3102b14a51edb3699610c5",
+  "sources": [
+    {
+      "role": "historical-production-scope-inventory",
+      "publicPath": "docs/evidence/FINAL-01-delivery-preparation.json",
+      "sha256": "c36c13dc3f98de9dd459dea46b1bccd81e0825447da9d9aa0edf1765d372358a"
+    },
+    {
+      "role": "actual-staging-delivery-evidence",
+      "publicPath": "docs/evidence/FINAL-01-staging-delivery.json",
+      "sha256": "e2dbf514f16e16b40888e540b1ff0f5b877995ce151c1a9c8e79fbbafb267d57"
+    },
+    {
+      "role": "production-example-not-a-target",
+      "publicPath": "infra/compose/deployment.env.example",
+      "sha256": "a545a6ae60f7c4557ee1b3d2c9936e79171d0703d70d807c874d8c22a0729927"
+    },
+    {
+      "role": "deployment-configuration-validator",
+      "publicPath": "scripts/deployment/config.mjs",
+      "sha256": "463e554bb5e9eb1e10ac5b1f5e2fda73d7fcc347390b135fef267cdf688c00c1"
+    },
+    {
+      "role": "release-production-guards",
+      "publicPath": "scripts/deployment/release.mjs",
+      "sha256": "360f6844ba03c0b840a99d012605ed6309231239c9892ca564b579e31ad583a1"
+    },
+    {
+      "role": "manual-protected-environment-workflow",
+      "publicPath": ".github/workflows/deploy.yml",
+      "sha256": "38fab0fc416fd046a113c9954b4e595048986742faa7c7d8af900a09087cc2d1"
+    }
+  ],
+  "limits": [
+    "GitHub metadata absence does not establish that no infrastructure exists outside the inspected repository.",
+    "The previous expected-location server observation is historical and was not refreshed.",
+    "The existing example.invalid origin is a placeholder and cannot be selected as a production target.",
+    "No answer to the production domain and authorized host questions is recorded here."
+  ]
+}

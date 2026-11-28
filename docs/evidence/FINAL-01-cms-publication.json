@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "proofFamily": "FINAL_01_CMS_PUBLICATION_PUBLIC_V1",
+  "result": "technical-publication-preserved-and-gate-closed",
+  "assembledAt": "2026-11-27T20:37:17.548Z",
+  "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+  "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+  "preContentBackupReceiptFileSha256": "15becf8ab1ff524564a6054db950876b16707428b2250514e1fd78478d037bbd",
+  "preparation": {
+    "localContractChecksPassed": 17,
+    "isolatedPostgresqlPassed": true,
+    "isolatedAnalysisPassed": true,
+    "isolatedTablesCompared": 85,
+    "isolatedCleanupConfirmed": true,
+    "preparationIsStagingExecution": false,
+    "initialIsolatedHarnessRefusalPreserved": true
+  },
+  "staging": {
+    "newVersions": 3,
+    "newPublishedTranslations": 6,
+    "newSelections": 6,
+    "reusedAssets": 18,
+    "expectedCatalogueCardsPerLocale": 7,
+    "technicalActorsCreated": 2,
+    "technicalActorsDisabled": 2,
+    "oldSessionsRejected401": 2,
+    "all85NonSessionTablesCompared": true,
+    "deletedRows": 0,
+    "oldContentRowsChanged": 6,
+    "oldContentFieldsAllowed": [
+      "revision",
+      "updated_at"
+    ],
+    "revisionDeltas": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "oldPrivateFinancialRightsAssetsAndUnknownAccountPreserved": true,
+    "unknownAccountProvenance": "unattributed",
+    "existingEditorialContentPreserved": true,
+    "objects": {
+      "proofFamily": "FINAL_CMS_OBJECT_PRESERVATION_V1",
+      "result": "passed",
+      "privateReceiptFileSha256": "b8db7b49ffb91cc7be93957bd0c2cefff0c30d02c8113905796750ccd8ae583e",
+      "objectsCompared": 28,
+      "totalBytes": 59607,
+      "bytesHashesMimeDispositionMatch": true,
+      "includesOrphanObjects": true,
+      "s3WriteCalls": false,
+      "temporaryExportContainerRemoved": true
+    },
+    "caddyOriginalBytesAndInodeRestored": true,
+    "otherContainersUnchanged": 28,
+    "cmsGateClosed": true,
+    "publicFinalVerificationPerformed": true
+  },
+  "versionPolicy": {
+    "authoringFolder": "content/course-client-proposal/v1",
+    "authoringFolderIsCmsVersionLabel": false,
+    "newCmsVersion": 2,
+    "newCmsVersionFamilies": [
+      "activity-m06",
+      "module-m06",
+      "course-client-proposal"
+    ],
+    "modulesM01ToM05AndTheirActivitiesRemainCmsV1": true,
+    "methodRemainsCmsV1": true
+  },
+  "reviewVersionMap": [
+    {
+      "key": "activity-m01",
+      "locale": "fr",
+      "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+      "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+      "versionNumber": 1,
+      "originalV1VersionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m01",
+      "locale": "en",
+      "resourceId": "aff534d6-b630-430f-a415-fe485fcc58df",
+      "versionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+      "versionNumber": 1,
+      "originalV1VersionId": "9b18f7b5-22e7-44b3-8cc7-f0b50b37b85f",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m02",
+      "locale": "fr",
+      "resourceId": "d2b8d420-6c0b-46ac-9b35-1987d76efdff",
+      "versionId": "1bd69ed3-42c8-4f2a-8309-6abefdd66639",
+      "versionNumber": 1,
+      "originalV1VersionId": "1bd69ed3-42c8-4f2a-8309-6abefdd66639",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m02",
+      "locale": "en",
+      "resourceId": "d2b8d420-6c0b-46ac-9b35-1987d76efdff",
+      "versionId": "1bd69ed3-42c8-4f2a-8309-6abefdd66639",
+      "versionNumber": 1,
+      "originalV1VersionId": "1bd69ed3-42c8-4f2a-8309-6abefdd66639",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m03",
+      "locale": "fr",
+      "resourceId": "3a4b8780-533b-4b58-b05d-aeb07b4b25c4",
+      "versionId": "282ba2dc-fda1-40de-a9a5-369a98e6d9c1",
+      "versionNumber": 1,
+      "originalV1VersionId": "282ba2dc-fda1-40de-a9a5-369a98e6d9c1",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m03",
+      "locale": "en",
+      "resourceId": "3a4b8780-533b-4b58-b05d-aeb07b4b25c4",
+      "versionId": "282ba2dc-fda1-40de-a9a5-369a98e6d9c1",
+      "versionNumber": 1,
+      "originalV1VersionId": "282ba2dc-fda1-40de-a9a5-369a98e6d9c1",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m04",
+      "locale": "fr",
+      "resourceId": "917fe964-abb0-4113-b039-20f91d9bf197",
+      "versionId": "b753de32-cf62-4540-94df-298a240c1cb7",
+      "versionNumber": 1,
+      "originalV1VersionId": "b753de32-cf62-4540-94df-298a240c1cb7",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m04",
+      "locale": "en",
+      "resourceId": "917fe964-abb0-4113-b039-20f91d9bf197",
+      "versionId": "b753de32-cf62-4540-94df-298a240c1cb7",
+      "versionNumber": 1,
+      "originalV1VersionId": "b753de32-cf62-4540-94df-298a240c1cb7",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m05",
+      "locale": "fr",
+      "resourceId": "377344aa-5243-4983-8db0-edd6938b218d",
+      "versionId": "a0dbd35b-602b-4c06-a726-3b32a3d05728",
+      "versionNumber": 1,
+      "originalV1VersionId": "a0dbd35b-602b-4c06-a726-3b32a3d05728",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m05",
+      "locale": "en",
+      "resourceId": "377344aa-5243-4983-8db0-edd6938b218d",
+      "versionId": "a0dbd35b-602b-4c06-a726-3b32a3d05728",
+      "versionNumber": 1,
+      "originalV1VersionId": "a0dbd35b-602b-4c06-a726-3b32a3d05728",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m06",
+      "locale": "fr",
+      "resourceId": "5dacf45b-0658-4f7c-bbf3-8705065b59e7",
+      "versionId": "30a81e38-0d5d-4a76-a611-1fd4ceb8b59c",
+      "versionNumber": 2,
+      "originalV1VersionId": "cc598e75-329f-470e-ab1b-504057d5f081",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "activity-m06",
+      "locale": "en",
+      "resourceId": "5dacf45b-0658-4f7c-bbf3-8705065b59e7",
+      "versionId": "30a81e38-0d5d-4a76-a611-1fd4ceb8b59c",
+      "versionNumber": 2,
+      "originalV1VersionId": "cc598e75-329f-470e-ab1b-504057d5f081",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "method-client-proposal",
+      "locale": "fr",
+      "resourceId": "60cfc642-e8b3-41ff-a8d9-8a1bd0c36ede",
+      "versionId": "bde1dbab-7642-4003-998b-7b4737f2fe15",
+      "versionNumber": 1,
+      "originalV1VersionId": "bde1dbab-7642-4003-998b-7b4737f2fe15",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "method-client-proposal",
+      "locale": "en",
+      "resourceId": "60cfc642-e8b3-41ff-a8d9-8a1bd0c36ede",
+      "versionId": "bde1dbab-7642-4003-998b-7b4737f2fe15",
+      "versionNumber": 1,
+      "originalV1VersionId": "bde1dbab-7642-4003-998b-7b4737f2fe15",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m01",
+      "locale": "fr",
+      "resourceId": "c9855ba1-1940-4470-9d0f-a4257840bb12",
+      "versionId": "2993df41-8845-48d2-9fdf-59ac5c09dc2a",
+      "versionNumber": 1,
+      "originalV1VersionId": "2993df41-8845-48d2-9fdf-59ac5c09dc2a",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m01",
+      "locale": "en",
+      "resourceId": "c9855ba1-1940-4470-9d0f-a4257840bb12",
+      "versionId": "2993df41-8845-48d2-9fdf-59ac5c09dc2a",
+      "versionNumber": 1,
+      "originalV1VersionId": "2993df41-8845-48d2-9fdf-59ac5c09dc2a",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m02",
+      "locale": "fr",
+      "resourceId": "83bda681-6d83-41eb-9745-13b9ea254fdc",
+      "versionId": "aa0cc236-f07f-4405-bfb8-91b4aac0badd",
+      "versionNumber": 1,
+      "originalV1VersionId": "aa0cc236-f07f-4405-bfb8-91b4aac0badd",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m02",
+      "locale": "en",
+      "resourceId": "83bda681-6d83-41eb-9745-13b9ea254fdc",
+      "versionId": "aa0cc236-f07f-4405-bfb8-91b4aac0badd",
+      "versionNumber": 1,
+      "originalV1VersionId": "aa0cc236-f07f-4405-bfb8-91b4aac0badd",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m03",
+      "locale": "fr",
+      "resourceId": "7626ccbf-7a2e-4eee-b80a-f376074e77de",
+      "versionId": "f81df5bd-b909-40c4-a258-0e5bf1a237a0",
+      "versionNumber": 1,
+      "originalV1VersionId": "f81df5bd-b909-40c4-a258-0e5bf1a237a0",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m03",
+      "locale": "en",
+      "resourceId": "7626ccbf-7a2e-4eee-b80a-f376074e77de",
+      "versionId": "f81df5bd-b909-40c4-a258-0e5bf1a237a0",
+      "versionNumber": 1,
+      "originalV1VersionId": "f81df5bd-b909-40c4-a258-0e5bf1a237a0",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m04",
+      "locale": "fr",
+      "resourceId": "24d2c435-a67a-4ce2-9b7c-91c455f4740c",
+      "versionId": "c099cf17-6ce7-45d2-9ffc-5d4de3257dcf",
+      "versionNumber": 1,
+      "originalV1VersionId": "c099cf17-6ce7-45d2-9ffc-5d4de3257dcf",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m04",
+      "locale": "en",
+      "resourceId": "24d2c435-a67a-4ce2-9b7c-91c455f4740c",
+      "versionId": "c099cf17-6ce7-45d2-9ffc-5d4de3257dcf",
+      "versionNumber": 1,
+      "originalV1VersionId": "c099cf17-6ce7-45d2-9ffc-5d4de3257dcf",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m05",
+      "locale": "fr",
+      "resourceId": "010a7137-cd78-44c3-b36f-01d2fb971915",
+      "versionId": "bf755a72-f60e-4df7-9ef4-378c66d507c6",
+      "versionNumber": 1,
+      "originalV1VersionId": "bf755a72-f60e-4df7-9ef4-378c66d507c6",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m05",
+      "locale": "en",
+      "resourceId": "010a7137-cd78-44c3-b36f-01d2fb971915",
+      "versionId": "bf755a72-f60e-4df7-9ef4-378c66d507c6",
+      "versionNumber": 1,
+      "originalV1VersionId": "bf755a72-f60e-4df7-9ef4-378c66d507c6",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m06",
+      "locale": "fr",
+      "resourceId": "84c77e70-f08a-423e-95d7-477bf24e0f78",
+      "versionId": "c8239299-fe64-4574-9bfb-d036f3267469",
+      "versionNumber": 2,
+      "originalV1VersionId": "d4399c92-1576-40f7-8a40-5e166cc80e9e",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "module-m06",
+      "locale": "en",
+      "resourceId": "84c77e70-f08a-423e-95d7-477bf24e0f78",
+      "versionId": "c8239299-fe64-4574-9bfb-d036f3267469",
+      "versionNumber": 2,
+      "originalV1VersionId": "d4399c92-1576-40f7-8a40-5e166cc80e9e",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "course-client-proposal",
+      "locale": "fr",
+      "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+      "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+      "versionNumber": 2,
+      "originalV1VersionId": "fc4f7bbe-2f1b-48d6-999f-da1b37f08dfe",
+      "authoringFolder": "content/course-client-proposal/v1"
+    },
+    {
+      "key": "course-client-proposal",
+      "locale": "en",
+      "resourceId": "895fded2-531a-4071-b6eb-f802044be524",
+      "versionId": "36d40b3e-3e9c-484b-888e-28601ee64d15",
+      "versionNumber": 2,
+      "originalV1VersionId": "fc4f7bbe-2f1b-48d6-999f-da1b37f08dfe",
+      "authoringFolder": "content/course-client-proposal/v1"
+    }
+  ],
+  "publicDiscoveryLinks": [
+    {
+      "locale": "fr",
+      "versionNumber": 2,
+      "kind": "courseUrl",
+      "url": "https://staging.chatgpt-courses.com/fr/parcours/du-brief-a-la-proposition-commerciale?version=36d40b3e-3e9c-484b-888e-28601ee64d15"
+    },
+    {
+      "locale": "fr",
+      "versionNumber": 2,
+      "kind": "apiCourseUrl",
+      "url": "https://staging.chatgpt-courses.com/api/v1/catalog/resources/895fded2-531a-4071-b6eb-f802044be524/versions/36d40b3e-3e9c-484b-888e-28601ee64d15?locale=fr"
+    },
+    {
+      "locale": "fr",
+      "versionNumber": 2,
+      "kind": "apiActivityM06Url",
+      "url": "https://staging.chatgpt-courses.com/api/v1/catalog/resources/5dacf45b-0658-4f7c-bbf3-8705065b59e7/versions/30a81e38-0d5d-4a76-a611-1fd4ceb8b59c?locale=fr"
+    },
+    {
+      "locale": "en",
+      "versionNumber": 2,
+      "kind": "courseUrl",
+      "url": "https://staging.chatgpt-courses.com/en/courses/client-brief-to-proposal?version=36d40b3e-3e9c-484b-888e-28601ee64d15"
+    },
+    {
+      "locale": "en",
+      "versionNumber": 2,
+      "kind": "apiCourseUrl",
+      "url": "https://staging.chatgpt-courses.com/api/v1/catalog/resources/895fded2-531a-4071-b6eb-f802044be524/versions/36d40b3e-3e9c-484b-888e-28601ee64d15?locale=en"
+    },
+    {
+      "locale": "en",
+      "versionNumber": 2,
+      "kind": "apiActivityM06Url",
+      "url": "https://staging.chatgpt-courses.com/api/v1/catalog/resources/5dacf45b-0658-4f7c-bbf3-8705065b59e7/versions/30a81e38-0d5d-4a76-a611-1fd4ceb8b59c?locale=en"
+    },
+    {
+      "locale": "fr",
+      "versionNumber": 1,
+      "kind": "courseUrl",
+      "url": "https://staging.chatgpt-courses.com/fr/parcours/du-brief-a-la-proposition-commerciale?version=fc4f7bbe-2f1b-48d6-999f-da1b37f08dfe"
+    },
+    {
+      "locale": "fr",
+      "versionNumber": 1,
+      "kind": "apiCourseUrl",
+      "url": "https://staging.chatgpt-courses.com/api/v1/catalog/resources/895fded2-531a-4071-b6eb-f802044be524/versions/fc4f7bbe-2f1b-48d6-999f-da1b37f08dfe?locale=fr"
+    },
+    {
+      "locale": "fr",
+      "versionNumber": 1,
+      "kind": "apiActivityM06Url",
+      "url": "https://staging.chatgpt-courses.com/api/v1/catalog/resources/5dacf45b-0658-4f7c-bbf3-8705065b59e7/versions/cc598e75-329f-470e-ab1b-504057d5f081?locale=fr"
+    },
+    {
+      "locale": "en",
+      "versionNumber": 1,
+      "kind": "courseUrl",
+      "url": "https://staging.chatgpt-courses.com/en/courses/client-brief-to-proposal?version=fc4f7bbe-2f1b-48d6-999f-da1b37f08dfe"
+    },
+    {
+      "locale": "en",
+      "versionNumber": 1,
+      "kind": "apiCourseUrl",
+      "url": "https://staging.chatgpt-courses.com/api/v1/catalog/resources/895fded2-531a-4071-b6eb-f802044be524/versions/fc4f7bbe-2f1b-48d6-999f-da1b37f08dfe?locale=en"
+    },
+    {
+      "locale": "en",
+      "versionNumber": 1,
+      "kind": "apiActivityM06Url",
+      "url": "https://staging.chatgpt-courses.com/api/v1/catalog/resources/5dacf45b-0658-4f7c-bbf3-8705065b59e7/versions/cc598e75-329f-470e-ab1b-504057d5f081?locale=en"
+    }
+  ],
+  "originalRefusal": {
+    "preserved": true,
+    "code": "NON_SYNTHETIC_DATASET_REFUSED_BEFORE_ACTOR",
+    "publicEvidence": "FINAL-01-cms-preflight-attempt-01.md",
+    "historicalRegexBroadened": false
+  },
+  "historicalOpeningEvidenceRoles": [
+    "gateOpenRefusal",
+    "gateOpenReadOnlyDiagnosis",
+    "gateOpenAborted",
+    "gateTransportValidation"
+  ],
+  "onlySuccessfulNativeOpeningUsedForPublicationFacts": true,
+  "expectedEventLabelCorrection": {
+    "originalComparatorRefusalPreserved": true,
+    "correctedExpectedLabels": 3,
+    "originalLabel": "METADATA",
+    "observedStoredLabel": "REVISE",
+    "originalOperationAndManifestRetained": true,
+    "comparatorCoreAndCaptureUnchanged": true,
+    "strictGuardAndRootReviewVerified": true,
+    "publicationRepeated": false
+  },
+  "humanReview": "pending",
+  "humanEditorialApproval": false,
+  "learnerTrialClaimed": false,
+  "commercialActivation": false,
+  "productionDeploymentPerformed": false,
+  "sourceProofFiles": [
+    {
+      "role": "root-complete-evidence-index",
+      "sha256": "4f75311e250b6cb37f466fbb339467a57616e8fe83c77da7140d967f60eaf5c8"
+    },
+    {
+      "role": "target",
+      "sha256": "1156fdad596be7d32a60d8076814690c2c7802e3aba489d4e2ea2ae1dab0e1b3"
+    },
+    {
+      "role": "approvedPolicy",
+      "sha256": "2e392848bf7388ca2fce8bbb97d111a6943cfb587a5b84bfd76e3e146abb09fa"
+    },
+    {
+      "role": "policyApproval",
+      "sha256": "069085c8e451ded122348b395a1162823af8ba1c4a7a8ce50b5063ec2161bcf5"
+    },
+    {
+      "role": "policyReview",
+      "sha256": "df29b1858d4352844b3662d9069ff8676b92d94dedf147c97b4e9b7350907e60"
+    },
+    {
+      "role": "localPreparation",
+      "sha256": "9b5d07e082734d1a136a6e4ab9cc7d95da73bcd33680d6794ce001f28bd5a483"
+    },
+    {
+      "role": "isolatedPostgres",
+      "sha256": "84ca45960e5577d78e76225b748a25dfcd60101fb31c8e00f27bc3d5f3f70961"
+    },
+    {
+      "role": "isolatedAnalysis",
+      "sha256": "27cdba9ffd9edf2377646e9c6481f482110e5ca01c3fad8a1a7d12bbef3604bd"
+    },
+    {
+      "role": "lifecycleClone",
+      "sha256": "29b58195c6913ad8c60470af2fae701800e93c3508b039d28d75b66bcea29fec"
+    },
+    {
+      "role": "wrapperClone",
+      "sha256": "9c6dddf081e02eb056b8f5292d0f4382b0803dd61961b78f6a2eb6ca51804d1d"
+    },
+    {
+      "role": "originalRefusal",
+      "sha256": "abd36771626dfadbbfed59accd25cc5aee8bf56f1bffd485084c6f3bd24b5986"
+    },
+    {
+      "role": "originalBaseline",
+      "sha256": "b2465200868b5016d270e381bc212e005af8ffe808dde9d0fddae037a860eb13"
+    },
+    {
+      "role": "dryReceipt",
+      "sha256": "1279b90c168f9844c32b4191a917f427cb62dfdbc4786baadae514cf523ea8b0"
+    },
+    {
+      "role": "dryCleanup",
+      "sha256": "34e318bf5542f720cda7395492a568d655cec27cd8a3242bf51e4a392ca4e1ab"
+    },
+    {
+      "role": "dryPreflight",
+      "sha256": "2a07baaccf1ddc7f86aeacd73a511d412077a2df9a20217e7c8ddf4b66bdb0ed"
+    },
+    {
+      "role": "dryPlan",
+      "sha256": "669dcd10aaf119292dd2fc25dab2aac906d5d16050d107eefd5bca800bc5f4a5"
+    },
+    {
+      "role": "dryRootReview",
+      "sha256": "d9812ab6e69393d479fa8d606f45b3d5abc664935dd2473aa39f0f2ecfd0a96a"
+    },
+    {
+      "role": "dryRowProof",
+      "sha256": "de69306a055ec401dcedd5cd9646369aa60a997c6e875d9604d36caa545e5c6d"
+    },
+    {
+      "role": "dryBeforeSnapshot",
+      "sha256": "b2465200868b5016d270e381bc212e005af8ffe808dde9d0fddae037a860eb13"
+    },
+    {
+      "role": "dryAfterSnapshot",
+      "sha256": "88a4b8626b51d2549e0efd4ad5be21d531fba9a3f0c99386297b6a0d6e5d582f"
+    },
+    {
+      "role": "publication",
+      "sha256": "11b57ea21cb00b77a6c5ce1532173e58c910bd262c0c6105b990269ec7dc5043"
+    },
+    {
+      "role": "applyCleanup",
+      "sha256": "d314c11b0893f71e570b6a514e860a42064f3c8633428278f5c4d10a5b8dc0f8"
+    },
+    {
+      "role": "applyPreflight",
+      "sha256": "4dc194cf49c2de3c26257aab00a1d66cb5940c43e83af712db6708aedbfecb5f"
+    },
+    {
+      "role": "applyPlan",
+      "sha256": "9b0b8807a3ecc51075fa091dea3f55d61c7a5fcfc1a10788eed568eb3a287816"
+    },
+    {
+      "role": "applyRootReview",
+      "sha256": "285de4bf542e7782d88e5a1874e7ffd30d43368ed874f980c8730a6f8c9f5ef1"
+    },
+    {
+      "role": "applyRowProof",
+      "sha256": "c0f1ecb26bb6914ca87dd4a42283ff38e0aece83f90dff7f9e95db0e3d1eb460"
+    },
+    {
+      "role": "applyBeforeSnapshot",
+      "sha256": "aba0d7dab9f7eac1eccf2d865bf70c16c8ca53809de071fbe54ed983f6cf2a39"
+    },
+    {
+      "role": "applyAfterSnapshot",
+      "sha256": "90235e0df9d086d43f5029b2792679a20a61633c9ed07f788fd7b1c88d4d81d8"
+    },
+    {
+      "role": "expectedDelta",
+      "sha256": "a6aaaa7e08f4df632ba0c095c3d77a23e46a12909e7ac11e1b6adce8510a73db"
+    },
+    {
+      "role": "reviewVersionMap",
+      "sha256": "fa4f511e1034b1bc2fdbf49c6b4d64158ecfa2ed39b6fd68e2aad69ab8ad70d3"
+    },
+    {
+      "role": "finalCmsJournal",
+      "sha256": "d80a90c7084c5c0b6e9af3a5c70d00bf8edc1787a115e5f771779b3e78b062b2"
+    },
+    {
+      "role": "gateOpened",
+      "sha256": "6eb147a974d371be4d85981cae72263cdf7b15d3c7e1133bda2920046486c581"
+    },
+    {
+      "role": "objects",
+      "sha256": "b8db7b49ffb91cc7be93957bd0c2cefff0c30d02c8113905796750ccd8ae583e"
+    },
+    {
+      "role": "gateClosed",
+      "sha256": "25936c06713fa4dde4781dbfab21e16e80814cd62072dc45c7a6afdcc2dcc556"
+    },
+    {
+      "role": "closeRootReview",
+      "sha256": "39d07529896510af57b7d501b75e99b07518b7d67336eb363716f703cd0a3be7"
+    },
+    {
+      "role": "derivedExpectedDelta",
+      "sha256": "16007f4287e2b33b41b4355346ba188928d326e97b676731a0df836fafb128d1"
+    },
+    {
+      "role": "eventCorrectionReceipt",
+      "sha256": "c7fff2d71957491a4623a8d0ea9ae7ef20a59be9612d3788346c94e58f30dee9"
+    },
+    {
+      "role": "eventCorrectionRootReview",
+      "sha256": "39d07529896510af57b7d501b75e99b07518b7d67336eb363716f703cd0a3be7"
+    },
+    {
+      "role": "eventCorrectionPlan",
+      "sha256": "e405a2ce19c11912a434ba28b7f0b4707d1780e0f80a2a220d8b28d30acfd5aa"
+    },
+    {
+      "role": "eventCorrectionHelper",
+      "sha256": "3e24aa19cc89baff7f57c1f433a0cbf019fdc7c1aa32d0714e44f4304c6fc837"
+    },
+    {
+      "role": "eventCorrectionValidation",
+      "sha256": "03c1f8e9e30c72572b2f663708189d3d6adaed0180462ee37412f379f19cd667"
+    },
+    {
+      "role": "originalApplyComparatorRefusal",
+      "sha256": "6ba31a94ee21faba09c607c0a0555e8acec28f01669d08a6e681cf0a6a288e23"
+    },
+    {
+      "role": "historical-gateOpenRefusal",
+      "sha256": "c5c47c32573ce0a9c7864abf3d0d483a8eebd4dd63607c8729cf6b6a4f138339"
+    },
+    {
+      "role": "historical-gateOpenReadOnlyDiagnosis",
+      "sha256": "32de6df8788803e4f1cf8f3162a14870467e7012cd4aafb71a7d6342a7dcd8b5"
+    },
+    {
+      "role": "historical-gateOpenAborted",
+      "sha256": "7670b1115e6024f66e8dfcfd48f4257c6d8d79f315dd835f908b229bd29ad9be"
+    },
+    {
+      "role": "historical-gateTransportValidation",
+      "sha256": "6685fe0f3e22ed1cab0babafef571901ad004c53906901758a1fecc8e2effb98"
+    },
+    {
+      "role": "retained-original-refusal-lock",
+      "sha256": "339e8dad7853b8dba67b9a70ab852501c69ffbbe54d34f427ff0f1851441d967"
+    },
+    {
+      "role": "original-readonly-singleton-diagnosis",
+      "sha256": "1ae16060fe9752a443f12bfe8edebaa74f9058d792c5348cb2c74882ebef99ea"
+    },
+    {
+      "role": "actual-prepared-admin-plan",
+      "sha256": "5c236e2e448243758138ce40454e8efd3008376b84be83e567fc95cc7d200cd1"
+    },
+    {
+      "role": "unchanged-original-assembler",
+      "sha256": "65326e781718e51f750c6f78bfb7708d03a1d369805b64c97183df3dd43152a7"
+    },
+    {
+      "role": "unchanged-original-comparator-core",
+      "sha256": "b1e74620041e2ee22185f9afb1b86d19f0cff63a60bc4d8311b13e79d7ea57fd"
+    },
+    {
+      "role": "unchanged-original-capture-generator",
+      "sha256": "920b3f3d7785239551d0245215060c2e2b162ce0cb6c91b6429b51eae27425c1"
+    },
+    {
+      "role": "unchanged-original-comparator-operator",
+      "sha256": "25ca99f32cc052d223ead60c2c0d8ba8a27439dea61d851fddd2e0d430184bf3"
+    },
+    {
+      "role": "post-gate-anonymous-verification",
+      "sha256": "1e6bbb8475ef40673b2263b82688be449b728ba771302112b7fafa8f0329546b"
+    }
+  ],
+  "limits": [
+    "The same-day backup predates the two later technical CMS actors; its actual copy and restore evidence remains separate.",
+    "Only the declared worker operational fields and the two session tables are excepted; no private table is globally ignored.",
+    "Technical publication and root data review do not constitute human pedagogical approval.",
+    "No document body, solution, account identifier or fingerprint, row key, object key or private path is published."
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "phase": "P22",
+  "proofFamily": "P22_LOCAL_PREPARATION_CHECKS_V1",
+  "result": "passed-local-preparation-only",
+  "recordedAtUtc": "2026-11-27T21:07:22.951Z",
+  "repositoryRevisionAtDeclaration": "76163fb11b0355dc6d7697ff35aa4d84be4944e8",
+  "checks": [
+    {
+      "name": "owner declaration and proof boundary",
+      "result": "passed"
+    },
+    {
+      "name": "30 exact course source bytes and reader preserved",
+      "result": "passed"
+    },
+    {
+      "name": "historical machine evidence bytes remain unchanged",
+      "result": "passed"
+    },
+    {
+      "name": "owner scope names pre-declaration repository revision",
+      "result": "passed"
+    },
+    {
+      "name": "canonical published manifest exact bytes, hash and images",
+      "result": "passed"
+    },
+    {
+      "name": "non-executable production inputs and no target assertion",
+      "result": "passed"
+    },
+    {
+      "name": "fresh GitHub metadata distinguished from historical server inspection",
+      "result": "passed"
+    },
+    {
+      "name": "offer change limited to owner declaration and satisfied review blocker",
+      "result": "passed"
+    },
+    {
+      "name": "base-only production Compose selector, no services started",
+      "result": "passed"
+    },
+    {
+      "name": "application and deployment sources untouched; user Next bytes preserved",
+      "result": "passed"
+    },
+    {
+      "name": "local Markdown links in changed documents resolve",
+      "result": "passed"
+    }
+  ],
+  "sourceCount": 30,
+  "localMarkdownLinksChecked": 254,
+  "artifacts": [
+    {
+      "path": "docs/evidence/OWNER-01.json",
+      "sha256": "f0b08c8ed8471f07aab8f0e4be69524e3423c6b36af1f4d93fc5959820ac79c8",
+      "bytes": 13571
+    },
+    {
+      "path": "docs/evidence/P22-production-inputs.json",
+      "sha256": "ced651005dd685cf42efa33a94ee606b9ceaa3df51860b7d87cdad6480101b63",
+      "bytes": 8827
+    },
+    {
+      "path": "docs/evidence/P22-release-manifest.json",
+      "sha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+      "bytes": 399
+    },
+    {
+      "path": "docs/evidence/P22-target-inventory.json",
+      "sha256": "5bb55ab08bb5c26552f10e74d7e3087a2d1e3b539923aca08679120363755789",
+      "bytes": 6074
+    },
+    {
+      "path": "docs/evidence/OWNER-01.md",
+      "sha256": "cdfa305564fbece1534c2b2bdbd178a0815e3f9b41ee66b08e2c50db0b7fdb71",
+      "bytes": 1601
+    },
+    {
+      "path": "docs/evidence/P22.md",
+      "sha256": "65f2ac4d474775c1029c4dec4a52496eaa7843e8d2ae2e91b6da30b481d7637d",
+      "bytes": 6575
+    },
+    {
+      "path": "docs/STATUS.md",
+      "sha256": "ab130cd33377bec8e966a9844274cc4bf5c13d50cfb2a63b0a081d3c96c690b5",
+      "bytes": 22132
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "66fa8d9cff8d9d4b8704306f94566a6bde516b37f3225368d15f5fef7aa779d4",
+      "bytes": 38237
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "sha256": "f9787b30028c8637bb642a700e9239a89494dca4eb436927646b74b73b221a51",
+      "bytes": 42306
+    },
+    {
+      "path": "docs/FUNCTION_MATRIX.md",
+      "sha256": "5ae6a62b59d2df492a7c3b2edf47b3b919f8e58d0acbf36b065933a96dee0afa",
+      "bytes": 19569
+    },
+    {
+      "path": "docs/evidence/FINAL-01.md",
+      "sha256": "081d53bb8eee2a9595d646abdcf2a894f80ced0f8a34e096f034686d3f1ac8c2",
+      "bytes": 9495
+    },
+    {
+      "path": "docs/evidence/FINAL-01-operations.md",
+      "sha256": "982c5743f7f88ec1ebeab2f66b84a0c085d86000255c3d606abe5dc0d8b3291e",
+      "bytes": 9280
+    },
+    {
+      "path": "docs/runbooks/deploy.md",
+      "sha256": "ce0c1c4bc19e26b23cbd1638c304a81722e8fb1064e05897c3fc525f457a3f87",
+      "bytes": 25722
+    },
+    {
+      "path": "content/course-client-proposal/LAUNCH_REVIEW.md",
+      "sha256": "e4ab7b25fba5c96feed60bb648edca1fbbc6c3df8a6b047efebedbb4318debc8",
+      "bytes": 9427
+    },
+    {
+      "path": "content/course-client-proposal/README.md",
+      "sha256": "50acb454419c0c719912d1c40586134e3787c6edefd76723c890f06289db5a38",
+      "bytes": 5317
+    },
+    {
+      "path": "content/course-client-proposal/v1/offer-editorial-draft.json",
+      "sha256": "40cae2571c8d46809def111ca5b4878e718aa382ca5515c2a83aa4b842c69ebf",
+      "bytes": 2675
+    }
+  ],
+  "boundaries": {
+    "applicationTestsRerun": false,
+    "reason": "Documentary update and immutable manifest copy; no application or deployment source change.",
+    "productionConfigurationValidated": false,
+    "networkUsedByVerifier": false,
+    "sshUsed": false,
+    "productionDeploymentPerformed": false,
+    "productionVisualVerificationPerformed": false,
+    "learnerTrialPerformed": false,
+    "livePaymentPerformed": false
+  },
+  "historicalEvidenceHandling": "Historical JSON receipts and reader bytes unchanged; later declaration recorded separately. Scope document hashes refer to the named pre-declaration Git revision; Git LF normalization is accounted for when comparing that historical content."
+}

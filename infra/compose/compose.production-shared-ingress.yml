@@ -1,0 +1,17 @@
+# Production only. The operator creates this isolated internal bridge before deployment.
+# The existing shared proxy owns HTTPS; no Courses Caddy or host port is started.
+services:
+  caddy:
+    profiles: [dedicated-ingress]
+    ports: !reset []
+  web:
+    ports: !reset []
+    networks:
+      web: {}
+      application: {}
+      shared_ingress:
+        aliases: [courses-production-web]
+networks:
+  shared_ingress:
+    external: true
+    name: courses-production-ingress

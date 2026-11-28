@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "phase": "P22",
+  "proofFamily": "P22_PRODUCTION_PREPARATION_V1",
+  "result": "prepared-awaiting-protected-ci-and-deployment",
+  "recordedAtUtc": "2026-11-28T18:50:29.032Z",
+  "authorization": {
+    "userInstruction": "tu peux deployer",
+    "continuation": "c’est bon tu peux continuer j’ai ajouter 54.37.159.97",
+    "ownerValidation": "docs/evidence/OWNER-01.json"
+  },
+  "dns": {
+    "rootAndWwwPointToVps": true,
+    "stagingStillPointsToVps": true,
+    "observedAtUtc": "2026-11-28T18:26:06.487Z",
+    "observationFileSha256": "5caaae08756a854f92d31fd66d46e74a1720b08d2cfc70c0d71f7340c01f3b08",
+    "changesPerformedByUser": true,
+    "agentChangedDns": false
+  },
+  "images": {
+    "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "manifestFile": "docs/evidence/P22-release-manifest.json",
+    "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+    "imageRebuild": false,
+    "imageRepublish": false,
+    "currentCommittedImageInputSnapshotSha256": "8effb389cfb9be941e3c219599e8142dcb841df1495697c860f9570d5a47c1a6",
+    "currentCommittedImageInputFileCount": 684,
+    "workingTreeUserNextFileExcludedFromCommit": true,
+    "controllerPinRequiresBothActualSuccessfulPushCiRuns": true,
+    "futureDeploymentBundleCommit": null
+  },
+  "setup": {
+    "result": "production-config-and-dedicated-access-prepared",
+    "runId": "06435638-be9f-4ebc-a804-fc8fa2855d7a",
+    "rootCreated": true,
+    "secretFilesCreated": 7,
+    "existingSshKeysPreserved": true,
+    "dedicatedProductionKeyAuthenticationPassed": true,
+    "githubProtectedProductionEnvironmentCreated": true,
+    "githubProductionVariablesSet": 13,
+    "githubSecretNamesSet": [
+      "DEPLOY_SSH_PRIVATE_KEY",
+      "DEPLOY_SSH_KNOWN_HOSTS"
+    ],
+    "caddyModified": false,
+    "productionServicesStarted": false,
+    "secretValuesPrinted": false,
+    "privateReceiptSha256": "b8c5f6aa8006e447eeccee1bc048c053e9f83a8de8831b7c03915e22053c122d",
+    "githubEnvironmentCreatedAtUtc": "2026-11-28T18:40:20Z",
+    "githubProtectedBranchPolicyObserved": true,
+    "productionDatabaseEmptyObserved": false,
+    "emptyDatabaseNotYetObserved": true
+  },
+  "ingress": {
+    "result": "adapted-readonly",
+    "checks": {
+      "existingHostRoutesPreserved": 6,
+      "candidateHostRoutes": 8,
+      "namedAccessAndRuntimeFilters": true,
+      "defaultDuplicateLoggingExcluded": true,
+      "additionalDuplicateLoggingExcluded": true,
+      "existingLoggersPreserved": true,
+      "productionHosts": 2
+    },
+    "sourceSha256": "8333128e21a8e3876e4b30bd5b210a5b193caa93c5919b650b4f08c5d72a3b9e",
+    "candidateSha256": "957d979476586b584b3e19007143e9bbb8c652286c9cd47576ec645c39d345c4",
+    "liveFileWritten": false,
+    "programSha256": "fe06706f96e4e526dae881cba17bb5dfffb7a8bdedd5cc221e3ba31e4c4b74c3",
+    "fullExistingRouteOrderAndSettingsChecked": true,
+    "ownerComposeMutationPerformed": false,
+    "productionNetworkConnected": false,
+    "receiptFileSha256": "bfcbe940295f66af49701bc4740f2f5709b96a26e8aead621b31662ca348e26a"
+  },
+  "storage": {
+    "provider": "self-hosted SeaweedFS 4.52 S3-compatible, isolated on existing VPS",
+    "technicalChoiceReversible": true,
+    "newInfrastructurePurchase": false,
+    "buckets": [
+      "courses-editorial-production",
+      "courses-personal-production"
+    ],
+    "externalOrigin": "https://chatgpt-courses.com",
+    "privatePrefixRouting": true,
+    "cookieAuthorizationAndCsrfHeadersRemovedBeforeS3": true,
+    "stagingStorageReused": false,
+    "productionStorageStarted": false,
+    "productionBucketsInitialized": false,
+    "localIntegration": "in progress; independently observed PG/S3/bootstrap and API/web startup, final TLS/file journey still pending"
+  },
+  "validation": {
+    "scriptTests": {
+      "command": "node --test tests/scripts/*.test.mjs",
+      "passed": 246,
+      "failed": 0,
+      "skipped": 0,
+      "observedExitCode": 0
+    },
+    "targetedFinalChecks": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actionlint": {
+      "version": "1.7.12",
+      "shellcheckEnabled": false,
+      "result": "passed"
+    },
+    "visualProductionVerificationPerformed": false,
+    "isolatedIntegrationFinalResult": null
+  },
+  "sourceFiles": [
+    {
+      "path": ".github/workflows/deploy.yml",
+      "workingCopySha256": "fbf0f8d991a6ed8acbb27e24e75676acc7af36feb7eaedf039c07062de395180"
+    },
+    {
+      "path": "scripts/deployment/config.mjs",
+      "workingCopySha256": "4b5d13d7b25c3c412217846c8ea9082fd0270040f8c4a7ef249c289b782010c5"
+    },
+    {
+      "path": "scripts/deployment/release.mjs",
+      "workingCopySha256": "bd5414289953cd6f640744ac1c4fd61e1830668c707fa593ffdcf791ddd422cd"
+    },
+    {
+      "path": "scripts/deployment/release-apply.mjs",
+      "workingCopySha256": "ad87c29f6be4e7cca13ff53ea8e9107888a7333409ee9dc4e716fa668fab3e6e"
+    },
+    {
+      "path": "scripts/deployment/shared-ingress-plan.mjs",
+      "workingCopySha256": "eeb07636952b515d3e7f89f305400be81c275356b91f69d82813d1018e39c0a4"
+    },
+    {
+      "path": "scripts/deployment/production-ingress-plan.mjs",
+      "workingCopySha256": "2740ee94ada504490f51de8a9c8d565f1567743bb3ceced68d91c5952c821549"
+    },
+    {
+      "path": "scripts/deployment/production-storage-setup.mjs",
+      "workingCopySha256": "6fc7f1e3a24b2ef836be351bcce9dc28b78197c3241c3144dcdff3f73d45d779"
+    },
+    {
+      "path": "infra/compose/compose.production-shared-ingress.yml",
+      "workingCopySha256": "e0fe33495adb633de86abc6c8a3e0676392bde0627f5c1eac6ac9a2a6679f63c"
+    },
+    {
+      "path": "infra/compose/compose.production-storage.yml",
+      "workingCopySha256": "0bc86321e8fb6b262df470fd05680943c2d3fa365e1b60e7887462934ba81035"
+    }
+  ],
+  "preservedFailure": {
+    "initialSetup": "Windows Python alias unavailable before SSH; generated local dedicated key retained and reused explicitly after program compilation through read-only SSH",
+    "sourceAttemptFileSha256": "f54b7e09faac740f60c81280fdc0aa356539037cf0e0bf4a08f65513a1b2659d",
+    "automaticRetry": false
+  },
+  "boundaries": {
+    "productionApplicationDeployed": false,
+    "productionDatabaseStarted": false,
+    "productionMigrationsRun": false,
+    "productionContentImported": false,
+    "sharedProxyReloaded": false,
+    "stagingDataOrAccountsCopied": false,
+    "realEmailSent": false,
+    "paidServicePurchased": false,
+    "livePaymentPerformed": false,
+    "historicalIncidentsClosed": false
+  }
+}

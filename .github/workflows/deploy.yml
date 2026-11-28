@@ -25,6 +25,10 @@ on:
         description: SHA256 of canonical manifest bytes including its final LF
         required: false
         type: string
+      deployment_bundle_commit:
+        description: Optional full controller commit; a different commit is allowed only for production deploy with unchanged image build inputs and successful CI for both commits
+        required: false
+        type: string
       rollback_schema_reviewed:
         description: Only for rollback; actual target schema and old-image compatibility were reviewed
         required: true
@@ -74,6 +78,7 @@ jobs:
       STAGING_BASIC_AUTH_ENABLED: ${{ vars.STAGING_BASIC_AUTH_ENABLED || 'true' }}
       RELEASE_MANIFEST_JSON: ${{ inputs.manifest }}
       EXPECTED_RELEASE_SHA256: ${{ inputs.manifest_sha256 }}
+      DEPLOYMENT_BUNDLE_COMMIT: ${{ inputs.deployment_bundle_commit }}
       ROLLBACK_SCHEMA_REVIEWED: ${{ inputs.rollback_schema_reviewed }}
       CURRENT_SCHEMA_VERSION: ${{ inputs.current_schema_version }}
       FIRST_INSTALL_EMPTY_DATABASE: ${{ inputs.first_install_empty_database }}
@@ -135,6 +140,7 @@ jobs:
       STAGING_BASIC_AUTH_ENABLED: ${{ vars.STAGING_BASIC_AUTH_ENABLED || 'true' }}
       RELEASE_MANIFEST_JSON: ${{ inputs.manifest }}
       EXPECTED_RELEASE_SHA256: ${{ inputs.manifest_sha256 }}
+      DEPLOYMENT_BUNDLE_COMMIT: ${{ inputs.deployment_bundle_commit }}
       ROLLBACK_SCHEMA_REVIEWED: ${{ inputs.rollback_schema_reviewed }}
       CURRENT_SCHEMA_VERSION: ${{ inputs.current_schema_version }}
       FIRST_INSTALL_EMPTY_DATABASE: ${{ inputs.first_install_empty_database }}
@@ -195,6 +201,7 @@ jobs:
       STAGING_BASIC_AUTH_ENABLED: ${{ vars.STAGING_BASIC_AUTH_ENABLED || 'true' }}
       RELEASE_MANIFEST_JSON: ${{ inputs.manifest }}
       EXPECTED_RELEASE_SHA256: ${{ inputs.manifest_sha256 }}
+      DEPLOYMENT_BUNDLE_COMMIT: ${{ inputs.deployment_bundle_commit }}
       ROLLBACK_SCHEMA_REVIEWED: ${{ inputs.rollback_schema_reviewed }}
       CURRENT_SCHEMA_VERSION: ${{ inputs.current_schema_version }}
       FIRST_INSTALL_EMPTY_DATABASE: ${{ inputs.first_install_empty_database }}

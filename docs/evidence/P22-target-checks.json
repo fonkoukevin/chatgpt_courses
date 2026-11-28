@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "phase": "P22",
+  "proofFamily": "P22_TARGET_OBSERVATION_LOCAL_CONSISTENCY_V1",
+  "result": "passed-consistency-only",
+  "recordedAtUtc": "2026-11-27T21:56:34.876Z",
+  "checks": [
+    {
+      "name": "target source and authorization remain distinct from business decisions",
+      "result": "passed"
+    },
+    {
+      "name": "private observations match the filtered public projection",
+      "result": "passed"
+    },
+    {
+      "name": "DNS mismatch and unexecuted changes are explicit",
+      "result": "passed"
+    },
+    {
+      "name": "release, 30 sources, reader and user Next bytes preserved",
+      "result": "passed"
+    },
+    {
+      "name": "no application/deployment source or historical JSON evidence changed this turn",
+      "result": "passed"
+    },
+    {
+      "name": "changed Markdown local links resolve",
+      "result": "passed"
+    }
+  ],
+  "sourceCount": 30,
+  "localLinksChecked": 219,
+  "observationProof": {
+    "path": "docs/evidence/P22-target-observed.json",
+    "sha256": "8b549ed8340f8e642742cf3759eba278e1715f3d4194281cc2d940e3722d1364"
+  },
+  "currentDocuments": [
+    {
+      "path": "docs/STATUS.md",
+      "sha256": "9518684012ff710a4cce709456e960e14382198a9ae4ee1973f90e741802f47f"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "5e02763628b6266459d782fa4a01ba3d822551c44e27cca80af89b5ef6e2fb9d"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "sha256": "ddff5c29280212c4e2a5cb72560d7ecabf371ae21c68e61ef79d75fbb8326225"
+    },
+    {
+      "path": "docs/runbooks/deploy.md",
+      "sha256": "b3b51ac2f421859e42287c5f10bf80d56a9b1550d3ba0f5c17ca919874414809"
+    },
+    {
+      "path": "docs/evidence/P22.md",
+      "sha256": "b5ff7121f12b472baad90f2aa76a15359cfd5d2235dc223fe8fcdc573eb1888d"
+    },
+    {
+      "path": "docs/evidence/P22-target-observed.md",
+      "sha256": "768ad78e6f6a42c847eb576fe2c02b645608611d0755c8fed07966191ddc3511"
+    },
+    {
+      "path": "docs/evidence/OWNER-01.md",
+      "sha256": "c8c63d77975a6ea4da6ba1d51e6b114cf0b9fa16a4468beadbb6d075bc97bf83"
+    },
+    {
+      "path": "docs/evidence/FINAL-01.md",
+      "sha256": "2c00e400d9f387ab974cf762ef36b40ac0d9403d1d22d2d62a54a9d57d84371c"
+    },
+    {
+      "path": "docs/evidence/FINAL-01-operations.md",
+      "sha256": "d6888bff9e06b8ec3a26de7e1593ce1edaa46318970fe5369b6623fe0b403aad"
+    },
+    {
+      "path": "content/course-client-proposal/LAUNCH_REVIEW.md",
+      "sha256": "bed9db496f963e1be14d1824de8222560f18cf5d70531d311ae073c0c2b9e617"
+    }
+  ],
+  "boundaries": {
+    "newNetworkRequestsByVerifier": 0,
+    "applicationTestsRerun": false,
+    "productionConfigurationValidated": false,
+    "productionDeployed": false,
+    "productionVisualVerificationPerformed": false
+  }
+}

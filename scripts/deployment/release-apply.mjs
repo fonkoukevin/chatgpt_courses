@@ -15,8 +15,19 @@ function argumentsOf(values) {
 function noLinks(path) {
   for (let current = resolve(path); current !== dirname(current); current = dirname(current)) if (existsSync(current)) requireRelease(!lstatSync(current).isSymbolicLink(), 'RELEASE_REMOTE_SYMLINK_REFUSED');
 }
-export function validateSharedIngressNetwork(facts) {
-  requireRelease(facts?.name === 'courses-staging-ingress' && facts.internal === true && facts.driver === 'bridge', 'RELEASE_SHARED_INGRESS_NETWORK_INVALID');
+export function validateSharedIngressNetwork(facts, environment = 'staging') {
+  requireRelease(['staging', 'production'].includes(environment) && facts?.name === `courses-${environment}-ingress` && facts.internal === true && facts.driver === 'bridge', 'RELEASE_SHARED_INGRESS_NETWORK_INVALID');
+}
+export function deploymentBundleFacts(request, manifest) {
+  const sourceCommit = manifest.sourceCommit, deploymentBundleCommit = request.deploymentBundleCommit === undefined ? sourceCommit : request.deploymentBundleCommit;
+  requireRelease((request.sourceCommit === undefined || request.sourceCommit === sourceCommit) && typeof deploymentBundleCommit === 'string' && deploymentBundleCommit.length === 40 && /^[a-f0-9]{40}$/.test(deploymentBundleCommit), 'RELEASE_REMOTE_SOURCE_IDENTITY_INVALID');
+  const facts = { sourceCommit, deploymentBundleCommit, imageBuildInputsSha256: request.imageBuildInputsSha256 ?? null,
+    imageCiRunId: request.imageCiRunId ?? null, deploymentBundleCiRunId: request.deploymentBundleCiRunId ?? null };
+  requireRelease((facts.imageBuildInputsSha256 === null || typeof facts.imageBuildInputsSha256 === 'string' && facts.imageBuildInputsSha256.length === 64 && /^[a-f0-9]{64}$/.test(facts.imageBuildInputsSha256))
+    && [facts.imageCiRunId, facts.deploymentBundleCiRunId].every(id => id === null || Number.isSafeInteger(id) && id > 0), 'RELEASE_REMOTE_SOURCE_EVIDENCE_INVALID');
+  if (deploymentBundleCommit !== sourceCommit) requireRelease(request.environment === 'production' && request.operation === 'deploy'
+    && facts.imageBuildInputsSha256 !== null && facts.imageCiRunId !== null && facts.deploymentBundleCiRunId !== null, 'RELEASE_REMOTE_DISTINCT_BUNDLE_NOT_VERIFIED');
+  return facts;
 }
 export function deploymentComposeFiles(release, validated, request) {
   requireRelease(typeof request.stagingPaymentTest === 'boolean' && request.stagingPaymentTest === validated.stagingPaymentTest, 'RELEASE_PAYMENT_TEST_TARGET_MISMATCH');
@@ -24,8 +35,12 @@ export function deploymentComposeFiles(release, validated, request) {
   const basicAuth = request.stagingBasicAuthEnabled === undefined ? true : request.stagingBasicAuthEnabled;
   requireRelease(typeof basicAuth === 'boolean' && basicAuth === validated.stagingBasicAuthEnabled, 'RELEASE_BASIC_AUTH_TARGET_MISMATCH');
   requireRelease(basicAuth || validated.environment === 'staging', 'RELEASE_BASIC_AUTH_STAGING_ONLY');
+  if (validated.ingressMode === 'shared') requireRelease(['staging', 'production'].includes(validated.environment) && validated.ingressNetwork === `courses-${validated.environment}-ingress`, 'RELEASE_SHARED_INGRESS_TARGET_MISMATCH');
+  const productionStorage = validated.productionStorage === undefined ? 'none' : validated.productionStorage;
+  requireRelease(['none', 'seaweed-s3'].includes(productionStorage) && (productionStorage === 'none' || validated.environment === 'production' && validated.ingressMode === 'shared'), 'RELEASE_PRODUCTION_STORAGE_TARGET_MISMATCH');
   return ['compose.deployment.yml', ...(validated.environment === 'staging' ? [basicAuth ? 'compose.staging.yml' : 'compose.staging-public.yml'] : []),
-    ...(validated.ingressMode === 'shared' ? ['compose.shared-ingress.yml'] : []),
+    ...(validated.ingressMode === 'shared' ? [validated.environment === 'production' ? 'compose.production-shared-ingress.yml' : 'compose.shared-ingress.yml'] : []),
+    ...(productionStorage === 'seaweed-s3' ? ['compose.production-storage.yml'] : []),
     ...(validated.stagingIntegrations === 'mailpit-s3' ? ['compose.staging-integrations.yml'] : []),
     ...(request.stagingPaymentTest ? ['compose.staging-payment-test.yml'] : [])].map(file => join(release, 'infra/compose', file));
 }
@@ -38,6 +53,7 @@ function main() {
   const requestedBasicAuth = request.stagingBasicAuthEnabled === undefined ? true : request.stagingBasicAuthEnabled;
   requireRelease(typeof requestedBasicAuth === 'boolean' && (requestedBasicAuth || request.environment === 'staging'), 'RELEASE_REMOTE_BASIC_AUTH_INVALID');
   const manifest = parseManifest(readFileSync(join(release, 'release-manifest.json'), 'utf8'), request.imageRepository, args.hash);
+  const sourceFacts = deploymentBundleFacts(request, manifest);
   const project = `courses-${request.environment}`, config = join(args.directory, 'config/deployment.env'), images = join(release, 'release.env');
   noLinks(config); requireRelease(lstatSync(config).isFile() && (lstatSync(config).mode & 0o007) === 0, 'RELEASE_REMOTE_CONFIG_MUST_BE_PRIVATE');
   const privateDirectory = join(args.directory, 'private'); mkdirSync(privateDirectory, { recursive: true, mode: 0o700 });
@@ -53,9 +69,11 @@ function main() {
     if (args.action === 'activate') {
       const previous = JSON.parse(readFileSync(receiptPath, 'utf8'));
       requireRelease(previous.result === 'awaiting-external-smoke' && previous.manifestSha256 === args.hash && previous.stagingPaymentTest === request.stagingPaymentTest, 'RELEASE_REMOTE_APPLY_MUST_SUCCEED_FIRST');
+      requireRelease(JSON.stringify(deploymentBundleFacts(previous, manifest)) === JSON.stringify(sourceFacts), 'RELEASE_REMOTE_SOURCE_IDENTITY_CHANGED');
       requireRelease((previous.stagingBasicAuthEnabled === undefined ? true : previous.stagingBasicAuthEnabled) === requestedBasicAuth, 'RELEASE_REMOTE_BASIC_AUTH_CHANGED');
       // Recheck the live target configuration after external smoke and before promotion.
       const validated = validateDeployment(loadDeployment(config, images), { isolated: false, checkFiles: true });
+      requireRelease((previous.productionStorage ?? 'none') === validated.productionStorage, 'RELEASE_REMOTE_PRODUCTION_STORAGE_CHANGED');
       deploymentComposeFiles(release, validated, request);
       const pointer = join(args.directory, 'current'), next = join(args.directory, `current-${args.hash}`);
       requireRelease(!existsSync(next) && (!existsSync(pointer) || lstatSync(pointer).isSymbolicLink()), 'RELEASE_ACTIVE_POINTER_REFUSED');
@@ -69,13 +87,14 @@ function main() {
     requireRelease(validated.environment === request.environment && validated.project === project && configuration.APP_PUBLIC_ORIGIN === request.expectedPublicOrigin, 'RELEASE_REMOTE_TARGET_CONFIG_MISMATCH');
     const sharedIngress = validated.ingressMode === 'shared';
     const stagingIntegrations = validated.stagingIntegrations === 'mailpit-s3';
+    const productionStorage = validated.productionStorage === 'seaweed-s3';
     const compose = ['compose', '--project-name', project, '--env-file', config, '--env-file', images, ...deploymentComposeFiles(release, validated, request).flatMap(file => ['-f', file])];
     run('docker', [...compose, 'config', '--quiet']);
     if (sharedIngress) {
       const facts = run('docker', ['network', 'inspect', '--format', '{"name":{{json .Name}},"internal":{{json .Internal}},"driver":{{json .Driver}}}', validated.ingressNetwork], true).stdout;
-      validateSharedIngressNetwork(JSON.parse(facts));
+      validateSharedIngressNetwork(JSON.parse(facts), validated.environment);
     }
-    run('docker', [...compose, 'pull', '--quiet', ...(sharedIngress ? ['postgres', 'migrate', 'api', 'web', ...(stagingIntegrations ? ['mailpit', 's3'] : [])] : [])]);
+    run('docker', [...compose, 'pull', '--quiet', ...(sharedIngress ? ['postgres', 'migrate', 'api', 'web', ...(stagingIntegrations ? ['mailpit', 's3'] : productionStorage ? ['s3'] : [])] : [])]);
     for (const kind of ['web', 'api']) {
       const reference = `${manifest[kind].repository}@${manifest[kind].digest}`;
       const revision = run('docker', ['image', 'inspect', '--format', '{{index .Config.Labels "org.opencontainers.image.revision"}}', reference], true).stdout.trim();
@@ -112,8 +131,9 @@ function main() {
       run('docker', [...compose, 'up', '--no-build', '--no-deps', '-d', '--wait', '--wait-timeout', '180', 'mailpit', 's3']);
       run('docker', [...compose, 'run', '--rm', '--no-deps', 'api', 'storage-bootstrap']);
     }
+    if (productionStorage) run('docker', [...compose, 'up', '--no-build', '--no-deps', '-d', '--wait', '--wait-timeout', '180', 's3']);
     run('docker', [...compose, 'up', '--no-build', '--no-deps', '-d', '--wait', '--wait-timeout', '180', 'api', 'web', ...(sharedIngress ? [] : ['caddy'])]);
-    writeFileSync(receiptPath, JSON.stringify({ result: 'awaiting-external-smoke', manifestSha256: args.hash, sourceCommit: manifest.sourceCommit, environment: request.environment, operation: request.operation, completedAt: new Date().toISOString(), imageBuildInvoked: false, migrationInvoked: request.operation === 'deploy', observedSchemaVersionBefore: facts.version, firstInstallEmptyDatabaseObserved: request.firstInstallEmptyDatabase === true, rollbackSchemaReviewRequired: request.operation === 'rollback', backupReceiptSha256: request.migrationBackupReceiptSha256, offHostBackupIsOperatorAttestation: request.offHostBackupAttested === true, dataRestored: false, ingressMode: validated.ingressMode, ingressNetwork: validated.ingressNetwork, sharedIngressNetworkValidated: sharedIngress, dedicatedCaddyRequested: !sharedIngress, stagingIntegrations: validated.stagingIntegrations, stagingPaymentTest: validated.stagingPaymentTest, stagingBasicAuthEnabled: validated.stagingBasicAuthEnabled }) + '\n', { mode: 0o600 });
+    writeFileSync(receiptPath, JSON.stringify({ result: 'awaiting-external-smoke', manifestSha256: args.hash, ...sourceFacts, environment: request.environment, operation: request.operation, completedAt: new Date().toISOString(), imageBuildInvoked: false, migrationInvoked: request.operation === 'deploy', observedSchemaVersionBefore: facts.version, firstInstallEmptyDatabaseObserved: request.firstInstallEmptyDatabase === true, rollbackSchemaReviewRequired: request.operation === 'rollback', backupReceiptSha256: request.migrationBackupReceiptSha256, offHostBackupIsOperatorAttestation: request.offHostBackupAttested === true, dataRestored: false, ingressMode: validated.ingressMode, ingressNetwork: validated.ingressNetwork, sharedIngressNetworkValidated: sharedIngress, dedicatedCaddyRequested: !sharedIngress, stagingIntegrations: validated.stagingIntegrations, productionStorage: validated.productionStorage, stagingPaymentTest: validated.stagingPaymentTest, stagingBasicAuthEnabled: validated.stagingBasicAuthEnabled }) + '\n', { mode: 0o600 });
   } finally { closeSync(handle); }
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

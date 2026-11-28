@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "proofFamily": "P22_PRODUCTION_DELIVERY_V1",
+  "result": "published-and-observed",
+  "observedAt": "2026-11-28T19:58:40.924Z",
+  "origin": "https://chatgpt-courses.com",
+  "publicUrls": {
+    "fr": "https://chatgpt-courses.com/fr",
+    "en": "https://chatgpt-courses.com/en"
+  },
+  "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+  "deploymentBundleCommit": "530a8dc668cfcd578abf0446f02be3a4ee00b202",
+  "manifestSha256": "fa3eafe15194461b64f99e87bd7227836a70bac2848638d13793a6f75657525d",
+  "imageBuildInputsSha256": "8effb389cfb9be941e3c219599e8142dcb841df1495697c860f9570d5a47c1a6",
+  "images": {
+    "schemaVersion": 1,
+    "sourceCommit": "5bd59c64aa18b60da6e1060bc0131864f809be11",
+    "web": {
+      "repository": "ghcr.io/fonkoukevin/chatgpt_courses/web",
+      "digest": "sha256:23e1ba89e4319acef5f613978cb8e2881fd17062dfed431c8c7dabb79384f406"
+    },
+    "api": {
+      "repository": "ghcr.io/fonkoukevin/chatgpt_courses/api",
+      "digest": "sha256:4a653b721764569fcab1b75031a73a254c40ab5675b7de76c4dfea175b5b87b6"
+    },
+    "schema": {
+      "min": 21,
+      "max": 21
+    }
+  },
+  "workflow": {
+    "planRunId": 46179829953,
+    "deployRunId": 46181369861,
+    "imageCiRunId": 46049725639,
+    "deploymentBundleCiRunId": 46179761257,
+    "deployArtifactSha256": "b12d5542ed68ed2c00cd5749c997afc3f4f290b9ae050b747837d7488078438e",
+    "imageBuildInvoked": false,
+    "defaultBranchProtected": true
+  },
+  "database": {
+    "firstInstallActuallyObservedEmpty": true,
+    "firstInstallObservation": {
+      "sha256": "23f248e68348a54fbaeb20ab07366982ad4eb1925f58bbe58aac57e5eee6d3c7"
+    },
+    "schemaVersion": 21,
+    "successfulMigrations": 21,
+    "failedMigrations": 0,
+    "freshProductionData": true,
+    "stagingDataCopied": false
+  },
+  "runtime": {
+    "healthyProductionServices": 4,
+    "existingContainersPreserved": 33,
+    "totalContainers": 37,
+    "newApplicationHostPorts": false,
+    "sharedCaddyNotRecreated": true,
+    "oldRoutesSettingsLoggersPreserved": true,
+    "ownerComposeAttachmentPersisted": true,
+    "allTemporaryGatesRemoved": true,
+    "normalCaddySha256": "2db8a4c6af6efc1160df843ec0226d6ef4257f4beace9204211925f874a866f7",
+    "legacyHttpsHostsPreserved": 6
+  },
+  "cms": {
+    "identities": 14,
+    "versions": 14,
+    "versionNumber": 1,
+    "publishedTranslations": 28,
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "assets": 18,
+    "resourceAssets": 14,
+    "solutionAssets": 4,
+    "publicSelections": 26,
+    "catalogueCardsPerLanguage": 7,
+    "originalAccess": {
+      "m01": "FREE",
+      "method": "FREE",
+      "courseAndM02ToM06": "PROTECTED"
+    },
+    "temporaryStagingFreeOverlayCopied": false,
+    "normalRestPublication": true,
+    "technicalEditorDisabled": true,
+    "activeEditorGrants": 0,
+    "oldTechnicalCookieStatus": 401,
+    "syntheticPersonalMethodsRetained": 1,
+    "humanLearnerTrial": false
+  },
+  "storage": {
+    "separateProductionServiceAndVolume": true,
+    "privateBuckets": 2,
+    "initializedFromNewEmptyService": true,
+    "containerTargetBindingExercised": true,
+    "corsExactProductionOrigin": true,
+    "privateAssetSignedGetByteChecks": 18,
+    "publicM01Downloads": 2,
+    "publicM01HashesMatch": true,
+    "unsignedObjectGetStatus": 403,
+    "unsignedObjectGetChecks": 2,
+    "anonymousSolutionDownloadStatus": 404,
+    "anonymousSolutionChecks": 4,
+    "downloadExpiryMatchesWire": true,
+    "cookieAndCsrfProxyStrippingConfigVerified": true,
+    "independentInjectedSetCookieOrBackendEchoTestPerformed": false
+  },
+  "browser": {
+    "loginStatus": 200,
+    "secureHttpOnlySessionObserved": true,
+    "savedPersonalMethodReadAfterNewLogin": true,
+    "savedTextPreservedUnderEnglishNavigation": true,
+    "uiLogoutStatus": 204,
+    "logoutContract": "POST /auth/logout returns204 in docs/API_CONTRACTS.md",
+    "logoutHarnessExpected200Incorrectly": true,
+    "earlierInterruptedAttemptsRetained": true,
+    "repeatedPersonalMethodCreation": false,
+    "anonymousRenderChecks": 19,
+    "resolvedAnonymousContexts": 5,
+    "screenshotsInspected": 14,
+    "screenshotsDelivered": 11,
+    "visualReview": {
+      "performed": true,
+      "reviewer": "assistant",
+      "scope": "Public production screenshots at1440 and390; layout, legibility, language, free/protected state and anonymous course access; no accessibility certification"
+    },
+    "screenshots": [
+      {
+        "file": "P22-production/browser/fr-home-1440.png",
+        "sha256": "d625f82c92740481de105fa425c270ebe6f5a2fc13f612cc5f0340bed71b5fe1",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      },
+      {
+        "file": "P22-production/browser/fr-home-390.png",
+        "sha256": "e86f44c2433a8d283706a9517c53d20701c02deed71ac41f10e830b879959267",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "P22-production/browser/en-home-1440.png",
+        "sha256": "79275404d2d65359e0a96ce875be04fa48f70d81a219b4e7253f6ab2bc3be2e4",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      },
+      {
+        "file": "P22-production/browser/en-home-390.png",
+        "sha256": "5b6ff313e831e73e418e65febb366cfa3a7f4af775b72247f52e89864b7086b4",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "P22-production/browser/fr-catalogue-390.png",
+        "sha256": "14bbdb6ced5c788d453b5847feaf16f9b4813a9dae4d77cded05d5b7d640becd",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "P22-production/browser/en-catalogue-1440.png",
+        "sha256": "4607b1e45a309d6f2ff0bcc5d27be0ea0bded1a5ba0b2783cb90ff5ada92a4b0",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      },
+      {
+        "file": "P22-production/browser/fr-m01-1440.png",
+        "sha256": "25359275fa41ab334098ed37d2e0aa5d6b00ea70183ab80a126cf430d762fab5",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      },
+      {
+        "file": "P22-production/browser/en-m01-390.png",
+        "sha256": "50ac70b2ef2eef10af64e04ae367b0864f69fa21aea6f0a1e7839a87eb5e13b1",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "P22-production/browser/fr-protected-m02-390.png",
+        "sha256": "9ddd60d03d98e43f323295869b1880b399b788bebf60b2eb2d65246e1b929304",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "file": "P22-production/browser/fr-course-access-1440.png",
+        "sha256": "449e9ee1e76bee8ee99e22ac19cf153f5556af3c758687c8ec07f225c345779d",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      },
+      {
+        "file": "P22-production/browser/en-course-access-1440.png",
+        "sha256": "7b3643c895988d406e2a7a4931b7d27f05d06c8ebe2c2b080f66a942be109ada",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      }
+    ]
+  },
+  "seo": {
+    "result": "passed",
+    "checks": 8,
+    "publishedLocales": [
+      "fr",
+      "en"
+    ],
+    "canonicalAndHreflangVerified": true,
+    "sitemapPublicUrls": 8,
+    "privateAuthNoindex": true,
+    "robotsPublishedLocaleAllowRulesVerified": true
+  },
+  "backup": {
+    "receiptSha256": "f4c22dd6f95f014e66ff873f4c8367828bc88abdac9dbd9d1a108b1adcb510d4",
+    "authenticatedEncryption": true,
+    "encryptedFiles": 21,
+    "offHostFilesVerified": 22,
+    "offHostLocation": "Existing operator PC outside synced workspace, restricted ACLs",
+    "keySeparateDirectory": true,
+    "independentPhysicalKeyMediumClaimed": false,
+    "tablesRestoredAndAllRowsCompared": 87,
+    "objectsRestoredBytesAndMetadataCompared": 18,
+    "outboxPayloadsAuthenticated": 1,
+    "restoredFromActualOffHostCopy": true,
+    "sourceRowsAndObjectsPreserved": true,
+    "isolatedLocalRestoreTargetsCleaned": true,
+    "productionRestoreInvoked": false,
+    "scheduledExecutionClaimed": false
+  },
+  "monitor": {
+    "observedAt": "2026-11-28T19:58:40.923Z",
+    "httpAvailable": true,
+    "backupAgeSeconds": 444,
+    "diskFreeBytes": 49689853952,
+    "alerts": [],
+    "externalNotificationSent": false,
+    "externalHostLossDetectionObserved": false
+  },
+  "commercialActivation": false,
+  "livePaymentsEnabled": false,
+  "mailMode": "disabled",
+  "notificationOutboxEnabled": false,
+  "limits": [
+    "SMTP delivery not configured or tested; no real email sent",
+    "No active offer, price or LIVE transaction; access and commercial terms remain to establish",
+    "No human learner trial or invented per-source human reading proof",
+    "Backup cadence, retention, independent physical recovery key medium, external observer and authorized notification channel remain P23 decisions",
+    "P12/P15, ACCESS-01 and original P19 incidents retain their historical unresolved causes",
+    "Single existing VPS; no high availability or SLA inferred",
+    "Technical operator interruptions and corrected harness expectations retained separately from application incidents"
+  ],
+  "nativeProofs": {
+    "deployment": {
+      "sha256": "a2d9937587456e826e29dcac27fc197e4cd8e2e87ef5c5f00919c21817c747f2"
+    },
+    "ingressApply": {
+      "sha256": "cdd8eab7ea1192830243cbe0c00f07ee8a6400de5fdaea361cea941f68a1be1d"
+    },
+    "storage": {
+      "sha256": "815f0ea01584c38b4c7e4582be61fcd234416ffb62336922102b6685a0eb3e63"
+    },
+    "cmsClose": {
+      "sha256": "d99981d30d8af1975bb9b16ec23e7e195a5850d3eccff83c9bcb21f1327373a2"
+    },
+    "backupCapture": {
+      "sha256": "11a0068eafdf2f77b71e472c24078057011fd69324539be77c0332476f00db36"
+    },
+    "offhostCopy": {
+      "sha256": "4169faef7828966da94961ab158c5ffb32fe7a70067a347edb9342b558d1dd32"
+    },
+    "isolatedRestore": {
+      "sha256": "2fa915d6307fb321061e5b5fd76c8df3d87efefdad62d848159ebaaab8e17c0b"
+    },
+    "maintenanceClosed": {
+      "sha256": "643012391874729c30f4ba989d15ae3ddf71a065f6c780e83dba0ec012a257d6"
+    },
+    "finalServer": {
+      "sha256": "897e5dd344d670af0b815988d07bdcdd7be59456b96f4846e5797673cead11f9"
+    },
+    "finalCanaries": {
+      "sha256": "12f3b759512c229025c544ed92b7a3053b83103948164d17ecae89e453311364"
+    },
+    "publicAccess": {
+      "sha256": "4473b7fee995d95b517ea6f3b12a2d2b7b247926955f52967a3d58dcba186cc9"
+    },
+    "seo": {
+      "sha256": "78e81a0f109bc1b12b0475e6ff85199c791c3a226efc66214a94a0b06c3b8a2c"
+    },
+    "browserGeneral": {
+      "sha256": "8d84552cfcb7f2f037538138238f3d7785ef436c7e7bed1d1e5fe5e71fc6da2d"
+    },
+    "browserResolved": {
+      "sha256": "0abe26367fe45710002f8668f9741e6a5f973d835f3b9ee7603bb495b3ee4d5e"
+    },
+    "uiContinuationInterrupted": {
+      "sha256": "ddc83ff2bab328681054d1905e25454e29e4baedd27709a766c1ae41b73fb234"
+    }
+  },
+  "userNextFilePreserved": true
+}

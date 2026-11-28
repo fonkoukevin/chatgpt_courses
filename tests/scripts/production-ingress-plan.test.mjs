@@ -20,7 +20,7 @@ test('production candidate refuses changed source, other domains and existing pr
 });
 test('same-origin objects preserve bucket paths and strip session and authorization headers from storage',()=>{
  const candidate=productionCaddyCandidate(existing,{...opts,storageEnabled:true});
- for(const pattern of ['path /courses-editorial-production /courses-editorial-production/* /courses-personal-production /courses-personal-production/*','reverse_proxy courses-production-s3:8333','header_up -Cookie','header_up -Authorization','header_up -X-CSRF-TOKEN','header_down -Set-Cookie','header Cache-Control no-store'])assert(candidate.includes(pattern));
+ for(const pattern of ['path /courses-editorial-production /courses-editorial-production/* /courses-personal-production /courses-personal-production/*','reverse_proxy courses-production-s3:8333','header_up -Cookie','header_up -Authorization','header_up -X-CSRF-TOKEN','header_down -Set-Cookie','header_down -Access-Control-Allow-Credentials','header Cache-Control no-store'])assert(candidate.includes(pattern));
  assert(!candidate.includes('handle_path'));assert(!candidate.includes('uri strip_prefix'));
  assert.throws(()=>productionCaddyCandidate(existing,{...opts,storageEnabled:'true'}),/STORAGE_FLAG_INVALID/);
 });
